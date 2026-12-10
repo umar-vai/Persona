@@ -1,0 +1,8 @@
+{
+  "name": "persona",
+  "version": "0.5.0",
+  "private": true,
+  "description": "Persona: a world atlas to know the world, find where help is needed, act, and leave your mark.",
+  "scripts": { "build": "python3 build.py" },
+  "dependencies": { "d3": "7.9.0", "topojson-client": "3.1.0", "world-atlas": "2.0.2" }
+}
