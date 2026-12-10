@@ -585,6 +585,61 @@ textarea:focus{border-color:var(--line-2)}
 .people button[aria-pressed=true]{background:linear-gradient(90deg,rgba(143,240,191,.16),rgba(143,240,191,.03));box-shadow:inset 2px 0 0 var(--ok)}
 .two>.card{background:rgba(12,17,20,.9)}
 body.lowfx .people{backdrop-filter:none}
+/* learn: fields of knowledge */
+.kstats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:rgba(12,17,20,.92)}
+.kstats div{padding:12px 14px;border-right:1px solid var(--line)}.kstats div:last-child{border-right:0}
+.kstats small{font:10px var(--f-mono);color:var(--ink-faint);letter-spacing:.08em}.kstats b{display:block;font:600 24px var(--f-display);margin-top:4px}
+.ktree{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.kdom{background:rgba(12,17,20,.92);border:1px solid var(--line);border-top:2px solid var(--dc);padding:12px}
+.kdh b{display:block;font:600 14px var(--f-display);text-transform:uppercase;letter-spacing:.05em;color:var(--dc)}.kdh span{display:block;font-size:12.5px;color:var(--ink-dim);margin:4px 0 10px;line-height:1.4}
+.kfl{display:flex;flex-wrap:wrap;gap:6px}
+.kfl button{display:inline-flex;gap:8px;align-items:center;min-height:32px;padding:0 10px;border:1px solid var(--line);font:500 12px var(--f-body,inherit);color:var(--ink-dim);background:rgba(255,255,255,.02);transition:border-color .2s,color .2s}
+.kfl button:hover{color:var(--ink);border-color:var(--dc)}.kfl button[aria-pressed=true]{color:var(--ink);border-color:var(--dc);background:color-mix(in srgb,var(--dc) 14%,transparent)}
+.kfl i{font:10px var(--f-mono);font-style:normal;color:var(--ink-faint)}
+.kfield{padding:18px;border-top:2px solid var(--dc);background:linear-gradient(170deg,color-mix(in srgb,var(--dc) 8%,rgba(12,17,20,.95)),rgba(10,14,17,.95))}
+.kfh{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-bottom:12px}
+.kfh h2{margin:4px 0 6px;font:600 26px var(--f-display);text-transform:uppercase;letter-spacing:.03em}.kfh p{margin:0;color:var(--ink-dim);line-height:1.5}
+.kstart{border:1px solid var(--line);padding:10px 12px;background:rgba(0,0,0,.25)}.kstart p{color:var(--ink);margin-top:4px}
+.kfs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.kchip{min-height:28px;padding:0 9px;border:1px solid color-mix(in srgb,var(--fc) 45%,transparent);color:var(--fc);font:500 11px var(--f-mono);letter-spacing:.04em;background:transparent}
+.kchip[aria-pressed=true]{background:color-mix(in srgb,var(--fc) 18%,transparent)}.kchip i{font-style:normal;opacity:.6;margin-left:4px}
+.ktl{position:relative;height:118px;border-bottom:1px solid var(--line);margin:8px 8px 16px}
+.ktlax span{position:absolute;bottom:-16px;transform:translateX(-50%);font:9px var(--f-mono);color:var(--ink-faint);white-space:nowrap}
+.ktd{position:absolute;transform:translateX(-4px);display:flex;align-items:center;gap:4px;padding:0;background:none;border:0;color:var(--ink-dim);font:10px var(--f-mono);white-space:nowrap}
+.ktd i{width:8px;height:8px;border-radius:50%;background:var(--dc);box-shadow:0 0 8px var(--dc);flex:none}.ktd:hover{color:var(--ink)}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.kp{padding:14px;border-left:2px solid var(--fc);background:rgba(10,14,17,.9);transition:box-shadow .3s}.kp.on{box-shadow:0 0 0 1px var(--fc),0 0 24px -6px var(--fc)}
+.kph{display:flex;gap:10px;align-items:center}.kph h3{margin:0;font:600 15px var(--f-display)}
+.kav{width:38px;height:38px;flex:none;display:grid;place-items:center;border:1px solid var(--fc);color:var(--fc);font:600 16px var(--f-display)}
+.krole{color:var(--fc)!important;font:500 11px var(--f-mono)!important;text-transform:uppercase;letter-spacing:.06em;margin:10px 0 4px!important}
+.kp p{margin:0 0 8px;font-size:13.5px;color:var(--ink-dim);line-height:1.45}
+.kmulti{display:inline-block;margin:0 8px 6px 0;font:10px var(--f-mono);color:var(--warn);letter-spacing:.06em;text-transform:uppercase}
+.kmany{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.kmany button{text-align:left;padding:12px;display:grid;gap:4px}.kmany b{font:600 14px var(--f-display)}.kmany em{font-style:normal;font-size:12px}
+/* learn: places */
+.plmap{padding:8px;background:rgba(8,11,13,.94)}.plmap svg{display:block;width:100%}
+.plsph{fill:#070a0c;stroke:var(--line)}.plgrat{fill:none;stroke:rgba(228,236,241,.05)}.plct{fill:rgba(150,180,200,.07);stroke:rgba(228,236,241,.12);stroke-width:.5}.plct.on{fill:rgba(143,240,191,.12)}
+.pldot{cursor:pointer}.pldot:hover circle:first-child{opacity:.45}
+.plleg{display:flex;flex-wrap:wrap;gap:12px;padding:8px 6px 2px;font:10px var(--f-mono);color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em}.plleg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.plrow,.plage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0;font-size:13px;width:100%;text-align:left;background:none;border:0;color:var(--ink)}
+.plbar{height:6px;background:rgba(255,255,255,.05)}.plbar i{display:block;height:100%;background:var(--ok)}
+.plage em{font:10px var(--f-mono);color:var(--ink-faint);font-style:normal;white-space:nowrap}.plages{max-height:360px;overflow:auto}
+.plgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.plc{text-align:left;padding:12px;border-left:2px solid var(--pc);display:grid;gap:3px}.plc b{font:600 14px var(--f-display)}.plc span{font-size:12px;color:var(--ink-dim)}.plc em{font:10px var(--f-mono);font-style:normal;color:var(--pc);text-transform:uppercase;letter-spacing:.05em}
+/* hall of humanity */
+.hallg{padding:14px;background:rgba(8,11,13,.94)}.hgh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.hgh h2{margin:0;font:600 16px var(--f-display);text-transform:uppercase;letter-spacing:.05em}
+.hallg svg{display:block;width:100%}.hl{stroke:rgba(228,236,241,.22);stroke-width:1.2}
+.hnode text{font:10px var(--f-mono);fill:var(--ink-dim);paint-order:stroke;stroke:#070a0c;stroke-width:3px}.hnode.on text{fill:var(--ink);font-weight:600}.hnode:hover text{fill:var(--ink)}
+.hsel{border-top:1px solid var(--line);padding-top:10px;margin-top:6px;font-size:14px}.hsel p{color:var(--ink-dim);margin:4px 0 8px}
+.hlink{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;padding:4px 0}.hlink i{color:var(--ok);font-style:normal}.hlink em{color:var(--ink-faint);font-size:12px;font-style:normal;flex-basis:100%}
+.hme{padding:16px;display:grid;gap:12px;border:1px solid rgba(143,240,191,.25);background:linear-gradient(160deg,rgba(143,240,191,.07),rgba(10,14,17,.94))}.hme h2{margin:4px 0;font:600 18px var(--f-display)}.hme p{margin:0;color:var(--ink-dim)}
+.hmeform{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:8px}.hmeform input{min-height:40px;padding:0 10px;background:rgba(0,0,0,.35);border:1px solid var(--line);color:var(--ink)}
+.hrank{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}
+.hr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;text-align:left;padding:12px;border-left:2px solid var(--fc,var(--ok));align-items:start}
+.hn{font:600 20px var(--f-display);color:var(--ink-faint)}.hr b{font:600 15px var(--f-display);display:block}.hr p{margin:4px 0;font-size:13px;color:var(--ink-dim);line-height:1.4}.hf em{font-style:normal;font-size:11.5px}
+.hreach{display:grid;text-align:center;font:9px var(--f-mono);color:var(--ink-faint);text-transform:uppercase}.hreach b{font:600 18px var(--f-display);color:var(--ok)}
+.hyou{border:1px dashed rgba(143,240,191,.5);background:rgba(143,240,191,.04)}.hyou .hn{color:var(--ok)}
+@media(max-width:760px){.kstats{grid-template-columns:repeat(2,minmax(0,1fr))}.kstats div{border-bottom:1px solid var(--line)}.kfh{grid-template-columns:minmax(0,1fr)}.hmeform{grid-template-columns:minmax(0,1fr)}.ktl{height:132px}.ktd span{display:none}.hrank{grid-template-columns:minmax(0,1fr)}}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
 .two>.card{padding:16px 18px}
 .two h2,.sec2{margin:0 0 10px;font:600 16px var(--f-display);text-transform:uppercase;letter-spacing:.05em;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -781,6 +836,7 @@ button.kc:hover{border-color:var(--line-2)}
 
 <!--LIBS-->
 <!--CITIES-->
+<!--DATA-->
 <!--SFX-->
 <!--3D-->
 <script>
@@ -927,8 +983,8 @@ const Q=[
 {q:{en:'Where do right and wrong come from?',bn:'ঠিক আর ভুল কোথা থেকে আসে?'},v:[['Islam','Moral guidance comes from God, revealed in the Quran and shown in the life of the Prophet Muhammad. People are also born with a natural sense of good, called fitra.'],['Christianity','Right and wrong come from God’s nature and commands, taught in the Bible and in the life of Jesus. Love of God and love of neighbour sit at the centre.'],['Hinduism','Dharma is the right order of things and the duty that fits your role and stage of life. Karma links every action to its consequences, in this life and beyond.'],['Buddhism','Actions rooted in greed, hatred and confusion cause suffering. The Eightfold Path and compassion for all beings lead toward the end of suffering.'],['Judaism','God made a covenant with the people, and the Torah’s commandments guide life. They are understood through a long tradition of study, discussion and debate.'],['Without religion','Many people who follow no religion say morality grows from reason, empathy and care for human wellbeing. In their view, no god is needed to be good.']],c:'Almost every tradition here teaches some form of the golden rule: treat others the way you would want to be treated.'},
 {q:{en:'What is the purpose of life?',bn:'জীবনের উদ্দেশ্য কী?'},v:[['Islam','To know and worship God, and to act as a responsible caretaker of the earth, preparing for life after death.'],['Christianity','To know and love God and to love others, with the hope of eternal life with God.'],['Hinduism','To live well through duty, honest work and joy, and finally to reach moksha, freedom from the cycle of rebirth.'],['Buddhism','To understand the causes of suffering, end them, and reach awakening, called nirvana.'],['Judaism','To serve God, keep the covenant, and help repair the world through justice and kindness.'],['Without religion','Life has no purpose given from outside, so people create meaning themselves through love, learning, work and making life better for others.']],c:'Nearly all of these answers point beyond yourself: toward God, toward others, or toward the world you leave behind.'},
 {q:{en:'Why do we live in societies?',bn:'আমরা কেন সমাজে থাকি?'},v:[['Islam','People are created in nations and tribes so they may know one another. Caring for family, neighbours and the poor is a religious duty.'],['Christianity','Humans are made for love and community. The church is described as one body with many parts that need each other.'],['Hinduism','Each person has duties to family, community and the world, and society holds together when everyone keeps their dharma.'],['Buddhism','All beings depend on each other. The community of practice, the sangha, helps each person on the path.'],['Judaism','Community is central: many prayers need a group of ten, and caring for the stranger is commanded again and again.'],['Without religion','Humans evolved as social animals. We cooperate because together we survive, learn and flourish far better than alone.']],c:'Every view agrees that no one can live well completely alone, and that we owe something to the people around us.'}];
-const UI={en:{nAtlas:'Atlas',sJourney:'Journey',sWorld:'World',sLearn:'Learn',sPeople:'People',sOverview:'My journey',sMap:'Map',sHistory:'History makers',sRooms:'Country rooms',sRel:'Relations',sDaily:'My day',sTrend:'Trending',sCircle:'Circle',sZakat:'Zakat',sZCalc:'Calculator',sZLedger:'My giving',sZWorld:'World flow',sLayer:'Layer',nCompass:'Compass',nFeed:'Feed',nWatch:'World watch',nArchive:'Stations',nThreads:'Threads',nOstads:'Mentors',nCommons:'Commons',nPass:'Book',nLife:'Life map',nSys:'System',tLocal:'LOCAL',all:'All',hAtlas:'Field atlas',pAtlas:'Spin the Earth. Every marker is a real place where something important about being human happened, or where a Mentor teaches. Select one and your traveller flies there.',what:'What happened here',why:'Why it matters',do:'Do',dont:'Don’t',ask:'The Mentor asks you',listen:'Listen',stop:'Stop',next:'Next station',note:'Write a thought',save:'Save to passport',saved:'Saved',onThreads:'On these threads',visited:'Visited',newS:'New',open:'Open on atlas',play:'Play on atlas',request:'Request a session',phase3:'Sessions open in phase 3',teaches:'Teaches',speaks:'Speaks',lNear:'Mentors on the map',sample:'Sample',today:'On this day',addLife:'Add to my life map',street:'Street level',ph:'Search places, ideas, people',station:'Station',step:'Step',nothing:'Nothing found'},
-bn:{nAtlas:'মানচিত্র',sJourney:'যাত্রা',sWorld:'পৃথিবী',sLearn:'শেখা',sPeople:'মানুষ',sOverview:'আমার যাত্রা',sMap:'মানচিত্র',sHistory:'ইতিহাসের মানুষ',sRooms:'দেশের ঘর',sRel:'দেশের সম্পর্ক',sDaily:'আমার দিন',sTrend:'আলোচনায়',sCircle:'আমার বৃত্ত',sZakat:'যাকাত',sZCalc:'হিসাব',sZLedger:'আমার দান',sZWorld:'বিশ্বে যাকাত',sLayer:'স্তর',nCompass:'কম্পাস',nFeed:'ফিড',nWatch:'বিশ্ব পর্যবেক্ষণ',nArchive:'স্টেশন',nThreads:'সুতো',nOstads:'শিক্ষক',nCommons:'আলোচনা',nPass:'বই',nLife:'জীবনের মানচিত্র',nSys:'নকশা',tLocal:'স্থানীয়',all:'সব',hAtlas:'পৃথিবীর মানচিত্র',pAtlas:'পৃথিবীটা ঘোরাও। প্রতিটা চিহ্ন একটা সত্যিকারের জায়গা, যেখানে মানুষের জীবনের জরুরি কিছু ঘটেছিল, অথবা যেখানে একজন শিক্ষক শেখান। একটা বেছে নাও, তোমার পথিক সেখানে উড়ে যাবে।',what:'এখানে কী ঘটেছিল',why:'কেন জরুরি',do:'যা করবে',dont:'যা করবে না',ask:'শিক্ষকের প্রশ্ন',listen:'শোনো',stop:'থামো',next:'পরের স্টেশন',note:'ভাবনা লেখো',save:'পাসপোর্টে রাখো',saved:'রাখা হয়েছে',onThreads:'যে সুতোগুলোতে আছে',visited:'ঘুরে এসেছ',newS:'নতুন',open:'মানচিত্রে খোলো',play:'মানচিত্রে চালাও',request:'সময় চাও',phase3:'সেশন খুলবে তৃতীয় ধাপে',teaches:'শেখান',speaks:'ভাষা',lNear:'মানচিত্রে শিক্ষকরা',sample:'নমুনা',today:'আজকের দিনে',addLife:'জীবনের মানচিত্রে যোগ করো',street:'রাস্তা পর্যন্ত',ph:'জায়গা, ধারণা, মানুষ খোঁজো',station:'স্টেশন',step:'ধাপ',nothing:'কিছু পাওয়া যায়নি'}};
+const UI={en:{nFields:'Fields of knowledge',nPlaces:'Places',nHall:'Hall of humanity',nAtlas:'Atlas',sJourney:'Journey',sWorld:'World',sLearn:'Learn',sPeople:'People',sOverview:'My journey',sMap:'Map',sHistory:'History makers',sRooms:'Country rooms',sRel:'Relations',sDaily:'My day',sTrend:'Trending',sCircle:'Circle',sZakat:'Zakat',sZCalc:'Calculator',sZLedger:'My giving',sZWorld:'World flow',sLayer:'Layer',nCompass:'Compass',nFeed:'Feed',nWatch:'World watch',nArchive:'Stations',nThreads:'Threads',nOstads:'Mentors',nCommons:'Commons',nPass:'Book',nLife:'Life map',nSys:'System',tLocal:'LOCAL',all:'All',hAtlas:'Field atlas',pAtlas:'Spin the Earth. Every marker is a real place where something important about being human happened, or where a Mentor teaches. Select one and your traveller flies there.',what:'What happened here',why:'Why it matters',do:'Do',dont:'Don’t',ask:'The Mentor asks you',listen:'Listen',stop:'Stop',next:'Next station',note:'Write a thought',save:'Save to passport',saved:'Saved',onThreads:'On these threads',visited:'Visited',newS:'New',open:'Open on atlas',play:'Play on atlas',request:'Request a session',phase3:'Sessions open in phase 3',teaches:'Teaches',speaks:'Speaks',lNear:'Mentors on the map',sample:'Sample',today:'On this day',addLife:'Add to my life map',street:'Street level',ph:'Search places, ideas, people',station:'Station',step:'Step',nothing:'Nothing found'},
+bn:{nFields:'জ্ঞানের শাখা',nPlaces:'স্থান',nHall:'মানবতার সেরা মানুষ',nAtlas:'মানচিত্র',sJourney:'যাত্রা',sWorld:'পৃথিবী',sLearn:'শেখা',sPeople:'মানুষ',sOverview:'আমার যাত্রা',sMap:'মানচিত্র',sHistory:'ইতিহাসের মানুষ',sRooms:'দেশের ঘর',sRel:'দেশের সম্পর্ক',sDaily:'আমার দিন',sTrend:'আলোচনায়',sCircle:'আমার বৃত্ত',sZakat:'যাকাত',sZCalc:'হিসাব',sZLedger:'আমার দান',sZWorld:'বিশ্বে যাকাত',sLayer:'স্তর',nCompass:'কম্পাস',nFeed:'ফিড',nWatch:'বিশ্ব পর্যবেক্ষণ',nArchive:'স্টেশন',nThreads:'সুতো',nOstads:'শিক্ষক',nCommons:'আলোচনা',nPass:'বই',nLife:'জীবনের মানচিত্র',nSys:'নকশা',tLocal:'স্থানীয়',all:'সব',hAtlas:'পৃথিবীর মানচিত্র',pAtlas:'পৃথিবীটা ঘোরাও। প্রতিটা চিহ্ন একটা সত্যিকারের জায়গা, যেখানে মানুষের জীবনের জরুরি কিছু ঘটেছিল, অথবা যেখানে একজন শিক্ষক শেখান। একটা বেছে নাও, তোমার পথিক সেখানে উড়ে যাবে।',what:'এখানে কী ঘটেছিল',why:'কেন জরুরি',do:'যা করবে',dont:'যা করবে না',ask:'শিক্ষকের প্রশ্ন',listen:'শোনো',stop:'থামো',next:'পরের স্টেশন',note:'ভাবনা লেখো',save:'পাসপোর্টে রাখো',saved:'রাখা হয়েছে',onThreads:'যে সুতোগুলোতে আছে',visited:'ঘুরে এসেছ',newS:'নতুন',open:'মানচিত্রে খোলো',play:'মানচিত্রে চালাও',request:'সময় চাও',phase3:'সেশন খুলবে তৃতীয় ধাপে',teaches:'শেখান',speaks:'ভাষা',lNear:'মানচিত্রে শিক্ষকরা',sample:'নমুনা',today:'আজকের দিনে',addLife:'জীবনের মানচিত্রে যোগ করো',street:'রাস্তা পর্যন্ত',ph:'জায়গা, ধারণা, মানুষ খোঁজো',station:'স্টেশন',step:'ধাপ',nothing:'কিছু পাওয়া যায়নি'}};
 
 /* ================= STATE ================= */
 const store={get(k,d){try{const v=localStorage.getItem('persona.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('persona.'+k,JSON.stringify(v))}catch(e){}}};
@@ -2016,12 +2072,122 @@ function journeyView(){const P=PROF||{},L=LME,c=chron(L),dist=km(L),A=ARCH[P.sty
   <div class="card ticks qc"><span class="label">Where you help</span>${sect.map(s=>`<div class="jt"><b style="color:${s.c}">${esc(s.k)}</b><p>${esc(s.need)}</p></div>`).join('')||'<p>Not chosen yet.</p>'}<div><button class="btn" type="button" data-sub2="compass">Open the Compass</button></div></div>
  </div>`}
 const ACC_BY_C={};
+/* ================= LEARN: fields of knowledge, places, history makers ================= */
+const DOM=Object.fromEntries((window.DOMAINS||[]).map(([id,n,c,d])=>[id,{id,n,c,d}]));
+const FLD=Object.fromEntries((window.FIELDS||[]).map(([id,dom,n,what,start])=>[id,{id,dom,n,what,start}]));
+const PPL=(window.PEOPLE||[]).map(([id,n,b,d,pl,ct,lat,lon,f,role,did,hist])=>({id,n,b,d,pl,ct,lat,lon,f,role,did,hist}));
+const PBY=Object.fromEntries(PPL.map(p=>[p.id,p]));
+const yrF=y=>y==null?'':y<0?`${-y} BCE`:String(y);
+const lifeF=p=>p.d==null?`Born ${yrF(p.b)}`:`${yrF(p.b)} to ${yrF(p.d)}`;
+const fCol=f=>(DOM[FLD[f].dom]||{c:'#e4ecf1'}).c;
+const fPeople=f=>PPL.filter(p=>p.f.includes(f)).sort((a,b)=>a.b-b.b);
+let kField=store.get('kField','fiqh'),kPerson=null,kDom='all',plCat='all';
+if(!FLD[kField])kField='philosophy';
+const yScale=y=>{const s=[[-2000,0],[0,.22],[1000,.46],[1500,.64],[1900,.86],[2030,1]];if(y<=s[0][0])return 0;for(let i=1;i<s.length;i++)if(y<=s[i][0]){const [a,pa]=s[i-1],[b,pb]=s[i];return pa+(y-a)/(b-a)*(pb-pa)}return 1};
+const fchip=(f,cur)=>`<button type="button" class="kchip" data-kf="${f}" aria-pressed="${f===cur}" style="--fc:${fCol(f)}">${esc(FLD[f].n)}</button>`;
+function personCard(p,cur){const h=p.hist&&BY[p.hist];return `<div class="card kp ${p.id===kPerson?'on':''}" id="kp_${p.id}" style="--fc:${fCol(p.f[0])}">
+ <div class="kph"><div class="kav">${esc(p.n.replace(/^(Imam |Al |Ibn |Abu )/,'').slice(0,1))}</div><div><h3>${esc(p.n)}</h3><span class="label">${esc(lifeF(p))} · ${esc(p.pl)}, ${esc(p.ct)}</span></div></div>
+ <p class="krole">${esc(p.role)}</p><p>${esc(p.did)}</p>
+ <div class="kfs">${p.f.map(f=>fchip(f,cur)).join('')}</div>
+ ${p.f.length>2?`<span class="kmulti">Worked in ${p.f.length} fields</span>`:''}${h?`<button class="btn" type="button" data-go="${p.hist}">Life map</button>`:''}</div>`}
+function fieldsView(){const F=FLD[kField],D=DOM[F.dom],ppl=fPeople(kField);
+ const links={};ppl.forEach(p=>p.f.forEach(o=>{if(o!==kField)links[o]=(links[o]||0)+1}));
+ const multi=PPL.filter(p=>p.f.length>=3).sort((a,b)=>b.f.length-a.f.length||a.b-b.b).slice(0,12);
+ const countries=new Set(PPL.map(p=>p.ct)).size;
+ return `<div class="vhead"><div><h1>${esc(t('nFields'))}</h1><p>Every kind of learning in one tree. Pick a field to see what it is, how to start, and the people who shaped it across history and countries. Many great minds worked in more than one field, so every person links the fields they touched.</p></div><span class="sample">Simplified history</span></div>
+ <div class="card ticks kstats tnum"><div><small>DOMAINS</small><b>${Object.keys(DOM).length}</b></div><div><small>FIELDS</small><b>${Object.keys(FLD).length}</b></div><div><small>PEOPLE</small><b>${PPL.length}</b></div><div><small>COUNTRIES</small><b>${countries}</b></div><div><small>IN 3 OR MORE FIELDS</small><b>${PPL.filter(p=>p.f.length>=3).length}</b></div></div>
+ <div class="ktree">${Object.values(DOM).map(d=>`<div class="kdom" style="--dc:${d.c}"><div class="kdh"><b>${esc(d.n)}</b><span>${esc(d.d)}</span></div><div class="kfl">${Object.values(FLD).filter(f=>f.dom===d.id).map(f=>`<button type="button" data-kf="${f.id}" aria-pressed="${f.id===kField}"><span>${esc(f.n)}</span><i>${fPeople(f.id).length}</i></button>`).join('')}</div></div>`).join('')}</div>
+ <div class="card kfield" style="--dc:${D.c}"><div class="kfh"><div><span class="label" style="color:${D.c}">${esc(D.n)}</span><h2>${esc(F.n)}</h2><p>${esc(F.what)}</p></div><div class="kstart"><span class="label">How to start</span><p>${esc(F.start)}</p></div></div>
+  ${Object.keys(links).length?`<span class="label">Connected fields, through the same people</span><div class="kfs">${Object.entries(links).sort((a,b)=>b[1]-a[1]).map(([o,n])=>`<button type="button" class="kchip" data-kf="${o}" style="--fc:${fCol(o)}">${esc(FLD[o].n)} <i>${n}</i></button>`).join('')}</div>`:''}
+  <span class="label">Timeline: ${ppl.length} people across history</span>
+  <div class="ktl"><div class="ktlax">${[[-2000,'2000 BCE'],[0,'Year 1'],[1000,'1000'],[1500,'1500'],[1900,'1900'],[2030,'Now']].map(([y,l])=>`<span style="left:${(yScale(y)*100).toFixed(1)}%">${l}</span>`).join('')}</div>${ppl.map((p,i)=>`<button type="button" class="ktd" data-kp="${p.id}" title="${esc(p.n)}, ${esc(lifeF(p))}" style="left:${(yScale(p.b)*100).toFixed(2)}%;top:${10+(i%4)*22}px"><i></i><span>${esc(p.n.split(' (')[0])}</span></button>`).join('')}</div>
+  <div class="kgrid">${ppl.map(p=>personCard(p,kField)).join('')||'<p>No people recorded yet.</p>'}</div></div>
+ <span class="sec2">One person, many fields</span>
+ <div class="kmany">${multi.map(p=>`<button type="button" class="card" data-kp="${p.id}" data-kpf="${p.f[0]}"><b>${esc(p.n)}</b><span class="label">${esc(lifeF(p))} · ${esc(p.ct)}</span><div>${p.f.map(f=>`<em style="color:${fCol(f)}">${esc(FLD[f].n)}</em>`).join(' · ')}</div></button>`).join('')}</div>`}
+
+/* places: every station on a flat map, by category, country and age */
+function eraAge(e){if(!e)return null;const s=String(e).replace(/,/g,'');let m=s.match(/(\d+)\s*years\s*(ago|old)/i);if(m)return +m[1];
+ m=s.match(/(\d+)\s*BCE/i);if(m)return NOWY+ +m[1];m=s.match(/(\d+)(st|nd|rd|th)\s*century/i);if(m)return NOWY-(+m[1]-1)*100;m=s.match(/(\d{3,4})s?/);if(m)return NOWY-(+m[1]);return null}
+const ageF=a=>a==null?'':a>=10000?`about ${Math.round(a/1000).toLocaleString('en')},000 years old`:`about ${(a>=1000?Math.round(a/100)*100:a).toLocaleString('en')} years old`;
+const PCATS=['story','thought','belief','society','worship'];
+const plList=()=>ALL.filter(s=>PCATS.includes(s.c)).map(s=>({s,age:eraAge(s.era||s.since),ct:(s.pl||'').split(',').pop().trim()}));
+function placesView(){const all=plList(),list=all.filter(x=>plCat==='all'||x.s.c===plCat);
+ const byC={};list.forEach(x=>{byC[x.ct]=(byC[x.ct]||0)+1});const top=Object.entries(byC).sort((a,b)=>b[1]-a[1]).slice(0,10);
+ const aged=list.filter(x=>x.age!=null).sort((a,b)=>b.age-a.age);const mx=Math.log10((aged[0]||{age:10}).age+1);
+ return `<div class="vhead"><div><h1>${esc(t('nPlaces'))}</h1><p>Every place on the atlas, sorted by what it teaches: history, thought and science, belief, society and rights, and places of worship. See where they are, which countries hold them, and how old they are. Open one to fly there on the globe.</p></div><span class="label">${list.length} PLACES · ${Object.keys(byC).length} COUNTRIES</span></div>
+ <div class="ftabs">${['all',...PCATS].map(k=>`<button class="ftab" type="button" data-pc="${k}" aria-selected="${plCat===k}">${k==='all'?'All':esc(CAT[k].long)} <span class="tnum" style="opacity:.6">${k==='all'?all.length:all.filter(x=>x.s.c===k).length}</span></button>`).join('')}</div>
+ <div class="card ticks plmap"><svg id="plMap" role="img" aria-label="Flat world map of places"></svg><div class="plleg">${PCATS.map(k=>`<span><i style="background:${CAT[k].c}"></i>${esc(CAT[k].en)}</span>`).join('')}</div></div>
+ <div class="two"><div class="card"><h2>Countries with the most places</h2>${top.map(([c,n])=>`<div class="plrow"><span>${esc(c)}</span><div class="plbar"><i style="width:${(n/top[0][1]*100).toFixed(0)}%"></i></div><b class="tnum">${n}</b></div>`).join('')}</div>
+ <div class="card"><h2>From oldest to newest</h2><div class="plages">${aged.map(x=>`<button type="button" class="plage" data-go="${x.s.id}"><span>${esc(x.s.n)}</span><div class="plbar"><i style="width:${(Math.log10(x.age+1)/mx*100).toFixed(0)}%;background:${CAT[x.s.c].c}"></i></div><em>${esc(ageF(x.age))}</em></button>`).join('')}</div></div></div>
+ ${PCATS.filter(k=>plCat==='all'||plCat===k).map(k=>{const g=list.filter(x=>x.s.c===k);if(!g.length)return '';return `<span class="sec2" style="color:${CAT[k].c}">${esc(CAT[k].long)} · ${g.length}</span><div class="plgrid">${g.map(x=>`<button type="button" class="card plc" data-go="${x.s.id}" style="--pc:${CAT[k].c}"><b>${esc(x.s.n)}</b><span>${esc(x.s.pl||'')}</span>${x.age!=null?`<em>${esc(ageF(x.age))}</em>`:x.s.era?`<em>${esc(x.s.era)}</em>`:''}</button>`).join('')}</div>`}).join('')}`}
+function plInit(){const s=$('plMap');if(!s)return;const W=s.clientWidth||800,H=Math.round(W*.5);s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.height=H+'px';
+ const pr=d3.geoNaturalEarth1().fitSize([W,H],{type:'Sphere'}),pa=d3.geoPath(pr),list=plList().filter(x=>plCat==='all'||x.s.c===plCat),has=new Set(list.map(x=>countryAt(x.s.lon,x.s.lat)));
+ const g=d3.select(s);g.html('');g.append('path').attr('d',pa({type:'Sphere'})).attr('class','plsph');g.append('path').attr('d',pa(d3.geoGraticule10())).attr('class','plgrat');
+ g.append('g').selectAll('path').data(world).join('path').attr('d',pa).attr('class',d=>'plct'+(has.has(d.properties.name)?' on':''));
+ const dots=g.append('g').selectAll('g').data(list).join('g').attr('class','pldot').attr('transform',d=>{const p=pr([d.s.lon,d.s.lat]);return `translate(${p[0]},${p[1]})`}).on('click',(e,d)=>go(d.s.id));
+ dots.append('circle').attr('r',9).attr('fill',d=>CAT[d.s.c].c).attr('opacity',.18);dots.append('circle').attr('r',3.6).attr('fill',d=>CAT[d.s.c].c);dots.append('title').text(d=>`${d.s.n}, ${d.s.pl||''}${d.age!=null?' · '+ageF(d.age):''}`)}
+
+/* history makers: everyone from the knowledge tree, by era */
+const ERAS=[['Ancient world',-9999,499],['Golden ages',500,1499],['Discovery and reform',1500,1899],['Modern times',1900,2100]];
+function makersView(){const list=PPL.filter(p=>kDom==='all'||p.f.some(f=>FLD[f].dom===kDom));
+ return `<div class="vhead"><div><h1>${esc(t('sHistory'))}</h1><p>The people who carried ideas across the world, from every age and country. Each one is linked to the fields they shaped. People with a road on the map can be opened as a life map next to your own.</p></div><span class="sample">Simplified history</span></div>
+ <div class="ftabs">${['all',...Object.keys(DOM)].map(k=>`<button class="ftab" type="button" data-hd="${k}" aria-selected="${kDom===k}">${k==='all'?'All':esc(DOM[k].n)}</button>`).join('')}</div>
+ ${ERAS.map(([n,a,b])=>{const g=list.filter(p=>p.b>=a&&p.b<=b);return g.length?`<span class="sec2">${esc(n)} <span class="label">${a<0?'Before 500':`${a} to ${b>2000?'today':b}`} · ${g.length}</span></span><div class="kgrid">${g.map(p=>personCard(p,null)).join('')}</div>`:''}).join('')}`}
+function learnBind(el){
+ el.querySelectorAll('[data-kf]').forEach(b=>b.onclick=()=>{kField=b.dataset.kf;kPerson=null;store.set('kField',kField);if(view!=='fields')return setView('fields');drawOther();const f=$('stage').querySelector('.kfield');if(f)f.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+ el.querySelectorAll('[data-kp]').forEach(b=>b.onclick=()=>{const p=PBY[b.dataset.kp];if(!p)return;if(!p.f.includes(kField)||b.dataset.kpf)kField=b.dataset.kpf||p.f[0];kPerson=p.id;store.set('kField',kField);drawOther();const c=$('kp_'+p.id);if(c)c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
+ el.querySelectorAll('[data-hd]').forEach(b=>b.onclick=()=>{kDom=b.dataset.hd;drawOther()});
+ el.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{plCat=b.dataset.pc;drawOther()});
+ if(view==='places')setTimeout(plInit,0)}
+
+/* hall of humanity: the greatest people, and chains of who inspired whom */
+const INSP=[['socrates','plato','Was his teacher'],['plato','aristotle','Taught him at the Academy'],['aristotle','farabi','Farabi explained Aristotle to the Muslim world'],['farabi','ibnsina','Ibn Sina understood Aristotle only after reading Farabi'],['aristotle','ibnrushd','Ibn Rushd wrote the great commentaries on Aristotle'],['ibnrushd','aquinas','Aquinas answered and built on Ibn Rushd'],['kindi','farabi','Opened the road for philosophy in Arabic'],
+ ['abuhanifa','shafii','Shafii studied with al Shaybani, Abu Hanifa’s student'],['malik','shafii','Shafii studied the Muwatta with Malik'],['shafii','ibnhanbal','Ibn Hanbal was his student'],
+ ['brahmagupta','khwarizmi','Indian numerals and zero reached Baghdad'],['khwarizmi','khayyam','Khayyam took algebra much further'],['euclid','khayyam','Khayyam wrote on Euclid’s geometry'],['euclid','archimedes','Archimedes built on Euclid’s school in Alexandria'],
+ ['haytham','kepler','The Book of Optics guided European scientists'],['copernicus','galileo','A Sun centred universe to test'],['copernicus','kepler','Kepler set out to prove Copernicus right'],['kepler','newton','His laws of the planets led to gravity'],['galileo','newton','His laws of falling bodies led to motion'],['newton','einstein','Einstein rebuilt Newton’s gravity'],
+ ['jcbose','snbose','Taught him physics in Kolkata'],['snbose','einstein','Einstein published Bose’s paper: Bose Einstein statistics'],['lovelace','turing','Turing answered Lovelace’s question: can machines think?'],
+ ['tolstoy','gandhi','Letters on nonviolence'],['gandhi','mlk','King studied Gandhi’s nonviolence'],['gandhi','mandela','Nonviolent struggle against injustice'],
+ ['rumi','iqbal','Iqbal called Rumi his guide'],['lalon','tagore','Tagore collected and loved Lalon’s songs'],['tagore','nazrul','Encouraged the young rebel poet'],
+ ['hippocrates','razi','Greek medicine reached Baghdad'],['razi','ibnsina','Ibn Sina built on Razi’s clinical work'],['jabir','razi','Careful chemistry by experiment'],
+ ['cailun','gutenberg','Paper made cheap printing possible'],['bach','beethoven','Beethoven learned to play from Bach’s music']];
+let hallDom='all',hallSel=null,MYCH=store.get('chain',[]);
+function hallView(){const inG=new Set(INSP.flat().filter(x=>PBY[x]));const list=PPL.filter(p=>hallDom==='all'||p.f.some(f=>FLD[f].dom===hallDom));
+ const kids=id=>INSP.filter(e=>e[0]===id).map(e=>e[1]);const reach=id=>{const s=new Set(),q=[id];while(q.length){kids(q.shift()).forEach(k=>{if(!s.has(k)){s.add(k);q.push(k)}})}return s.size};
+ const ranked=list.map(p=>({p,r:reach(p.id)})).sort((a,b)=>b.r-a.r||b.p.f.length-a.p.f.length||a.p.b-b.p.b);const sp=hallSel&&PBY[hallSel];
+ return `<div class="vhead"><div><span class="lb">// HALL OF HUMANITY</span><h1>${esc(t('nHall'))}</h1><p>People who worked for all of humankind, from every age and land: what they did, which field they opened, where they worked and how it changed the world. Follow the chains to see how one person’s work inspired the next. One day your name can be on this list.</p></div><span class="sample">Simplified history</span></div>
+ <div class="card ticks kstats tnum"><div><small>IN THE HALL</small><b>${PPL.length}</b></div><div><small>FIELDS</small><b>${Object.keys(FLD).length}</b></div><div><small>COUNTRIES</small><b>${new Set(PPL.map(p=>p.ct)).size}</b></div><div><small>LINKS OF INSPIRATION</small><b>${INSP.length}</b></div><div><small>YOUR CHAIN</small><b>${MYCH.length}</b></div></div>
+ <div class="card hallg"><div class="hgh"><h2>Chains of inspiration</h2><span class="label">Drag to explore. Tap a person.</span></div><svg id="hallSvg" role="img" aria-label="Who inspired whom"></svg>${sp?`<div class="hsel"><b>${esc(sp.n)}</b> · ${esc(lifeF(sp))} · ${esc(sp.ct)}<p>${esc(sp.did)}</p>${INSP.filter(e=>e[0]===sp.id||e[1]===sp.id).map(e=>`<div class="hlink"><span>${esc(PBY[e[0]].n)}</span><i>→</i><span>${esc(PBY[e[1]].n)}</span><em>${esc(e[2])}</em></div>`).join('')}</div>`:''}</div>
+ <div class="card hme"><div><span class="label" style="color:var(--ok)">Your chain</span><h2>Who inspired you, and who will you inspire?</h2><p>Every name in this hall started as a student of someone. Add the person who inspired you and what you did because of them. When your work inspires someone else, add them too.</p></div>
+  <div class="hmeform"><input id="chFrom" placeholder="Who inspired me (a person or a name above)"><input id="chWhat" placeholder="What I did because of them"><input id="chTo" placeholder="Who I inspired (optional)"><button class="btn hot" type="button" id="chAdd">Add to my chain</button></div>
+  ${MYCH.length?`<div class="hmych">${MYCH.map((c,i)=>`<div class="hlink"><span>${esc(c.from)}</span><i>→</i><span>Me</span>${c.to?`<i>→</i><span>${esc(c.to)}</span>`:''}<em>${esc(c.what)}</em><button class="ibtn" type="button" data-chrm="${i}" aria-label="Remove">✕</button></div>`).join('')}</div>`:''}</div>
+ <div class="ftabs">${['all',...Object.keys(DOM)].map(k=>`<button class="ftab" type="button" data-hall="${k}" aria-selected="${hallDom===k}">${k==='all'?'All':esc(DOM[k].n)}</button>`).join('')}</div>
+ <div class="hrank">${ranked.map(({p,r},i)=>`<button type="button" class="card hr" data-hsel="${p.id}" style="--fc:${fCol(p.f[0])}"><span class="hn tnum">${String(i+1).padStart(2,'0')}</span><div><b>${esc(p.n)}</b><span class="label">${esc(lifeF(p))} · ${esc(p.pl)}, ${esc(p.ct)}</span><p>${esc(p.did)}</p><div class="hf">${p.f.map(f=>`<em style="color:${fCol(f)}">${esc(FLD[f].n)}</em>`).join(' · ')}</div></div>${r?`<span class="hreach"><b>${r}</b>inspired</span>`:''}</button>`).join('')}
+  <div class="card hr hyou"><span class="hn">??</span><div><b>Your name</b><span class="label">Your field · your country</span><p>The work you will do for people. Start with one step on your journey today.</p></div><span class="hreach"><b>${MYCH.filter(c=>c.to).length}</b>inspired</span></div></div>`}
+let hallSim=null;
+function hallInit(){const s=$('hallSvg');if(!s)return;if(hallSim)hallSim.stop();const W=s.clientWidth||800,H=Math.max(360,Math.min(560,W*.6));s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.height=H+'px';
+ const ids=[...new Set(INSP.flat().filter(x=>PBY[x]))];const nodes=ids.map(id=>({id,p:PBY[id]}));MYCH.forEach((c,i)=>{});
+ const links=INSP.filter(e=>PBY[e[0]]&&PBY[e[1]]).map(e=>({source:e[0],target:e[1],why:e[2]}));
+ const g=d3.select(s);g.html('<defs><marker id="harr" viewBox="0 0 10 10" refX="16" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="rgba(228,236,241,.5)"/></marker></defs>');
+ const L=g.append('g').selectAll('line').data(links).join('line').attr('class','hl').attr('marker-end','url(#harr)');
+ const N=g.append('g').selectAll('g').data(nodes).join('g').attr('class',d=>'hnode'+(d.id===hallSel?' on':'')).style('cursor','pointer').on('click',(e,d)=>{hallSel=d.id;drawOther()});
+ N.append('circle').attr('r',d=>d.id===hallSel?9:6).attr('fill',d=>fCol(d.p.f[0]));N.append('text').attr('x',9).attr('y',4).text(d=>d.p.n.split(' (')[0]);
+ N.call(d3.drag().on('start',(e,d)=>{if(!e.active)hallSim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y}).on('drag',(e,d)=>{d.fx=e.x;d.fy=e.y}).on('end',(e,d)=>{if(!e.active)hallSim.alphaTarget(0);d.fx=null;d.fy=null}));
+ hallSim=d3.forceSimulation(nodes).force('link',d3.forceLink(links).id(d=>d.id).distance(58)).force('charge',d3.forceManyBody().strength(-170)).force('x',d3.forceX(d=>W*.08+yScale(d.p.b)*W*.8).strength(.25)).force('y',d3.forceY(H/2).strength(.06)).force('col',d3.forceCollide(16))
+  .on('tick',()=>{nodes.forEach(d=>{d.x=Math.max(10,Math.min(W-90,d.x));d.y=Math.max(14,Math.min(H-10,d.y))});L.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);N.attr('transform',d=>`translate(${d.x},${d.y})`)});
+ if(reduce){hallSim.stop();for(let i=0;i<300;i++)hallSim.tick()}}
+function hallBind(el){el.querySelectorAll('[data-hall]').forEach(b=>b.onclick=()=>{hallDom=b.dataset.hall;drawOther()});
+ el.querySelectorAll('[data-hsel]').forEach(b=>b.onclick=()=>{hallSel=b.dataset.hsel;drawOther();const h=$('stage').querySelector('.hallg');if(h)h.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+ el.querySelectorAll('[data-chrm]').forEach(b=>b.onclick=()=>{MYCH.splice(+b.dataset.chrm,1);store.set('chain',MYCH);drawOther()});
+ if($('chAdd'))$('chAdd').onclick=()=>{const f=$('chFrom').value.trim(),w=$('chWhat').value.trim();if(!f||!w){(f?$('chWhat'):$('chFrom')).focus();return}MYCH.push({from:f,what:w,to:$('chTo').value.trim()});store.set('chain',MYCH);drawOther()};
+ if(view==='hall')setTimeout(hallInit,0)}
+
 const V={
+fields:fieldsView,places:placesView,hall:hallView,
 journey:()=>journeyView(),
 relations:()=>relView(),
 circle:()=>circleView(),zcalc:()=>zakatView(),zledger:()=>zledgerView(),zworld:()=>zworldView(),
 daily:()=>dailyView(),
-history:()=>`<div class="vhead"><div><h1>${esc(t('sHistory'))}</h1><p>People who had an idea, carried it across the world and changed a sector. Open anyone to see the road and the impact on the globe, next to your own.</p></div><span class="sample">Simplified history</span></div><div class="grid3">${HIST.map(h=>`<button class="card ticks sc" type="button" data-go="${h.id}"><div class="hd"><span class="label" style="color:${(SECTORS.find(x=>x.k===h.sector)||{c:'#e4ecf1'}).c}">${esc(h.sector)}</span><span class="label">${esc(h.yrs)}</span></div><h3>${esc(h.n)}</h3><p style="font:600 15px/1.35 var(--f-display);color:var(--ink)">${esc(h.idea)}</p><p>${esc(h.impact.map(x=>x[3]).join('. '))}.</p><div class="ft"><span class="label">${h.stops.length} places · ${km(LIFE[h.id]).toLocaleString()} km</span><span class="label" style="color:var(--ink)">Show the road ›</span></div></button>`).join('')}</div>`,
+history:makersView,
 rooms:()=>{const names=new Set([...WT.flatMap(x=>x.cs),'Bangladesh','India','Pakistan','Ghana','Brazil','Japan','Sweden','Turkey','Canada','Indonesia','Egypt','Nigeria',...allPosts().filter(p=>p.tag&&p.tag[0]==='country').map(p=>p.tag[1])]);const list=[...names].filter(n=>world.some(d=>d.properties.name===n)).map(n=>({n,c:allPosts().filter(p=>inRoom(p,n)).length,w:WCOL[n]})).sort((a,b)=>b.c-a.c||cName(a.n).localeCompare(cName(b.n)));return `<div class="vhead"><div><h1>${esc(t('sRooms'))}</h1><p>Every country has a room where people from there, and anyone curious about it, meet and post. Click any country on the World map to open its room.</p></div><button class="btn" type="button" data-sub2="atlas">Pick on the map</button></div><div class="grid3">${list.map(r=>`<div class="card ticks sc"><div class="hd"><span class="label">Country room</span>${r.w?`<span class="tag" style="color:${KIND[r.w.k].c}">${esc(KIND[r.w.k].en)}</span>`:''}</div><h3>${esc(cName(r.n))}</h3><p>${r.c} post${r.c===1?'':'s'} so far.</p><div class="ft"><span class="label">${esc((ACC_BY_C[r.n]||[]).join(', '))}</span><button class="btn hot" type="button" data-room="${esc(r.n)}">Open room</button></div></div>`).join('')}</div>`},
 compass:()=>compassView(),
 feed:()=>feedView(),
@@ -2064,7 +2230,7 @@ system:()=>`<div class="vhead"><div><h1>How Persona connects</h1><p>One loop tie
  <div class="vhead"><div><h1 style="font-size:18px">Plan</h1></div></div>
  <div class="phases">${[['Phase 1 · now','The atlas',['Real globe and flat map','28 stations, 7 threads, 38 places of worship','World watch with 15 situations','Feed, profiles, country rooms','Sample Mentors, Commons, passport'],1],['Phase 2','Deep content',['Hundreds of stations with full talks','Full Bangla and recorded voices','Live conflict data, OpenStreetMap worship data']],['Phase 3','Real people',['Accounts and parent consent','Telegram bridge and messages','Verified Mentors, moderated rooms']],['Phase 4','Apps and launch',['Installable phone app','Android and iOS','GitHub and public website']]].map(([a,b,l,n])=>`<div class="card ticks ph ${n?'now':''}"><span class="label" style="${n?'color:var(--signal)':''}">${a}</span><b>${b}</b><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`};
 function drawOther(){const el=$('v-other');if(view!=='relations')stopRel();el.innerHTML=V[view]();if(view==='relations')setTimeout(relInit,0);
- if(view==='circle')circleBind(el);if(view==='feed'){feedFx(el);if(!incTimer)scheduleInc(true)}if(view[0]==='z'&&V[view])zBind(el);if(view==='ostads')mBind(el);if(view==='journey')jBind(el);
+ if(view==='circle')circleBind(el);if(view==='feed'){feedFx(el);if(!incTimer)scheduleInc(true)}if(view[0]==='z'&&V[view])zBind(el);if(view==='ostads')mBind(el);if(view==='journey')jBind(el);if(['fields','places','history'].includes(view))learnBind(el);if(view==='hall')hallBind(el);
  el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
  el.querySelectorAll('[data-thread]').forEach(b=>b.onclick=()=>openThread(b.dataset.thread));
  el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{qi=+b.dataset.q;drawOther()});
@@ -2087,7 +2253,7 @@ function drawOther(){const el=$('v-other');if(view!=='relations')stopRel();el.in
 function drawTabs(){const keys=['all',...Object.keys(CAT)],show=view==='atlas'||view==='archive';$('tabs').innerHTML=show?`<label class="lsel"><span>${esc(t('sLayer').toUpperCase())}</span><select id="layerSel" aria-label="Layer">${keys.map(k=>`<option value="${k}" ${filter===k?'selected':''}>${esc(k==='all'?t('all'):CAT[k].long)}</option>`).join('')}</select></label>`:'';if(show)$('layerSel').onchange=e=>{filter=e.target.value;render();if(view==='archive')drawOther()}}
 function drawContacts(){if(!$('contacts'))return;$('contacts').innerHTML=O.map(o=>`<button class="contact" type="button" data-c="${o.id}"><div class="av ${o.on?'on':''}">${ini(o.n)}</div><b>${esc(o.n)}</b><span>${esc(o.pl.split(',')[0])}</span></button>`).join('');$('contacts').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>go(b.dataset.c))}
 function drawCounts(){$('bookDot').textContent=Object.keys(QS.done).length;$('stS').textContent=visited.length;$('sN').textContent=S.length;$('nodeN').textContent=ALL.length+' NODES';if(view==='passport')drawOther()}
-const SEC={journey:[['journey','sOverview'],['daily','sDaily'],['life','nLife'],['compass','nCompass'],['passport','nPass']],world:[['atlas','sMap'],['relations','sRel'],['watch','nWatch']],learn:[['archive','nArchive'],['threads','nThreads'],['history','sHistory'],['commons','nCommons']],people:[['feed','nFeed'],['circle','sCircle'],['rooms','sRooms'],['ostads','nOstads']],zakat:[['zcalc','sZCalc'],['zledger','sZLedger'],['zworld','sZWorld']]};
+const SEC={journey:[['journey','sOverview'],['daily','sDaily'],['life','nLife'],['compass','nCompass'],['passport','nPass']],world:[['atlas','sMap'],['relations','sRel'],['watch','nWatch']],learn:[['fields','nFields'],['places','nPlaces'],['history','sHistory'],['threads','nThreads'],['commons','nCommons']],people:[['feed','nFeed'],['circle','sCircle'],['rooms','sRooms'],['ostads','nOstads'],['hall','nHall']],zakat:[['zcalc','sZCalc'],['zledger','sZLedger'],['zworld','sZWorld']]};
 const secOf=v=>Object.keys(SEC).find(k=>SEC[k].some(([x])=>x===v))||null;
 const lastSub=store.get('lastSub',{});
 function setView(v){if(v==='feed'&&view!=='feed')fAnim=true;view=v;document.body.classList.toggle('atl',v==='atlas');const sc=secOf(v);if(sc){lastSub[sc]=v;store.set('lastSub',lastSub)}

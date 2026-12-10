@@ -28,11 +28,15 @@ three_d = '\n'.join(f'<script>/* {p.relative_to(root).as_posix()} */\n{read(p)}<
 # sound effects (src/audio/*.js)
 sfx = '\n'.join(f'<script>/* {p.relative_to(root).as_posix()} */\n{read(p)}</script>' for p in sorted((root / 'src' / 'audio').glob('*.js')))
 
+# plain data files (src/data/*.js): knowledge tree, history, trade
+data = '\n'.join(f'<script>/* {p.relative_to(root).as_posix()} */\n{read(p)}</script>' for p in sorted((root / 'src' / 'data').glob('*.js')))
+
 libs = f'<script>{d3}</script>\n<script>{tj}</script>\n<script>const WORLD={world};</script>'
-for marker in ('<!--LIBS-->', '<!--CITIES-->', '<!--SFX-->', '<!--3D-->'):
+for marker in ('<!--LIBS-->', '<!--CITIES-->', '<!--DATA-->', '<!--SFX-->', '<!--3D-->'):
     assert marker in src, f'marker {marker} missing in src/persona.src.html'
 out = (src.replace('<!--LIBS-->', libs)
           .replace('<!--CITIES-->', '<script>const CITY_RAW=' + json.dumps(cities) + ';</script>')
+          .replace('<!--DATA-->', data)
           .replace('<!--SFX-->', sfx)
           .replace('<!--3D-->', three_d))
 (root / 'index.html').write_text(out, encoding='utf8', newline='\n')
