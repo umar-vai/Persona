@@ -639,6 +639,25 @@ body.lowfx .people{backdrop-filter:none}
 .hn{font:600 20px var(--f-display);color:var(--ink-faint)}.hr b{font:600 15px var(--f-display);display:block}.hr p{margin:4px 0;font-size:13px;color:var(--ink-dim);line-height:1.4}.hf em{font-style:normal;font-size:11.5px}
 .hreach{display:grid;text-align:center;font:9px var(--f-mono);color:var(--ink-faint);text-transform:uppercase}.hreach b{font:600 18px var(--f-display);color:var(--ok)}
 .hyou{border:1px dashed rgba(143,240,191,.5);background:rgba(143,240,191,.04)}.hyou .hn{color:var(--ok)}
+/* circle */
+.cval{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));background:linear-gradient(160deg,rgba(255,143,184,.08),rgba(10,14,17,.94));border:1px solid rgba(255,143,184,.22)}
+.cval>div{padding:12px 14px;border-right:1px solid var(--line)}.cval>div:last-child{border-right:0}
+.cval small{font:10px var(--f-mono);color:var(--ink-faint);letter-spacing:.08em}.cval b{display:block;font:600 24px var(--f-display);margin-top:4px}
+.cvm b{font-size:36px;color:#ff8fb8;text-shadow:0 0 20px rgba(255,143,184,.35)}.cvm span{font-size:12px;color:var(--ink-dim)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.cpc{padding:12px;border-left:2px solid var(--fc);display:grid;gap:6px;background:rgba(10,14,17,.92)}.cpc .kfs{margin:0}.cpc p{margin:0;font-size:13px;color:var(--ink-dim)}
+.cpc .kph b{font:600 14px var(--f-display);display:block}.cimp{margin-left:auto;text-align:center;font:600 18px var(--f-display);color:#ff8fb8}.cimp small{display:block;font:9px var(--f-mono);color:var(--ink-faint);text-transform:uppercase}
+.cpa{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.cpa .btn{min-height:34px}
+.cempty{padding:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.cempty p{margin:0;color:var(--ink-dim)}
+.cfind{padding:10px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,.7fr);gap:8px}
+.cfind input,.cfind select{min-height:40px;padding:0 10px;background:rgba(0,0,0,.35);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:14px}
+.cideal{padding:16px}.cideal h2{margin:0 0 6px}.cring{display:block;width:100%;max-width:260px;margin:0 auto 10px}
+.cring circle{fill:none;stroke-width:1}.cring .r3{stroke:#c9a7ff;stroke-dasharray:3 5}.cring .r2{stroke:#7fd4ff}.cring .r1{stroke:#ff8fb8}.cring .r0{fill:rgba(255,51,68,.25);stroke:var(--signal)}
+.cring text{font:600 8px var(--f-mono);fill:var(--ink-dim);text-anchor:middle;letter-spacing:.08em}.cring .t0{fill:var(--ink);font-size:9px}
+.crow{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:13.5px}.crow i{width:8px;height:8px;border-radius:50%}.crow span{flex:1}
+.ckinds{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.ck{padding:12px;border-top:2px solid var(--kc)}.ck b{font:600 14px var(--f-display);color:var(--kc)}.ck p{margin:4px 0 8px;font-size:13px;color:var(--ink-dim)}
+@media(max-width:760px){.cval{grid-template-columns:repeat(2,minmax(0,1fr))}.cval>div{border-bottom:1px solid var(--line)}.cvm{grid-column:1/-1}.cfind{grid-template-columns:minmax(0,1fr)}}
 /* world: past wars, names */
 .wmode{margin-bottom:4px}
 .pwl{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}
@@ -1130,6 +1149,298 @@ window.PEOPLE=[
 ['hadid','Zaha Hadid',1950,2016,'London','United Kingdom',51.51,-0.13,['architecture','art'],'Architect from Baghdad','Flowing buildings on every continent; first woman to win the Pritzker Prize.'],
 ['bernerslee','Tim Berners Lee',1955,null,'Geneva','Switzerland',46.23,6.05,['computing'],'Computer scientist','Invented the World Wide Web at CERN in 1989.']
 ];
+</script>
+<script>/* src/data/trade.js */
+/* World trade data for the atlas Trade view. Simplified for young readers.
+   GOODS: id, n name, kind, unit, year, world total, prod / exp / imp as
+   [country, share percent], note, src [name, url], news [title, outlet, url, 'YYYY MM'].
+   Shares are approximate and rounded. Country names follow Natural Earth.
+   CPROF: country trade profiles keyed by Natural Earth 110m name. */
+window.TRADE_AS_OF = 'December 2026';
+
+window.GOODS = [
+{id:'rice', n:'Rice', kind:'food', unit:'million tonnes (milled)', year:2024,
+ world:'about 540 million tonnes grown in 2024/25; about 58 million tonnes traded',
+ prod:[['India',28],['China',27],['Bangladesh',7],['Indonesia',6],['Vietnam',5],['Thailand',4]],
+ exp:[['India',38],['Vietnam',15],['Thailand',13],['Pakistan',10],['United States of America',5],['Myanmar',4]],
+ imp:[['Philippines',9],['Indonesia',7],['Nigeria',4],['China',3],['Saudi Arabia',3],['Malaysia',3]],
+ note:'Most rice is eaten in the country where it grows, so only about one bowl in ten crosses a border, and India alone sells over a third of that.',
+ src:[['USDA FAS Grain: World Markets and Trade','https://www.fas.usda.gov/data/grain-world-markets-and-trade'],['USDA PSD Online','https://apps.fas.usda.gov/psdonline/app/index.html']],
+ news:[['India allows non basmati white rice exports, boosting global supplies','South China Morning Post','https://www.scmp.com/news/asia/south-asia/article/3280380/india-allows-non-basmati-white-rice-exports-boosts-global-supplies','2024 09']]},
+
+{id:'wheat', n:'Wheat', kind:'food', unit:'million tonnes', year:2024,
+ world:'about 800 million tonnes grown in 2024/25; about 210 million tonnes traded',
+ prod:[['China',17],['India',14],['Russia',10],['United States of America',7],['Canada',4],['Australia',4]],
+ exp:[['Russia',21],['Canada',12],['Australia',11],['United States of America',11],['Ukraine',7],['Argentina',6]],
+ imp:[['Egypt',6],['Indonesia',6],['Algeria',4],['Philippines',3],['Bangladesh',3],['Morocco',3]],
+ note:'Countries with hot, dry or crowded land such as Egypt and Bangladesh buy wheat for bread and flour from big cool farm countries like Russia and Canada.',
+ src:[['USDA FAS Grain: World Markets and Trade','https://www.fas.usda.gov/data/grain-world-markets-and-trade'],['FAOSTAT','https://www.fao.org/faostat/en/']],
+ news:[]},
+
+{id:'maize', n:'Maize (corn)', kind:'food', unit:'million tonnes', year:2024,
+ world:'about 1,220 million tonnes grown in 2024/25; about 190 million tonnes traded',
+ prod:[['United States of America',31],['China',24],['Brazil',11],['Argentina',4],['India',3],['Ukraine',2]],
+ exp:[['United States of America',38],['Brazil',21],['Argentina',18],['Ukraine',12]],
+ imp:[['Mexico',13],['Japan',8],['South Korea',6],['Vietnam',6],['Egypt',4],['Colombia',3]],
+ note:'Maize is the most grown grain on Earth, and most of it feeds chickens, pigs and cows or is turned into fuel rather than eaten by people directly.',
+ src:[['USDA FAS Grain: World Markets and Trade','https://www.fas.usda.gov/data/grain-world-markets-and-trade'],['USDA PSD Online','https://apps.fas.usda.gov/psdonline/app/index.html']],
+ news:[]},
+
+{id:'soybeans', n:'Soybeans', kind:'farm', unit:'million tonnes', year:2024,
+ world:'about 425 million tonnes grown in 2024/25; about 180 million tonnes traded',
+ prod:[['Brazil',40],['United States of America',28],['Argentina',12],['China',5],['India',3],['Paraguay',2]],
+ exp:[['Brazil',57],['United States of America',28],['Paraguay',4],['Canada',3],['Argentina',3]],
+ imp:[['China',60],['Mexico',4],['Egypt',2],['Japan',2],['Thailand',2],['Turkey',2]],
+ note:'China buys about six of every ten soybeans sold abroad, mostly to crush into oil and into meal that feeds its huge number of pigs.',
+ src:[['USDA FAS Oilseeds: World Markets and Trade','https://www.fas.usda.gov/data/oilseeds-world-markets-and-trade'],['USDA PSD Online','https://apps.fas.usda.gov/psdonline/app/index.html']],
+ news:[]},
+
+{id:'coffee', n:'Coffee', kind:'farm', unit:'million bags of 60 kg', year:2024,
+ world:'about 174 million bags grown in 2024/25 (about 10.5 million tonnes)',
+ prod:[['Brazil',37],['Vietnam',17],['Colombia',8],['Indonesia',6],['Ethiopia',5],['Honduras',3]],
+ exp:[['Brazil',33],['Vietnam',15],['Colombia',9],['Honduras',4],['Uganda',4],['Indonesia',4]],
+ imp:[['United States of America',20],['Germany',14],['Italy',7],['Japan',5],['Belgium',4],['Spain',3]],
+ note:'Coffee grows only in warm tropical hills, but most cups are drunk in cooler rich countries, so beans travel a long way from farm to cafe.',
+ src:[['USDA FAS Coffee: World Markets and Trade','https://apps.fas.usda.gov/psdonline/circulars/coffee.pdf'],['International Coffee Organization','https://ico.org/']],
+ news:[['USDA cuts estimate of world coffee production for 2024/25 to 174.4 million bags','Comunicaffe','https://www.comunicaffe.com/usda-biannual-report-cuts-estimate-of-world-production-for-2024-25-to-174-4-million','2025 12']]},
+
+{id:'cocoa', n:'Cocoa', kind:'farm', unit:'million tonnes of beans', year:2024,
+ world:'about 4.7 million tonnes grown in 2024/25',
+ prod:[["Côte d'Ivoire",39],['Ghana',13],['Ecuador',10],['Cameroon',6],['Nigeria',6],['Indonesia',4]],
+ exp:[["Côte d'Ivoire",40],['Ghana',12],['Ecuador',12],['Cameroon',7],['Nigeria',7]],
+ imp:[['Netherlands',22],['United States of America',9],['Malaysia',8],['Belgium',8],['Germany',7],['Indonesia',6]],
+ note:'About two thirds of cocoa grows in West Africa, but most of it is turned into chocolate in Europe and America.',
+ src:[['International Cocoa Organization (ICCO)','https://www.icco.org/'],['ICCO Quarterly Bulletin of Cocoa Statistics','https://www.icco.org/november-2025-quarterly-bulletin-of-cocoa-statistics/']],
+ news:[['Cocoa soars above 12,000 dollars a ton to reach fresh record on supply fears','Bloomberg','https://www.bloomberg.com/news/articles/2024-12-18/cocoa-soars-above-12-000-to-reach-fresh-record-on-supply-fears','2024 12']]},
+
+{id:'tea', n:'Tea', kind:'farm', unit:'million tonnes', year:2023,
+ world:'about 6.5 to 7 million tonnes grown in 2023; about 1.9 million tonnes traded',
+ prod:[['China',50],['India',21],['Kenya',8],['Turkey',4],['Sri Lanka',4],['Vietnam',2]],
+ exp:[['Kenya',30],['China',19],['Sri Lanka',13],['India',12],['Vietnam',6]],
+ imp:[['Pakistan',13],['Russia',8],['United Arab Emirates',6],['United States of America',6],['United Kingdom',5],['Egypt',4]],
+ note:'China and India drink most of their own tea, so Kenya, which drinks little of its crop, is the biggest seller of tea to the world.',
+ src:[['FAOSTAT','https://www.fao.org/faostat/en/'],['ITC Trade Map','https://www.trademap.org/']],
+ news:[]},
+
+{id:'sugar', n:'Sugar', kind:'food', unit:'million tonnes (raw value)', year:2024,
+ world:'about 180 million tonnes made in 2024/25; about 63 million tonnes traded',
+ prod:[['Brazil',24],['India',16],['China',6],['Thailand',6],['United States of America',5],['Pakistan',4]],
+ exp:[['Brazil',55],['Thailand',11],['Australia',6],['Guatemala',3],['India',3],['Mexico',2]],
+ imp:[['Indonesia',9],['China',7],['United States of America',5],['Bangladesh',4],['Algeria',4],['Malaysia',3]],
+ note:'Most sugar comes from sugar cane grown in warm places, and Brazil sells more than half of all the sugar traded in the world.',
+ src:[['USDA FAS Sugar: World Markets and Trade','https://www.fas.usda.gov/data/sugar-world-markets-and-trade'],['USDA PSD Online','https://apps.fas.usda.gov/psdonline/app/index.html']],
+ news:[]},
+
+{id:'palm_oil', n:'Palm oil', kind:'farm', unit:'million tonnes', year:2024,
+ world:'about 79 million tonnes made in 2024/25; about 44 million tonnes traded',
+ prod:[['Indonesia',59],['Malaysia',24],['Thailand',4],['Colombia',3],['Nigeria',2]],
+ exp:[['Indonesia',50],['Malaysia',37],['Thailand',2],['Guatemala',2],['Papua New Guinea',2]],
+ imp:[['India',20],['China',9],['Pakistan',8],['Bangladesh',3],['Egypt',3],['Kenya',2]],
+ note:'Indonesia and Malaysia grow over four fifths of palm oil, the cheap cooking oil used in South Asian kitchens and in many soaps and snacks.',
+ src:[['USDA FAS Oilseeds: World Markets and Trade','https://www.fas.usda.gov/data/oilseeds-world-markets-and-trade'],['USDA PSD Online','https://apps.fas.usda.gov/psdonline/app/index.html']],
+ news:[]},
+
+{id:'cotton', n:'Cotton', kind:'farm', unit:'million bales of 480 lb (about 218 kg)', year:2024,
+ world:'about 120 million bales grown in 2024/25 (about 26 million tonnes); about 42 million bales traded',
+ prod:[['China',26],['India',20],['Brazil',14],['United States of America',12],['Pakistan',4],['Australia',4]],
+ exp:[['Brazil',29],['United States of America',26],['Australia',12],['Benin',3],['India',3],['Greece',2]],
+ imp:[['Bangladesh',19],['Vietnam',17],['Pakistan',13],['China',11],['Turkey',9],['Indonesia',5]],
+ note:'Bangladesh grows almost no cotton but has thousands of spinning mills and garment factories, so it buys raw cotton and sells finished clothes.',
+ src:[['USDA FAS Cotton: World Markets and Trade','https://www.fas.usda.gov/data/cotton-world-markets-and-trade'],['USDA PSD Online','https://apps.fas.usda.gov/psdonline/app/index.html']],
+ news:[]},
+
+{id:'jute', n:'Jute', kind:'farm', unit:'million tonnes of fibre', year:2023,
+ world:'about 2.7 million tonnes grown in 2023',
+ prod:[['India',66],['Bangladesh',30],['Uzbekistan',1],['China',1]],
+ exp:[['Bangladesh',70],['India',25]],
+ imp:[['China',20],['India',18],['Pakistan',15],['Turkey',6],['United States of America',5]],
+ note:'Jute, the golden fibre, grows in the wet Bengal delta; India uses most of its own crop while Bangladesh is the top seller of raw jute and jute yarn.',
+ src:[['FAOSTAT','https://www.fao.org/faostat/en/'],['ITC Trade Map','https://www.trademap.org/']],
+ news:[]},
+
+{id:'fish', n:'Fish and seafood', kind:'food', unit:'million tonnes of aquatic animals', year:2022,
+ world:'about 185 million tonnes caught and farmed in 2022; trade worth about 195 billion US dollars',
+ prod:[['China',36],['Indonesia',8],['India',8],['Vietnam',5],['Peru',3],['Russia',3]],
+ exp:[['China',12],['Norway',11],['Vietnam',6],['Ecuador',5],['India',5],['Chile',5]],
+ imp:[['United States of America',15],['China',11],['Japan',9],['Spain',5],['France',4]],
+ note:'Over half of the fish people eat now comes from fish farms, and shrimp, salmon and tuna are the most valuable kinds traded.',
+ src:[['FAO The State of World Fisheries and Aquaculture 2024','https://www.fao.org/publications/home/fao-flagship-publications/the-state-of-world-fisheries-and-aquaculture'],['FAOSTAT','https://www.fao.org/faostat/en/']],
+ news:[]},
+
+{id:'garments', n:'Ready made garments', kind:'industry', unit:'billion US dollars of exports', year:2024,
+ world:'about 560 billion US dollars of clothing exported in 2024',
+ prod:[],
+ exp:[['China',29],['Bangladesh',7],['Vietnam',6],['Italy',5],['Germany',4],['Turkey',3]],
+ imp:[['United States of America',17],['Germany',7],['Japan',5],['France',5],['United Kingdom',4],['Spain',4]],
+ note:'Sewing clothes needs many hands, so countries with lots of workers like Bangladesh and Vietnam make shirts and jeans for shops in rich countries.',
+ src:[['WTO Global Trade Outlook and Statistics','https://www.wto.org/english/res_e/statis_e/statis_e.htm'],['Bangladesh Export Promotion Bureau','https://epb.gov.bd/']],
+ news:[['Exports rose 8 percent to 48 billion dollars in FY25 despite economic headwinds','The Daily Star','https://www.thedailystar.net/business/news/exports-rose-8-48b-fy25-despite-economic-headwinds-3931286','2025 07'],['Apparel exports to US rose 14 percent in FY25','The Daily Star','https://www.thedailystar.net/business/news/apparel-exports-us-rose-14-fy25-3938066','2025 07']]},
+
+{id:'crude_oil', n:'Crude oil', kind:'energy', unit:'million barrels per day', year:2024,
+ world:'about 97 million barrels per day produced in 2024; about 43 million barrels per day of crude traded',
+ prod:[['United States of America',21],['Saudi Arabia',11],['Russia',11],['Canada',6],['Iraq',5],['China',4]],
+ exp:[['Saudi Arabia',15],['Russia',11],['United States of America',9],['Canada',9],['Iraq',8],['United Arab Emirates',7]],
+ imp:[['China',25],['United States of America',15],['India',11],['South Korea',6],['Japan',6],['Germany',4]],
+ note:'The United States now pumps the most oil, but Gulf countries sell the most abroad because they use far less than they produce.',
+ src:[['Energy Institute Statistical Review of World Energy','https://www.energyinst.org/statistical-review'],['US EIA','https://www.eia.gov/international/data/world']],
+ news:[]},
+
+{id:'lng', n:'Liquefied natural gas (LNG)', kind:'energy', unit:'million tonnes', year:2024,
+ world:'about 411 million tonnes of LNG traded in 2024 (production shares are for all natural gas)',
+ prod:[['United States of America',25],['Russia',15],['Iran',6],['China',6],['Canada',5],['Qatar',4]],
+ exp:[['United States of America',21],['Australia',20],['Qatar',19],['Russia',8],['Malaysia',7],['Nigeria',3]],
+ imp:[['China',19],['Japan',16],['South Korea',11],['India',6],['Taiwan',5],['France',4]],
+ note:'Gas is cooled until it turns into a liquid so it can cross oceans in special ships, and in 2024 the United States was the biggest seller for the second year running.',
+ src:[['IGU World LNG Report','https://www.igu.org/resources/'],['US EIA Today in Energy','https://www.eia.gov/todayinenergy/detail.php?id=64844']],
+ news:[['The United States remained the largest LNG exporter in 2024','US EIA','https://www.eia.gov/todayinenergy/detail.php?id=64844','2025 03']]},
+
+{id:'coal', n:'Coal', kind:'energy', unit:'million tonnes', year:2024,
+ world:'about 9,200 million tonnes mined in 2024, a record; about 1,500 million tonnes traded',
+ prod:[['China',52],['India',11],['Indonesia',9],['United States of America',5],['Australia',5],['Russia',5]],
+ exp:[['Indonesia',36],['Australia',23],['Russia',13],['United States of America',7],['South Africa',5],['Colombia',4]],
+ imp:[['China',35],['India',17],['Japan',11],['South Korea',7],['Vietnam',4],['Taiwan',4]],
+ note:'Coal still makes a large share of Asian electricity and steel, so ships carry it from Indonesia and Australia to China, India and Japan.',
+ src:[['IEA Coal 2024','https://www.iea.org/reports/coal-2024'],['Energy Institute Statistical Review of World Energy','https://www.energyinst.org/statistical-review']],
+ news:[]},
+
+{id:'iron_ore', n:'Iron ore', kind:'mineral', unit:'million tonnes (usable ore)', year:2024,
+ world:'about 2,500 million tonnes mined in 2024',
+ prod:[['Australia',37],['Brazil',17],['China',11],['India',11],['Russia',4],['Iran',4]],
+ exp:[['Australia',55],['Brazil',24],['South Africa',4],['Canada',4]],
+ imp:[['China',74],['Japan',6],['South Korea',4],['Germany',2]],
+ note:'Iron ore is the rock that becomes steel, and China, which makes over half the steel in the world, buys about three quarters of all iron ore traded.',
+ src:[['USGS Mineral Commodity Summaries 2025: Iron ore','https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-iron-ore.pdf'],['Australia Resources and Energy Quarterly','https://www.industry.gov.au/publications/resources-and-energy-quarterly']],
+ news:[]},
+
+{id:'copper', n:'Copper', kind:'mineral', unit:'million tonnes of copper in ore', year:2024,
+ world:'about 23 million tonnes mined in 2024',
+ prod:[['Chile',23],['Dem. Rep. Congo',14],['Peru',11],['China',8],['Indonesia',5],['United States of America',5]],
+ exp:[['Chile',26],['Peru',22],['Indonesia',7],['Australia',6],['Brazil',4],['Mexico',4]],
+ imp:[['China',60],['Japan',14],['South Korea',6],['Spain',3],['India',2]],
+ note:'Copper carries electricity in every wire, motor and solar farm; it is mined mostly in the Andes and Africa and smelted mostly in China.',
+ src:[['USGS Mineral Commodity Summaries 2025: Copper','https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-copper.pdf'],['OEC: Copper ore','https://oec.world/en/profile/hs/copper-ore']],
+ news:[['United States puts a 50 percent tariff on imported copper products','The White House','https://www.whitehouse.gov/fact-sheets/2025/07/fact-sheet-president-donald-j-trump-takes-action-to-address-the-threat-to-national-security-from-imports-of-copper/','2025 07']]},
+
+{id:'lithium', n:'Lithium', kind:'mineral', unit:'thousand tonnes of lithium content', year:2024,
+ world:'about 240 thousand tonnes mined in 2024 (not counting the United States)',
+ prod:[['Australia',37],['Chile',20],['China',17],['Zimbabwe',9],['Argentina',8],['Brazil',4]],
+ exp:[['Australia',40],['Chile',25],['Argentina',10],['Zimbabwe',10]],
+ imp:[['China',70],['South Korea',10],['Japan',7]],
+ note:'Lithium is the light metal inside phone and car batteries; Australia digs it from hard rock, Chile and Argentina pump it from salty lakes, and China refines most of it.',
+ src:[['USGS Mineral Commodity Summaries 2025: Lithium','https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-lithium.pdf'],['IEA Global Critical Minerals Outlook','https://www.iea.org/reports/global-critical-minerals-outlook-2025']],
+ news:[]},
+
+{id:'rare_earths', n:'Rare earths', kind:'mineral', unit:'thousand tonnes of rare earth oxide', year:2024,
+ world:'about 380 thousand tonnes mined in 2024',
+ prod:[['China',71],['United States of America',12],['Myanmar',8],['Australia',3],['Thailand',3],['Nigeria',3]],
+ exp:[['China',70],['Malaysia',8],['Myanmar',6],['United States of America',5]],
+ imp:[['China',30],['Japan',15],['United States of America',12],['Germany',6],['South Korea',5]],
+ note:'Rare earths make the strong magnets in wind turbines, electric cars and phones, and China mines most of them and processes about nine tenths.',
+ src:[['USGS Mineral Commodity Summaries 2025: Rare earths','https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-rare-earths.pdf'],['IEA Global Critical Minerals Outlook','https://www.iea.org/reports/global-critical-minerals-outlook-2025']],
+ news:[['China tightens export controls on rare earth industry','The Star','https://www.thestar.com.my/aseanplus/aseanplus-news/2025/10/09/china-tightens-export-controls-on-rare-earth-industry','2025 10']]},
+
+{id:'gold', n:'Gold', kind:'mineral', unit:'tonnes mined', year:2024,
+ world:'about 3,300 tonnes mined in 2024',
+ prod:[['China',11],['Russia',9],['Australia',9],['Canada',6],['United States of America',5],['Ghana',4]],
+ exp:[['Switzerland',20],['United Kingdom',9],['United Arab Emirates',9],['United States of America',7],['Australia',4],['Canada',4]],
+ imp:[['Switzerland',20],['China',15],['India',10],['United Arab Emirates',9],['United Kingdom',8]],
+ note:'Most mined gold is flown to refineries in Switzerland and Dubai, melted into bars, then sold to banks and to jewellers in India and China.',
+ src:[['USGS Mineral Commodity Summaries 2025: Gold','https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-gold.pdf'],['World Gold Council','https://www.gold.org/goldhub/data']],
+ news:[]},
+
+{id:'semiconductors', n:'Semiconductors (integrated circuits)', kind:'industry', unit:'billion US dollars of exports', year:2023,
+ world:'about 900 billion US dollars of chips exported in 2023 (production shares are chip making capacity)',
+ prod:[['China',24],['South Korea',19],['Taiwan',18],['Japan',13],['United States of America',10]],
+ exp:[['Taiwan',20],['China',16],['South Korea',11],['Malaysia',8],['Japan',4],['Vietnam',4]],
+ imp:[['China',30],['Taiwan',9],['Vietnam',7],['South Korea',5],['Malaysia',5],['Mexico',3]],
+ note:'A single chip may cross many borders: designed in America, made in Taiwan, tested in Malaysia and fitted into a phone in China or Vietnam.',
+ src:[['OEC: Integrated circuits','https://oec.world/en/profile/hs/integrated-circuits'],['WTO Global Trade Outlook and Statistics','https://www.wto.org/english/res_e/statis_e/statis_e.htm']],
+ news:[]},
+
+{id:'cars', n:'Cars', kind:'industry', unit:'million vehicles made; billion US dollars of exports', year:2024,
+ world:'about 92 million vehicles made in 2024; car exports worth about 950 billion US dollars',
+ prod:[['China',34],['United States of America',11],['Japan',9],['India',6],['South Korea',4],['Germany',4]],
+ exp:[['Germany',17],['Japan',10],['China',9],['South Korea',7],['United States of America',6],['Mexico',5]],
+ imp:[['United States of America',22],['Germany',6],['United Kingdom',5],['France',5],['Italy',4],['Canada',4]],
+ note:'China makes about a third of all vehicles in the world and has become the largest car exporter by number, while Germany still earns the most from selling cars abroad.',
+ src:[['OICA Production Statistics','https://www.oica.net/production-statistics/'],['OEC: Cars','https://oec.world/en/profile/hs/cars']],
+ news:[]},
+
+{id:'smartphones', n:'Smartphones', kind:'industry', unit:'billion phones shipped; billion US dollars of exports', year:2024,
+ world:'about 1.2 billion smartphones sold in 2024',
+ prod:[['China',65],['India',14],['Vietnam',10]],
+ exp:[['China',50],['Vietnam',11],['India',6],['United States of America',4],['United Arab Emirates',4]],
+ imp:[['United States of America',17],['United Arab Emirates',5],['Japan',5],['Germany',4],['Netherlands',3]],
+ note:'Most phones are put together in giant factories in China, but more and more are now made in India and Vietnam.',
+ src:[['OEC: Telephones','https://oec.world/en/profile/hs/telephones'],['ITC Trade Map','https://www.trademap.org/']],
+ news:[]},
+
+{id:'pharma', n:'Pharmaceuticals (medicines)', kind:'industry', unit:'billion US dollars of exports', year:2023,
+ world:'about 800 billion US dollars of medicines exported in 2023',
+ prod:[],
+ exp:[['Germany',14],['Switzerland',13],['Ireland',10],['United States of America',8],['Belgium',7],['Netherlands',6]],
+ imp:[['United States of America',22],['Germany',8],['Switzerland',6],['Belgium',5],['China',5],['Netherlands',4]],
+ note:'Europe sells the most costly new medicines, while India is called the pharmacy of the world because it makes cheap copies of medicines, called generics, for over 200 countries.',
+ src:[['OEC: Packaged medicaments','https://oec.world/en/profile/hs/packaged-medicaments'],['WTO Global Trade Outlook and Statistics','https://www.wto.org/english/res_e/statis_e/statis_e.htm']],
+ news:[]},
+
+{id:'potash', n:'Potash fertiliser', kind:'mineral', unit:'million tonnes of potassium oxide', year:2024,
+ world:'about 44 to 46 million tonnes mined in 2024',
+ prod:[['Canada',33],['Russia',20],['Belarus',15],['China',14],['Israel',5],['Germany',5]],
+ exp:[['Canada',37],['Russia',20],['Belarus',18],['Israel',5],['Jordan',4],['Germany',4]],
+ imp:[['Brazil',20],['China',18],['United States of America',16],['Indonesia',6],['India',5],['Malaysia',3]],
+ note:'Potash is a salt dug from old dried seas that feeds crops; farm giants such as Brazil, India and Bangladesh must buy it because they have none of their own.',
+ src:[['USGS Mineral Commodity Summaries 2025: Potash','https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-potash.pdf'],['Natural Resources Canada: Potash facts','https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/potash-facts']],
+ news:[]}
+];
+
+window.CPROF = {
+'Bangladesh':{ex:['Knitwear','Woven garments','Home textiles','Jute goods','Leather and shoes'],im:['Cotton','Fuel','Machinery','Food grains','Fertiliser'],sp:['Garments','Jute','Remittances','Shrimp','Shipbreaking'],pt:['United States of America','Germany','China','India','United Kingdom'],bl:['SAARC','BIMSTEC','OIC','Commonwealth','D8'],fta:[['South Asia','SAFTA','2006'],['Asia Pacific','Asia Pacific Trade Agreement','1976'],['Bhutan','Preferential Trade Agreement','2022'],['European Union','Everything But Arms access','2001']],exV:'about 48 billion US dollars (fiscal year 2025)'},
+'India':{ex:['Refined fuel','Phones and electronics','Medicines','Gems and jewellery','Rice'],im:['Crude oil','Gold','Electronics','Coal','Vegetable oil'],sp:['Software services','Generic medicines','Rice','Diamonds','Spices'],pt:['United States of America','China','United Arab Emirates','Saudi Arabia','Russia'],bl:['G20','BRICS','SAARC','BIMSTEC','SCO','Commonwealth'],fta:[['ASEAN','ASEAN India FTA','2010'],['United Arab Emirates','India UAE CEPA','2022'],['Australia','India Australia ECTA','2022'],['EFTA','India EFTA TEPA','2025']],exV:'about 440 billion US dollars (2024)'},
+'Pakistan':{ex:['Home textiles','Garments','Cotton yarn','Rice','Leather'],im:['Oil and gas','Palm oil','Machinery','Cotton','Iron and steel'],sp:['Textiles','Basmati rice','Sports goods','Surgical tools','Remittances'],pt:['China','United States of America','United Arab Emirates','Saudi Arabia','United Kingdom'],bl:['SAARC','OIC','SCO','ECO','Commonwealth'],fta:[['China','China Pakistan FTA','2007'],['South Asia','SAFTA','2006'],['Sri Lanka','Pakistan Sri Lanka FTA','2005'],['Malaysia','Malaysia Pakistan CEPA','2008']],exV:'about 32 billion US dollars (fiscal year 2025)'},
+'Nepal':{ex:['Soybean oil','Carpets','Cardamom','Tea','Yarn'],im:['Fuel','Steel','Rice','Machinery','Gold'],sp:['Tourism','Remittances','Hydropower','Carpets','Cardamom'],pt:['India','China','United States of America','Germany','United Arab Emirates'],bl:['SAARC','BIMSTEC','LDC group'],fta:[['South Asia','SAFTA','2006'],['India','India Nepal Treaty of Trade','2009']],exV:'about 2 billion US dollars (fiscal year 2025)'},
+'Sri Lanka':{ex:['Garments','Tea','Rubber goods','Coconut products','Spices'],im:['Fuel','Fabric','Machinery','Food','Medicines'],sp:['Ceylon tea','Cinnamon','Gems','Tourism','Garments'],pt:['United States of America','India','China','United Kingdom','Germany'],bl:['SAARC','BIMSTEC','Commonwealth'],fta:[['India','India Sri Lanka FTA','2000'],['Pakistan','Pakistan Sri Lanka FTA','2005'],['South Asia','SAFTA','2006']],exV:'about 13 billion US dollars (2024)'},
+'Myanmar':{ex:['Natural gas','Garments','Rice','Beans and pulses','Rare earths'],im:['Fuel','Machinery','Fabric','Fertiliser','Vehicles'],sp:['Jade','Teak','Rice','Rubies','Rare earths'],pt:['China','Thailand','India','Japan','Malaysia'],bl:['ASEAN','BIMSTEC'],fta:[['ASEAN','ASEAN Free Trade Area','1997'],['China','ASEAN China FTA','2010'],['India','ASEAN India FTA','2010']],exV:'about 15 billion US dollars (2024, estimate)'},
+'China':{ex:['Electronics','Machinery','Electric cars','Steel','Clothing'],im:['Chips','Crude oil','Iron ore','Soybeans','Natural gas'],sp:['Factory of the world','Solar panels','Batteries','Rare earths','Ships'],pt:['United States of America','Japan','South Korea','Vietnam','Russia'],bl:['G20','BRICS','APEC','RCEP','SCO','WTO'],fta:[['ASEAN','ASEAN China FTA','2010'],['Asia Pacific','RCEP','2022'],['South Korea','China Korea FTA','2015'],['Australia','China Australia FTA','2015']],exV:'about 3.6 trillion US dollars (2024)'},
+'Japan':{ex:['Cars','Car parts','Chip making tools','Machinery','Steel'],im:['Liquefied gas','Crude oil','Coal','Medicines','Chips'],sp:['Cars','Robots','Electronics','Anime','Precision tools'],pt:['China','United States of America','South Korea','Taiwan','Australia'],bl:['G7','G20','APEC','RCEP','CPTPP','OECD'],fta:[['European Union','EU Japan EPA','2019'],['Pacific','CPTPP','2018'],['Asia Pacific','RCEP','2022'],['United States of America','US Japan Trade Agreement','2020']],exV:'about 710 billion US dollars (2024)'},
+'South Korea':{ex:['Chips','Cars','Ships','Refined fuel','Phones'],im:['Crude oil','Chips','Natural gas','Coal','Machinery'],sp:['Memory chips','Shipbuilding','K pop','Batteries','Cars'],pt:['China','United States of America','Vietnam','Japan','Australia'],bl:['G20','APEC','RCEP','OECD'],fta:[['United States of America','KORUS FTA','2012'],['European Union','EU Korea FTA','2011'],['China','China Korea FTA','2015'],['Asia Pacific','RCEP','2022']],exV:'about 680 billion US dollars (2024)'},
+'Indonesia':{ex:['Coal','Palm oil','Nickel and steel','Natural gas','Shoes and clothes'],im:['Fuel','Machinery','Chips','Wheat','Iron and steel'],sp:['Palm oil','Nickel','Coal','Spices','Coffee'],pt:['China','United States of America','Japan','India','Malaysia'],bl:['ASEAN','G20','BRICS','APEC','RCEP','OIC'],fta:[['ASEAN','ASEAN Free Trade Area','1992'],['Asia Pacific','RCEP','2022'],['Australia','Indonesia Australia CEPA','2020'],['Japan','Japan Indonesia EPA','2008']],exV:'about 265 billion US dollars (2024)'},
+'Malaysia':{ex:['Chips','Electronics','Palm oil','Liquefied gas','Refined fuel'],im:['Chips','Fuel','Machinery','Metals','Chemicals'],sp:['Chip testing','Palm oil','Rubber gloves','Tin','Tourism'],pt:['China','United States of America','Japan','Taiwan','Thailand'],bl:['ASEAN','APEC','RCEP','CPTPP','OIC','Commonwealth'],fta:[['ASEAN','ASEAN Free Trade Area','1992'],['Pacific','CPTPP','2022'],['Asia Pacific','RCEP','2022'],['Japan','Malaysia Japan EPA','2006']],exV:'about 340 billion US dollars (2024)'},
+'Thailand':{ex:['Computers and parts','Cars and pickups','Rubber','Rice','Gems and jewellery'],im:['Crude oil','Machinery','Chips','Chemicals','Gold'],sp:['Rice','Car making','Tourism','Rubber','Sugar'],pt:['United States of America','China','Japan','Malaysia','Vietnam'],bl:['ASEAN','APEC','RCEP','BIMSTEC'],fta:[['ASEAN','ASEAN Free Trade Area','1992'],['Asia Pacific','RCEP','2022'],['Australia','Thailand Australia FTA','2005'],['Japan','Japan Thailand EPA','2007']],exV:'about 300 billion US dollars (2024)'},
+'Vietnam':{ex:['Phones','Computers and parts','Machinery','Clothes and shoes','Furniture'],im:['Chips','Machinery','Fabric','Plastics','Fuel'],sp:['Phone assembly','Coffee','Rice','Cashews','Shoes'],pt:['United States of America','China','South Korea','Japan','Taiwan'],bl:['ASEAN','APEC','RCEP','CPTPP'],fta:[['European Union','EU Vietnam FTA','2020'],['Pacific','CPTPP','2019'],['Asia Pacific','RCEP','2022'],['United Kingdom','UK Vietnam FTA','2021']],exV:'about 405 billion US dollars (2024)'},
+'Philippines':{ex:['Chips','Electronics','Coconut oil','Bananas','Nickel ore'],im:['Fuel','Chips','Rice','Vehicles','Machinery'],sp:['Call centres','Remittances','Coconuts','Bananas','Nurses'],pt:['United States of America','China','Japan','South Korea','Taiwan'],bl:['ASEAN','APEC','RCEP'],fta:[['ASEAN','ASEAN Free Trade Area','1992'],['Asia Pacific','RCEP','2023'],['Japan','Japan Philippines EPA','2008'],['EFTA','EFTA Philippines FTA','2018']],exV:'about 73 billion US dollars (2024)'},
+'Saudi Arabia':{ex:['Crude oil','Refined fuel','Plastics','Chemicals','Fertiliser'],im:['Cars','Machinery','Phones','Medicines','Food'],sp:['Oil','Petrochemicals','Dates','Hajj travel'],pt:['China','India','Japan','South Korea','United Arab Emirates'],bl:['G20','OPEC','GCC','Arab League','OIC'],fta:[['Gulf','GCC Customs Union','2003'],['Arab world','Greater Arab Free Trade Area','1998'],['Singapore','GCC Singapore FTA','2013']],exV:'about 300 billion US dollars (2024)'},
+'United Arab Emirates':{ex:['Crude oil','Gold','Refined fuel','Phones (re exports)','Aluminium'],im:['Gold','Phones','Cars','Jewellery','Machinery'],sp:['Trade hub','Gold trading','Airlines','Ports','Tourism'],pt:['China','India','Saudi Arabia','Iraq','United States of America'],bl:['OPEC','GCC','Arab League','OIC','BRICS'],fta:[['Gulf','GCC Customs Union','2003'],['India','India UAE CEPA','2022'],['Indonesia','UAE Indonesia CEPA','2023'],['Turkey','UAE Turkey CEPA','2023']],exV:'about 500 billion US dollars including re exports (2024, estimate)'},
+'Qatar':{ex:['Liquefied gas','Crude oil','Refined fuel','Plastics','Fertiliser'],im:['Cars','Machinery','Food','Aircraft parts','Medicines'],sp:['LNG','Helium','Airlines','Gas wealth'],pt:['China','India','Japan','South Korea','United Kingdom'],bl:['GCC','Arab League','OIC','GECF'],fta:[['Gulf','GCC Customs Union','2003'],['Arab world','Greater Arab Free Trade Area','1998'],['EFTA','GCC EFTA FTA','2014']],exV:'about 90 billion US dollars (2024)'},
+'Iran':{ex:['Crude oil','Plastics','Steel','Pistachios','Saffron'],im:['Corn and grains','Machinery','Car parts','Soybeans','Medicines'],sp:['Oil','Pistachios','Saffron','Carpets','Caviar'],pt:['China','United Arab Emirates','Turkey','Iraq','India'],bl:['OPEC','OIC','SCO','BRICS','ECO'],fta:[['Eurasian Economic Union','Iran EAEU FTA','2025'],['Pakistan','Iran Pakistan Preferential Trade Agreement','2006']],exV:'about 80 billion US dollars (2024, estimate)'},
+'Iraq':{ex:['Crude oil','Refined fuel','Dates','Sulphur'],im:['Machinery','Cars','Food','Electricity and gas','Medicines'],sp:['Oil','Dates','Ancient history'],pt:['China','India','United Arab Emirates','Turkey','United States of America'],bl:['OPEC','Arab League','OIC'],fta:[['Arab world','Greater Arab Free Trade Area','1998']],exV:'about 100 billion US dollars (2024, estimate)'},
+'Turkey':{ex:['Cars and parts','Clothes','Machinery','Steel','Gold'],im:['Fuel','Gold','Machinery','Chips','Iron scrap'],sp:['Hazelnuts','Textiles','Tourism','TV dramas','Construction'],pt:['Germany','Russia','China','United States of America','United Kingdom'],bl:['G20','OECD','NATO','OIC','EU Customs Union'],fta:[['European Union','EU Turkey Customs Union','1995'],['United Kingdom','UK Turkey FTA','2021'],['South Korea','Korea Turkey FTA','2013'],['United Arab Emirates','UAE Turkey CEPA','2023']],exV:'about 260 billion US dollars (2024)'},
+'Israel':{ex:['Chips','Diamonds','Medicines','Medical devices','Defence equipment'],im:['Diamonds','Fuel','Cars','Machinery','Food'],sp:['Tech startups','Cyber security','Drip irrigation','Diamonds'],pt:['United States of America','China','Germany','United Kingdom','Ireland'],bl:['OECD'],fta:[['United States of America','US Israel FTA','1985'],['European Union','EU Israel Association Agreement','2000'],['United Arab Emirates','Israel UAE CEPA','2023'],['South Korea','Israel Korea FTA','2022']],exV:'about 60 billion US dollars of goods (2024)'},
+'Egypt':{ex:['Natural gas and fuel','Fertiliser','Fruit and vegetables','Clothes','Plastics'],im:['Wheat','Fuel','Machinery','Corn','Medicines'],sp:['Suez Canal fees','Tourism','Cotton','Remittances'],pt:['China','United States of America','Saudi Arabia','Italy','Turkey'],bl:['AU','Arab League','OIC','BRICS','COMESA'],fta:[['European Union','EU Egypt Association Agreement','2004'],['Arab world','Greater Arab Free Trade Area','1998'],['Africa','AfCFTA','2021'],['Morocco and others','Agadir Agreement','2007']],exV:'about 45 billion US dollars (2024)'},
+'Nigeria':{ex:['Crude oil','Liquefied gas','Fertiliser','Cocoa','Sesame'],im:['Refined fuel','Wheat','Machinery','Cars','Medicines'],sp:['Oil','Nollywood films','Cocoa','Music'],pt:['India','Spain','Netherlands','China','United States of America'],bl:['AU','ECOWAS','OPEC','OIC','Commonwealth'],fta:[['West Africa','ECOWAS Trade Liberalisation Scheme','1990'],['Africa','AfCFTA','2021']],exV:'about 55 billion US dollars (2024)'},
+'Ethiopia':{ex:['Gold','Coffee','Oilseeds','Flowers','Khat'],im:['Fuel','Machinery','Fertiliser','Vehicles','Wheat'],sp:['Coffee','Flowers','Ethiopian Airlines','Leather'],pt:['China','United Arab Emirates','United States of America','Saudi Arabia','Somalia'],bl:['AU','BRICS','COMESA','IGAD'],fta:[['Africa','AfCFTA','2021']],exV:'about 8 billion US dollars (fiscal year 2025, boosted by gold)'},
+'Kenya':{ex:['Tea','Cut flowers','Coffee','Vegetables','Clothes'],im:['Fuel','Machinery','Palm oil','Iron and steel','Vehicles'],sp:['Tea','Flowers','Safari tourism','Mobile money'],pt:['Uganda','United States of America','Netherlands','Pakistan','China'],bl:['AU','EAC','COMESA','Commonwealth'],fta:[['East Africa','EAC Customs Union','2005'],['European Union','EU Kenya EPA','2024'],['United Kingdom','UK Kenya EPA','2021'],['Africa','AfCFTA','2021']],exV:'about 8 billion US dollars (2024)'},
+'South Africa':{ex:['Platinum','Gold','Coal','Iron ore','Cars'],im:['Fuel','Machinery','Phones','Vehicles','Medicines'],sp:['Platinum','Chrome','Wine','Citrus','Mining'],pt:['China','United States of America','Germany','India','Japan'],bl:['G20','BRICS','AU','SADC','SACU','Commonwealth'],fta:[['Southern Africa','SACU','1910'],['Southern Africa','SADC Free Trade Area','2008'],['European Union','EU SADC EPA','2016'],['Africa','AfCFTA','2021']],exV:'about 110 billion US dollars (2024)'},
+'Dem. Rep. Congo':{ex:['Copper','Cobalt','Crude oil','Diamonds','Gold'],im:['Machinery','Fuel','Food','Vehicles','Medicines'],sp:['Cobalt','Copper','Rainforest','Coltan'],pt:['China','Zambia','United Arab Emirates','South Africa','Tanzania'],bl:['AU','SADC','EAC','COMESA'],fta:[['East Africa','EAC membership','2022'],['Africa','AfCFTA','2022']],exV:'about 27 billion US dollars (2024, estimate)'},
+'Ghana':{ex:['Gold','Cocoa','Crude oil','Cashews','Manganese'],im:['Fuel','Machinery','Vehicles','Rice','Plastics'],sp:['Gold','Cocoa','Kente cloth'],pt:['Switzerland','China','United Arab Emirates','India','South Africa'],bl:['AU','ECOWAS','Commonwealth'],fta:[['European Union','EU Ghana EPA','2016'],['United Kingdom','UK Ghana Trade Partnership','2021'],['Africa','AfCFTA','2021']],exV:'about 20 billion US dollars (2024)'},
+'Morocco':{ex:['Cars','Phosphate fertiliser','Wiring for cars','Clothes','Tomatoes and fruit'],im:['Fuel','Machinery','Car parts','Wheat','Fabric'],sp:['Phosphate','Car making','Argan oil','Tourism'],pt:['Spain','France','China','United States of America','Italy'],bl:['AU','Arab League','OIC'],fta:[['European Union','EU Morocco Association Agreement','2000'],['United States of America','US Morocco FTA','2006'],['United Kingdom','UK Morocco Association Agreement','2021'],['Arab world','Agadir Agreement','2007']],exV:'about 45 billion US dollars (2024)'},
+'Russia':{ex:['Crude oil','Refined fuel','Natural gas','Coal','Wheat'],im:['Machinery','Cars','Phones','Medicines','Chips'],sp:['Oil and gas','Wheat','Nickel','Fertiliser','Timber'],pt:['China','India','Turkey','Kazakhstan','Belarus'],bl:['G20','BRICS','EAEU','SCO','APEC','OPEC Plus'],fta:[['Eurasian Economic Union','EAEU single market','2015'],['Vietnam','EAEU Vietnam FTA','2016'],['Iran','Iran EAEU FTA','2025'],['Serbia','EAEU Serbia FTA','2021']],exV:'about 430 billion US dollars (2024)'},
+'Ukraine':{ex:['Corn','Sunflower oil','Wheat','Iron ore','Soybeans'],im:['Fuel','Cars','Machinery','Medicines','Weapons'],sp:['Sunflower oil','Grain','Iron ore','IT services'],pt:['Poland','China','Germany','Turkey','Spain'],bl:['EU candidate'],fta:[['European Union','EU Ukraine DCFTA','2016'],['United Kingdom','UK Ukraine Agreement','2021'],['Canada','Canada Ukraine FTA','2017']],exV:'about 42 billion US dollars (2024)'},
+'Germany':{ex:['Cars','Machinery','Medicines','Chemicals','Electrical goods'],im:['Machinery','Cars and parts','Natural gas','Chips','Medicines'],sp:['Cars','Machines','Chemicals','Engineering'],pt:['United States of America','China','France','Netherlands','Poland'],bl:['EU','G7','G20','OECD','NATO'],fta:[['EU single market','EU Single Market','1993'],['Japan','EU Japan EPA','2019'],['Canada','EU Canada CETA','2017'],['South Korea','EU Korea FTA','2011']],exV:'about 1.66 trillion US dollars (2024)'},
+'France':{ex:['Aircraft','Medicines','Cars','Wine and spirits','Perfume and cosmetics'],im:['Fuel','Cars','Machinery','Clothes','Phones'],sp:['Aircraft','Wine','Fashion','Cheese','Nuclear power'],pt:['Germany','Belgium','Italy','Spain','United States of America'],bl:['EU','G7','G20','OECD','NATO'],fta:[['EU single market','EU Single Market','1993'],['Japan','EU Japan EPA','2019'],['Canada','EU Canada CETA','2017'],['Vietnam','EU Vietnam FTA','2020']],exV:'about 640 billion US dollars (2024)'},
+'United Kingdom':{ex:['Gold','Cars','Medicines','Jet engines','Whisky'],im:['Gold','Cars','Fuel','Phones','Medicines'],sp:['Banking','Whisky','Jet engines','Universities','Music'],pt:['United States of America','Germany','Netherlands','China','France'],bl:['G7','G20','OECD','NATO','CPTPP','Commonwealth'],fta:[['European Union','UK EU Trade and Cooperation Agreement','2021'],['Pacific','CPTPP','2024'],['Japan','UK Japan CEPA','2021'],['Australia','UK Australia FTA','2023']],exV:'about 520 billion US dollars of goods (2024)'},
+'Italy':{ex:['Machinery','Medicines','Cars and parts','Clothes and fashion','Food and wine'],im:['Fuel','Natural gas','Cars','Medicines','Metals'],sp:['Fashion','Pasta','Olive oil','Sports cars','Machinery'],pt:['Germany','France','United States of America','Spain','China'],bl:['EU','G7','G20','OECD','NATO'],fta:[['EU single market','EU Single Market','1993'],['Japan','EU Japan EPA','2019'],['Canada','EU Canada CETA','2017'],['South Korea','EU Korea FTA','2011']],exV:'about 670 billion US dollars (2024)'},
+'Spain':{ex:['Cars','Medicines','Fruit and vegetables','Olive oil','Pork'],im:['Fuel','Cars and parts','Natural gas','Medicines','Clothes'],sp:['Olive oil','Tourism','Citrus','Wind power'],pt:['France','Germany','Italy','Portugal','China'],bl:['EU','OECD','NATO'],fta:[['EU single market','EU Single Market','1993'],['Mexico','EU Mexico Global Agreement','2000'],['Japan','EU Japan EPA','2019'],['Canada','EU Canada CETA','2017']],exV:'about 420 billion US dollars (2024)'},
+'Netherlands':{ex:['Chip making machines','Refined fuel','Medicines','Flowers','Food'],im:['Crude oil','Phones and computers','Medicines','Natural gas','Cars'],sp:['Port of Rotterdam','Tulips','Chip making machines','Dairy'],pt:['Germany','Belgium','France','China','United States of America'],bl:['EU','OECD','NATO'],fta:[['EU single market','EU Single Market','1993'],['Japan','EU Japan EPA','2019'],['Canada','EU Canada CETA','2017'],['South Korea','EU Korea FTA','2011']],exV:'about 960 billion US dollars including re exports (2024)'},
+'Poland':{ex:['Machinery','Cars and parts','Furniture','Food','Batteries'],im:['Machinery','Fuel','Cars','Chemicals','Phones'],sp:['Furniture','Apples','Batteries','Video games'],pt:['Germany','France','Czechia','United Kingdom','China'],bl:['EU','OECD','NATO'],fta:[['European Union','EU membership','2004'],['Japan','EU Japan EPA','2019'],['Canada','EU Canada CETA','2017']],exV:'about 380 billion US dollars (2024)'},
+'United States of America':{ex:['Refined fuel and crude oil','Aircraft','Medicines','Natural gas','Soybeans and corn'],im:['Cars','Phones and computers','Medicines','Crude oil','Machinery'],sp:['Technology','Aircraft','Films','Farm goods','Universities'],pt:['Mexico','Canada','China','Germany','Japan'],bl:['G7','G20','APEC','OECD','NATO','USMCA'],fta:[['Canada and Mexico','USMCA','2020'],['South Korea','KORUS FTA','2012'],['Australia','US Australia FTA','2005'],['Central America','CAFTA DR','2006']],exV:'about 2.1 trillion US dollars (2024)'},
+'Canada':{ex:['Crude oil','Cars','Natural gas','Gold','Timber'],im:['Cars','Machinery','Phones','Medicines','Fuel'],sp:['Oil','Potash','Maple syrup','Timber','Uranium'],pt:['United States of America','China','Mexico','United Kingdom','Japan'],bl:['G7','G20','APEC','OECD','NATO','USMCA','CPTPP'],fta:[['United States of America and Mexico','USMCA','2020'],['European Union','EU Canada CETA','2017'],['Pacific','CPTPP','2018'],['South Korea','Canada Korea FTA','2015']],exV:'about 570 billion US dollars (2024)'},
+'Mexico':{ex:['Cars and parts','Computers','Crude oil','TV screens','Avocados'],im:['Car parts','Chips','Fuel','Machinery','Corn'],sp:['Car making','Avocados','Silver','Tequila','Tourism'],pt:['United States of America','China','Canada','Germany','South Korea'],bl:['G20','APEC','OECD','USMCA','CPTPP','Pacific Alliance'],fta:[['United States of America and Canada','USMCA','2020'],['European Union','EU Mexico Global Agreement','2000'],['Pacific','CPTPP','2018'],['Latin America','Pacific Alliance','2016']],exV:'about 620 billion US dollars (2024)'},
+'Brazil':{ex:['Soybeans','Crude oil','Iron ore','Sugar','Coffee'],im:['Fuel','Fertiliser','Machinery','Chips','Medicines'],sp:['Soybeans','Coffee','Beef','Iron ore','Aircraft'],pt:['China','United States of America','Argentina','Netherlands','Germany'],bl:['G20','BRICS','Mercosur'],fta:[['South America','Mercosur','1991'],['Israel','Mercosur Israel FTA','2010'],['Egypt','Mercosur Egypt FTA','2017']],exV:'about 337 billion US dollars (2024)'},
+'Argentina':{ex:['Soybean meal','Corn','Crude oil','Soybean oil','Beef'],im:['Machinery','Fuel','Car parts','Chemicals','Phones'],sp:['Beef','Soybeans','Wine','Lithium','Football'],pt:['Brazil','China','United States of America','Chile','India'],bl:['G20','Mercosur'],fta:[['South America','Mercosur','1991'],['Chile','Mercosur Chile Agreement','1996'],['Israel','Mercosur Israel FTA','2011']],exV:'about 80 billion US dollars (2024)'},
+'Chile':{ex:['Copper','Lithium','Salmon','Fruit','Wine'],im:['Fuel','Cars','Machinery','Phones','Clothes'],sp:['Copper','Lithium','Salmon','Cherries','Wine'],pt:['China','United States of America','Japan','South Korea','Brazil'],bl:['APEC','OECD','CPTPP','Pacific Alliance'],fta:[['China','Chile China FTA','2006'],['United States of America','US Chile FTA','2004'],['European Union','EU Chile Interim Trade Agreement','2025'],['Pacific','CPTPP','2023']],exV:'about 100 billion US dollars (2024)'},
+'Australia':{ex:['Iron ore','Coal','Liquefied gas','Gold','Beef'],im:['Refined fuel','Cars','Phones and computers','Medicines','Machinery'],sp:['Iron ore','Lithium','Wool','Universities','Tourism'],pt:['China','Japan','South Korea','United States of America','India'],bl:['G20','APEC','OECD','RCEP','CPTPP','Commonwealth'],fta:[['China','China Australia FTA','2015'],['United States of America','US Australia FTA','2005'],['Asia Pacific','RCEP','2022'],['United Kingdom','UK Australia FTA','2023']],exV:'about 340 billion US dollars (2024)'}
+};
 </script>
 <script>/* src/audio/sfx.js */
 /* =====================================================================
@@ -2893,7 +3204,50 @@ const stars=i=>'★'.repeat(i+1)+'<span style="opacity:.25">'+'★'.repeat(4-i)+
 const tierTag=w=>`<span class="tierp" style="--tc:${TIERS[w.tier][2]}"><b>${stars(w.tier)}</b> ${TIERS[w.tier][1]}</span>`;
 function circleIds(){const s=new Set();FS.follow.forEach(a=>s.add(a));(LME.links||[]).forEach(l=>s.add(l[0]));(LME.stops||[]).forEach(st=>(st.w||[]).forEach(a=>s.add(a)));s.delete('persona');s.delete('me');return [...s].filter(a=>ACC[a])}
 let wFil='all';
-function circleView(){const me=workOf('me'),ids=circleIds(),C=ids.map(workOf),W=Object.keys(LIFE).filter(k=>ACC[k]&&!ACC[k].hist&&k!=='persona').map(workOf),H=HIST.map(h=>workOf(h.id));
+/* ================= CIRCLE: kinds of circles, find people by field, requests, circle value ================= */
+const CP_N=['Ayesha Rahman','Tanvir Hasan','Nadia Islam','Rafiq Chowdhury','Sara Ahmed','Imran Hossain','Fatima Noor','Daniel Okafor','Amina Yusuf','Lin Wei','Kenji Sato','Priya Sharma','Omar Haddad','Elena Petrova','Lucas Silva','Zainab Bello','Hamza Malik','Maya Cohen','Ahmed Karim','Grace Mensah','Yusuf Ali','Sofia Rossi','Arjun Mehta','Leila Haidari'];
+const CP_C=['Bangladesh','Bangladesh','Bangladesh','Bangladesh','Bangladesh','Bangladesh','Pakistan','Nigeria','Kenya','China','Japan','India','Jordan','Russia','Brazil','Nigeria','Pakistan','Israel','Egypt','Ghana','Turkey','Italy','India','Afghanistan'];
+const CP_F=['law','physics','medicine','economics','literature','computing','fiqh','engineering','environment','math','architecture','education','history','chemistry','music','law','computing','biology','theology','agriculture','philosophy','art','economics','poetry'];
+const CP_R=['Student','Student','Professional','Professional','Student','Professional','Scholar','Professional','Student','Professional','Professional','Teacher','Teacher','Student','Professional','Student','Student','Professional','Scholar','Professional','Student','Professional','Student','Student'];
+const CPEOPLE=CP_N.map((n,i)=>({id:'cp'+i,n,ct:CP_C[i],f:CP_F[i],role:CP_R[i],imp:[4,2,30,22,6,18,12,26,9,20,24,15,14,3,11,5,7,19,13,28,4,16,8,3][i],what:{law:'Studies law and runs a free legal help desk',physics:'Builds solar lamps with a physics club',medicine:'Doctor at a district hospital',economics:'Works on microloans for small shops',literature:'Writes short stories in Bangla',computing:'Builds apps for schools',fiqh:'Teaches Islamic law and ethics of business',engineering:'Civil engineer building flood safe roads',environment:'Plants mangroves with her class',math:'Teaches maths online to 2,000 students',architecture:'Designs low cost homes',education:'Village school teacher',history:'Collects oral histories',chemistry:'Tests water quality',music:'Runs a youth music band',biology:'Researches crop diseases',theology:'Leads interfaith study circles',agriculture:'Helps farmers grow more with less water',philosophy:'Debate club captain',art:'Restores old paintings',poetry:'Writes poems about home'}[CP_F[i]]}));
+const CPBY=Object.fromEntries(CPEOPLE.map(p=>[p.id,p]));
+let FR=store.get('friends',null)||{friends:[],sent:[],inbox:['cp7','cp11','cp0'],declined:[]};const frSave=()=>store.set('friends',FR);
+let cTab='circle',cfF='all',cfR='all',cfQ='';
+const KINDS=[['Family','The first circle. Parents, brothers, sisters, grandparents.','Visit, help at home, listen to their stories.','#ffc861'],['Close friends','3 to 5 people you trust fully, who tell you the truth.','Meet often, keep promises, stand by them in hard times.','#ff8fb8'],['Study circle','Friends who learn with you and push you to do better.','Study together weekly, teach each other.','#8ff0bf'],['Mentors','1 or 2 people further on the road than you.','Ask good questions and act on their advice.','#7fd4ff'],['Other fields','Friends who know what you do not: a lawyer, a scientist, an artist, a doctor.','Ask how they think; bring them into your projects.','#c9a7ff'],['People you help','Younger people who learn from you.','Teach one person what you know well.','#9fe870'],['Community and faith','Neighbours, your mosque, temple or church, local groups.','Serve together, not only pray or meet together.','#f1dfae'],['World circle','Friends in other countries and cultures.','Learn their language and see the world through their eyes.','#ff8a3d']];
+const IDEAL=[['Close friends you trust',3,'close'],['Mentors ahead of you',1,'mentor'],['Friends in other domains',4,'domains'],['Someone you help',1,'help'],['Friends in other countries',2,'world']];
+function frList(){return FR.friends.map(id=>CPBY[id]).filter(Boolean)}
+function circleValue(){const fr=frList(),ids=circleIds(),C=ids.map(workOf);const fv=fr.reduce((s,p)=>s+p.imp,0),cv=C.reduce((s,w)=>s+w.score,0);const doms={};fr.forEach(p=>{const d=FLD[p.f]&&FLD[p.f].dom;if(d)doms[d]=(doms[d]||0)+p.imp});C.forEach(w=>{});return {total:fv+cv,fv,cv,n:fr.length+C.length,doms}}
+function idealCheck(){const fr=frList(),meC=(PROF&&PROF.country)||'Bangladesh';const doms=new Set(fr.map(p=>FLD[p.f]&&FLD[p.f].dom).filter(Boolean));
+ return {close:Math.min(fr.length,3),mentor:fr.filter(p=>p.role==='Professional'||p.role==='Teacher'||p.role==='Scholar').length+(circleIds().length?1:0),domains:doms.size,help:(LME.links||[]).length?1:0,world:new Set(fr.map(p=>p.ct).filter(c=>c!==meC)).size}}
+function circleView(){const v=circleValue(),ic=idealCheck(),inb=FR.inbox.filter(id=>CPBY[id]);
+ return `<div class="vhead"><div><span class="lb">// PEOPLE · CIRCLE</span><h1>Who you walk with</h1><p>Find friends from every field, see what an ideal circle looks like, and watch the value of your circle grow with the good its people do in the world.</p></div></div>
+ <div class="card ticks cval"><div class="cvm"><small>CIRCLE VALUE</small><b class="tnum">${v.total}</b><span>World impact points of everyone in your circle</span></div><div><small>PEOPLE</small><b class="tnum">${v.n}</b></div><div><small>FRIENDS</small><b class="tnum">${FR.friends.length}</b></div><div><small>DOMAINS COVERED</small><b class="tnum">${ic.domains} / ${Object.keys(DOM).length}</b></div><div><small>REQUESTS</small><b class="tnum" style="color:${inb.length?'var(--signal)':'inherit'}">${inb.length}</b></div></div>
+ <div class="ftabs">${[['circle','My circle'],['find','Find people'],['req',`Requests${inb.length?' · '+inb.length:''}`],['kinds','Kinds of circles']].map(([k,l])=>`<button class="ftab" type="button" data-ctab="${k}" aria-selected="${cTab===k}">${esc(l)}</button>`).join('')}</div>
+ ${cTab==='find'?findPeople():cTab==='req'?frRequests():cTab==='kinds'?circleKinds(ic):myFriends()+circleOverview()}`}
+const pcard=(p,act)=>`<div class="card cpc" style="--fc:${FLD[p.f]?fCol(p.f):'#e4ecf1'}"><div class="kph"><div class="kav">${esc(p.n[0])}</div><div><b>${esc(p.n)}</b><span class="label">${esc(p.role)} · ${esc(cName(p.ct))}</span></div><span class="cimp tnum">${p.imp}<small>impact</small></span></div><div class="kfs"><span class="kchip" style="--fc:${fCol(p.f)}">${esc(FLD[p.f].n)}</span><span class="sample">Sample</span></div><p>${esc(p.what)}</p><div class="cpa">${act}</div></div>`;
+function myFriends(){const fr=frList();return `<span class="sec2">Your friends · ${fr.length}</span>${fr.length?`<div class="cgrid">${fr.map(p=>pcard(p,`<button class="btn" type="button" data-funf="${p.id}">Remove</button>`)).join('')}</div>`:`<div class="card cempty"><p>No friends added yet. Find people by field and send a request.</p><button class="btn hot" type="button" data-ctab="find">Find people</button></div>`}`}
+function findPeople(){const q=cfQ.toLowerCase();const list=CPEOPLE.filter(p=>!FR.friends.includes(p.id)&&(cfF==='all'||FLD[p.f].dom===cfF||p.f===cfF)&&(cfR==='all'||p.role===cfR)&&(!q||(p.n+' '+p.ct+' '+FLD[p.f].n+' '+p.what).toLowerCase().includes(q)));
+ return `<div class="card cfind"><input id="cfQ" placeholder="Search a name, country or field, for example lawyer or science" value="${esc(cfQ)}"><select id="cfF" aria-label="Field"><option value="all">Every field</option>${Object.values(DOM).map(d=>`<optgroup label="${esc(d.n)}"><option value="${d.id}" ${cfF===d.id?'selected':''}>All of ${esc(d.n)}</option>${Object.values(FLD).filter(f=>f.dom===d.id).map(f=>`<option value="${f.id}" ${cfF===f.id?'selected':''}>${esc(f.n)}</option>`).join('')}</optgroup>`).join('')}</select><select id="cfR" aria-label="Role">${['all','Student','Professional','Teacher','Scholar'].map(r=>`<option value="${r}" ${cfR===r?'selected':''}>${r==='all'?'Anyone':r}</option>`).join('')}</select></div>
+ <p class="label" style="margin:0">${list.length} people · sample profiles until real accounts open</p>
+ <div class="cgrid">${list.map(p=>pcard(p,FR.sent.includes(p.id)?`<button class="btn" type="button" data-fcancel="${p.id}">Request sent · cancel</button>`:FR.inbox.includes(p.id)?`<button class="btn hot" type="button" data-facc="${p.id}">Accept their request</button>`:`<button class="btn hot" type="button" data-fsend="${p.id}">＋ Send friend request</button>`)).join('')||'<div class="card cempty"><p>Nobody matches. Try another field.</p></div>'}</div>`}
+function frRequests(){const inb=FR.inbox.filter(id=>CPBY[id]).map(id=>CPBY[id]),sent=FR.sent.map(id=>CPBY[id]).filter(Boolean);
+ return `<span class="sec2">Asking to join your circle · ${inb.length}</span>${inb.length?`<div class="cgrid">${inb.map(p=>pcard(p,`<button class="btn hot" type="button" data-facc="${p.id}">Accept</button><button class="btn" type="button" data-fdec="${p.id}">Decline</button>`)).join('')}</div>`:'<div class="card cempty"><p>No new requests.</p></div>'}
+ <span class="sec2">You asked · ${sent.length}</span>${sent.length?`<div class="cgrid">${sent.map(p=>pcard(p,`<span class="label">Waiting for an answer</span><button class="btn" type="button" data-fcancel="${p.id}">Cancel</button>`)).join('')}</div>`:'<div class="card cempty"><p>You have not sent any requests yet.</p></div>'}`}
+function circleKinds(ic){const v=circleValue();return `<div class="two"><div class="card cideal"><h2>The ideal friend circle</h2><svg viewBox="0 0 300 300" class="cring" role="img" aria-label="Ideal circle"><circle cx="150" cy="150" r="140" class="r3"/><circle cx="150" cy="150" r="98" class="r2"/><circle cx="150" cy="150" r="56" class="r1"/><circle cx="150" cy="150" r="20" class="r0"/><text x="150" y="154" class="t0">YOU</text><text x="150" y="104" class="t1">CLOSE FRIENDS</text><text x="150" y="62" class="t1">MENTORS · STUDY CIRCLE</text><text x="150" y="24" class="t1">OTHER FIELDS · WORLD</text></svg>
+  ${IDEAL.map(([l,n,k])=>{const have=ic[k],ok=have>=n;return `<div class="crow"><i style="background:${ok?'var(--ok)':'var(--warn)'}"></i><span>${esc(l)}</span><b class="tnum">${have} / ${n}</b></div>`}).join('')}
+  <p class="label" style="margin-top:10px">Domains your friends cover</p><div class="kfs">${Object.values(DOM).map(d=>`<span class="kchip" style="--fc:${v.doms[d.id]?d.c:'#5e6c74'}">${esc(d.n)}${v.doms[d.id]?' · '+v.doms[d.id]:''}</span>`).join('')}</div></div>
+ <div class="card"><h2>How circle value works</h2><p style="color:var(--ink-dim);margin:0 0 10px">Every person has impact points for real work recorded on their life map: people taught, patients treated, trees planted, problems solved. Your circle value adds up the impact of everyone in your circle. A circle of people doing good for the world lifts everyone in it.</p><div class="kv"><div><span class="label">From friends</span><b>${v.fv}</b></div><div><span class="label">From people you follow</span><b>${v.cv}</b></div><div><span class="label">Total</span><b>${v.total}</b></div></div></div></div>
+ <span class="sec2">Kinds of circles</span><div class="ckinds">${KINDS.map(([n,d,how,c])=>`<div class="card ck" style="--kc:${c}"><b>${esc(n)}</b><p>${esc(d)}</p><span class="label">How to grow it</span><p>${esc(how)}</p></div>`).join('')}</div>`}
+function frBind(el){const re=()=>{frSave();const sc=$('stage').scrollTop;drawOther();$('stage').scrollTop=sc};
+ el.querySelectorAll('[data-ctab]').forEach(b=>b.onclick=()=>{cTab=b.dataset.ctab;drawOther()});
+ el.querySelectorAll('[data-fsend]').forEach(b=>b.onclick=()=>{FR.sent.push(b.dataset.fsend);re();toast('Friend request sent')});
+ el.querySelectorAll('[data-fcancel]').forEach(b=>b.onclick=()=>{FR.sent=FR.sent.filter(x=>x!==b.dataset.fcancel);re()});
+ el.querySelectorAll('[data-facc]').forEach(b=>b.onclick=()=>{const id=b.dataset.facc;FR.inbox=FR.inbox.filter(x=>x!==id);FR.sent=FR.sent.filter(x=>x!==id);if(!FR.friends.includes(id))FR.friends.push(id);re();toast(CPBY[id].n+' joined your circle')});
+ el.querySelectorAll('[data-fdec]').forEach(b=>b.onclick=()=>{FR.inbox=FR.inbox.filter(x=>x!==b.dataset.fdec);FR.declined.push(b.dataset.fdec);re()});
+ el.querySelectorAll('[data-funf]').forEach(b=>b.onclick=()=>{FR.friends=FR.friends.filter(x=>x!==b.dataset.funf);re()});
+ if($('cfQ')){let tm;$('cfQ').oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{cfQ=e.target.value;drawOther();const q=$('cfQ');q.focus();q.setSelectionRange(q.value.length,q.value.length)},250)};$('cfF').onchange=e=>{cfF=e.target.value;drawOther()};$('cfR').onchange=e=>{cfR=e.target.value;drawOther()}}}
+
+function circleOverview(){const me=workOf('me'),ids=circleIds(),C=ids.map(workOf),W=Object.keys(LIFE).filter(k=>ACC[k]&&!ACC[k].hist&&k!=='persona').map(workOf),H=HIST.map(h=>workOf(h.id));
  const avg=a=>a.length?Math.round(a.reduce((s,w)=>s+w.score,0)/a.length):0,cA=avg(C),wA=avg(W),hA=avg(H);
  const target=[PROF&&PROF.sector,...(LME.commit||[]).map(x=>x.k)].filter(Boolean);
  const secCount={};SECT.forEach(s=>secCount[s]=0);C.forEach(w=>w.secs.forEach(s=>secCount[s]=(secCount[s]||0)+1));
@@ -2904,7 +3258,7 @@ function circleView(){const me=workOf('me'),ids=circleIds(),C=ids.map(workOf),W=
  const rel=w=>{const d=w.score-me.score;return d>12?['Further on the road',`+${d}`,'#ffc861']:d<-12?['You can help them',`${d}`,'#7f8c95']:['Walking beside you',d>=0?'+'+d:''+d,'#5ee0a0']};
  const line=C.length?`You walk mostly with <b style="color:${TIERS[most][2]}">${TIERS[most][1]}s</b>. Your circle is ${cA>wA+5?'<b>ahead of</b>':cA<wA-5?'<b>behind</b>':'<b>level with</b>'} the people of the world on Persona${target.length?`, and you want to work on <b>${esc(target.join(', '))}</b>`:''}.`:'Your circle is empty. Follow people in the feed, or add who you worked with on your life map.';
  const next=me.tier<4?`To reach <b style="color:${TIERS[me.tier+1][2]}">${TIERS[me.tier+1][1]}</b> you need ${TIERS[me.tier+1][0]-me.score} more points. ${me.tier+1>=2?'Add real work with impact to your life map.':'Finish cards in your book and add the places you learned.'}`:'You are at the top level. Lift your circle.';
- return `<div class="vhead"><div class="lb">// PEOPLE · CIRCLE</div><h1>Who you walk with</h1><p>See what your friends and the people you follow actually do, at what level, and where you need to go next. Levels count recorded work and impact on Persona. They never measure a person’s worth, and everyone starts as a Seed.</p></div>
+ return `<span class="sec2">Your level and the people you follow</span><p class="label" style="margin:0">Levels count recorded work and impact on Persona. They never measure a person’s worth, and everyone starts as a Seed.</p>
  <div class="card ticks circ">
   <div class="cst">${[['You',me.score,'var(--signal)'],['Your circle',cA,'#ff8fb8'],['People of the world',wA,'#4fb3ff'],['History makers',hA,'#ffc861']].map(([l,s,c])=>`<div><span class="label">${l}</span><b style="color:${c}">${s}</b>${tierTag({tier:tierOf(s)})}</div>`).join('')}</div>
   <div class="ladder" aria-label="Level ladder">
@@ -3441,7 +3795,7 @@ system:()=>`<div class="vhead"><div><h1>How Persona connects</h1><p>One loop tie
  <div class="vhead"><div><h1 style="font-size:18px">Plan</h1></div></div>
  <div class="phases">${[['Phase 1 · now','The atlas',['Real globe and flat map','28 stations, 7 threads, 38 places of worship','World watch with 15 situations','Feed, profiles, country rooms','Sample Mentors, Commons, passport'],1],['Phase 2','Deep content',['Hundreds of stations with full talks','Full Bangla and recorded voices','Live conflict data, OpenStreetMap worship data']],['Phase 3','Real people',['Accounts and parent consent','Telegram bridge and messages','Verified Mentors, moderated rooms']],['Phase 4','Apps and launch',['Installable phone app','Android and iOS','GitHub and public website']]].map(([a,b,l,n])=>`<div class="card ticks ph ${n?'now':''}"><span class="label" style="${n?'color:var(--signal)':''}">${a}</span><b>${b}</b><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`};
 function drawOther(){const el=$('v-other');if(view!=='relations')stopRel();el.innerHTML=V[view]();if(view==='relations')setTimeout(relInit,0);
- if(view==='circle')circleBind(el);if(view==='feed'){feedFx(el);if(!incTimer)scheduleInc(true)}if(view[0]==='z'&&V[view])zBind(el);if(view==='ostads')mBind(el);if(view==='journey')jBind(el);if(['fields','places','history'].includes(view))learnBind(el);if(view==='watch'||view==='names')worldBind(el);if(view==='hall')hallBind(el);
+ if(view==='circle'){circleBind(el);frBind(el)}if(view==='feed'){feedFx(el);if(!incTimer)scheduleInc(true)}if(view[0]==='z'&&V[view])zBind(el);if(view==='ostads')mBind(el);if(view==='journey')jBind(el);if(['fields','places','history'].includes(view))learnBind(el);if(view==='watch'||view==='names')worldBind(el);if(view==='hall')hallBind(el);
  el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
  el.querySelectorAll('[data-thread]').forEach(b=>b.onclick=()=>openThread(b.dataset.thread));
  el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{qi=+b.dataset.q;drawOther()});
