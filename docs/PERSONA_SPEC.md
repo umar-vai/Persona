@@ -1,6 +1,6 @@
 # Persona: full vision and system specification
 
-Version 0.8, 10 December 2026. This document describes the whole idea so that any developer, any cloud service or any Claude session can continue the work without asking again.
+Version 0.9, 10 December 2026. This document describes the whole idea so that any developer, any cloud service or any Claude session can continue the work without asking again.
 
 ## 1. The goal in one paragraph
 
@@ -23,7 +23,7 @@ Persona is a living map of the world. A person, starting from about 10 to 12 yea
 * English is the default language; Bangla is a switch. Content is written for young readers.
 * Writing style for the owner: no dash characters in visible text.
 
-## 4. Modules (what exists in v0.8)
+## 4. Modules (what exists in v0.9)
 
 The app has five sections, each with a small sub menu: **Journey** (My journey, My day, Life map, Compass, Book), **World** (Map, Relations, World watch), **Learn** (Stations, Threads, History makers, Commons), **People** (Feed, Circle, Country rooms, Mentors), **Zakat** (Calculator, My giving, World flow). New people answer 9 onboarding questions (name, origin, how they solve problems, values, where right and wrong come from, curiosity, the problem they want to help solve, how they learn, their dream); the answers build an archetype (Seeker, Bridge, Maker, Visionary) and the journey: start, where going, where arrived, impact.
 
@@ -44,7 +44,8 @@ The app has five sections, each with a small sub menu: **Journey** (My journey, 
 | Street level | Embedded OpenStreetMap or Google Maps (road or satellite) at any point; optional Google Maps Embed API key | Built (needs internet; some viewers block embeds) |
 | Commons | 3 big questions with six worldviews and common ground, personal stance | Built |
 | Mentors | Local titles per language and tradition, rank (maqam) from Guide to Elder, checks, full record | Built as sample |
-| 3D globe | Three.js layer under the SVG: dotted land, live day and night, atmosphere, stars; quality Off, Low, Medium, High chosen per device with a speed watchdog; glass panels on High | Built |
+| 3D globe | Three.js layer under the SVG: dotted land, live day and night, atmosphere, stars; quality Off, Low, Medium, High chosen per device with a speed watchdog; glass panels on High | Built (v0.10: `src/3d/scenes/globe.js`) |
+| 3D backdrop | Dotted planet, uplink orbit, signal arcs and dust behind every view except the atlas, pointer parallax, frame caps | Built (v0.10: `src/3d/scenes/backdrop.js`) |
 | Cities | 9,429 cities (all with 50,000 people or more, plus the 5 largest and the capital of every country), shown as you zoom | Built |
 | Life timeline | Gantt style rows: where, from when to when, what, with whom; plans in amber dashes | Built |
 | Relations | 17 country pairs with events (war, conflict, tension, normal, peace, ally, union), mediators, status; animated documentary player with a draggable year | Built, hand snapshot |
@@ -104,7 +105,7 @@ Browser storage keys (prefix `persona.`): `visited`, `notes`, `lang`, `feed`, `l
 
 ## 7. Architecture
 
-**Now (phase 1):** one self contained HTML file. d3 7.9.0, topojson-client 3.1.0 and the world atlas (countries 110m) are inlined, so it opens offline. Fonts load from Google Fonts when online. `build.py` inlines the libraries and `data/cities.txt` into `index.html`. Three.js r128 loads at run time from `vendor/three.min.js`, or from cdnjs, and the page falls back to the SVG globe when WebGL is missing.
+**Now (phase 1):** one self contained HTML file. All Three.js code is in `src/3d` (config, engine, one file per scene) and is inlined by the build. d3 7.9.0, topojson-client 3.1.0 and the world atlas (countries 110m) are inlined, so it opens offline. Fonts load from Google Fonts when online. `build.py` inlines the libraries and `data/cities.txt` into `index.html`. Three.js r128 loads at run time from `vendor/three.min.js`, or from cdnjs, and the page falls back to the SVG globe when WebGL is missing.
 
 **Next:**
 1. Frontend: same UI, split into modules (Vite or Astro), content as JSON, installable as a web app (PWA), then Android and iOS (Capacitor or React Native).
@@ -137,12 +138,18 @@ Direct messages between adults, notifications through the bot, country rooms as 
 
 ## 9. Roadmap
 
-1. **Phase 1, prototype (done, v0.8):** everything in section 4 marked Built.
+1. **Phase 1, prototype (done, v0.9):** everything in section 4 marked Built.
 2. **Phase 2, deep content and live data:** hundreds of stations with full six lantern talks (what, how, do, do not, why, why not), full Bangla, recorded voices, OpenStreetMap worship counts, live World watch, more history makers per sector.
 3. **Phase 3, real people:** accounts with parent consent, Telegram bridge, messages, verified mentors with titles and ranks given by the server, moderated country rooms, shared life maps and circles between friends, mentor dashboards, the central zakat ledger with official zakat bodies.
 4. **Phase 4, apps and launch:** installable web app, Android and iOS, public website, offline packs for schools.
 
-## 10. Design system (console theme)
+## 10. Design system
+
+Note (v0.10): only the Uplink console theme exists in the code. The other three themes and the premium motion below are described but were not found in any saved file; see docs/HANDOFF.md section 5.
+
+Four themes on one token system: Uplink (the console below, default), Aurora (glass and northern lights), Atlas (printed paper atlas, light), Obsidian (black and champagne gold). Shared premium motion: boot sequence, scroll reveal, count up numbers, pointer spotlight, extending corner ticks, sliding indicators, circular theme reveal; all respect reduced motion.
+
+### Uplink (console theme)
 
 Taken from the owner's reference artifact. Near black void `#040506`, panels `#0a0d0f` and `#10161a`, thin ink lines `rgba(214,228,236,.11)` and `.26`, corner tick marks on panels, one signal red `#ff3344`, ok green `#8ff0bf`, warn amber `#ffc861`. Fonts: Chakra Petch (display, uppercase), IBM Plex Mono (tracked uppercase labels), IBM Plex Sans (text), Hind Siliguri (Bangla). Scanlines, a slow sweep, display modes NORMAL, CRT, NVG, FLIR. Layout: icon rail, top bar with search and layer tabs, stage, intel column, status bar; the rail moves to the bottom on phones.
 
@@ -152,7 +159,8 @@ Sources consulted: ISW Russian Offensive Campaign Assessments (Dec 2026), Al Jaz
 
 ## 12. How to continue
 
-1. `npm install` then `python3 build.py` to rebuild `index.html` after editing `src/persona.src.html`.
+1. `npm install` then `npm run build` to rebuild `index.html` after editing `src/persona.src.html` or `src/3d`.
 2. Add content by appending to the data arrays named in section 6.
 3. Keep the console theme, English default with Bangla switch, and no dash characters in visible text.
-4. Do not push to GitHub or publish publicly until the owner asks.
+4. The code lives at https://github.com/umar-vai/Persona. Do not publish the site publicly until the owner asks.
+5. Start with `docs/HANDOFF.md`, the central guide. 3D work: `src/3d/README.md`.

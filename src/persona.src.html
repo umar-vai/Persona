@@ -258,6 +258,14 @@ body.m-crt .fx{background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,t
 @media(max-width:520px){.zin{grid-template-columns:minmax(0,1fr) 110px}.zin em{display:none}.sbar{grid-template-columns:110px minmax(0,1fr) 24px}.mkv{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 #glc{position:absolute;inset:0;pointer-events:none;z-index:0}
+/* 3D backdrop behind every view but the atlas (src/3d/scenes/backdrop.js) */
+#p3dbg{position:fixed;left:0;top:0;z-index:0;pointer-events:none}
+.app{z-index:1}
+body.p3d .card{background:rgba(10,13,15,.84)}
+/* Low end devices: drop the costly screen effects, keep the look */
+body.lowfx .sweep{display:none}
+body.lowfx .fx{background:radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.45) 100%)}
+body.lowfx *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 #fig>svg#globe{position:relative;z-index:1}
 #fig.gl .country{fill:rgba(255,255,255,.012);stroke:rgba(228,236,241,.14)}
 #fig.gl .country:hover{fill:rgba(255,51,68,.14);stroke:rgba(255,51,68,.6)}
@@ -649,7 +657,7 @@ button.kc:hover{border-color:var(--line-2)}
   </aside>
 
   <footer class="status tnum">
-    <span><span class="g">●</span> PERSONA 0.8</span>
+    <span><span class="g">●</span> PERSONA 0.10</span>
     <span><span class="g">●</span> OFFLINE MAP READY</span>
     <span><span class="r">●</span> STAMPS <span id="stS">1</span></span>
     <b id="sN" hidden></b>
@@ -682,10 +690,22 @@ button.kc:hover{border-color:var(--line-2)}
  .globebox{height:58vh;min-height:360px}
  .stage{padding-bottom:16px}
 }
+/* Responsive safety net (added with the Three.js work) */
+.kvrow span,.card p,.card li,.dos p{overflow-wrap:anywhere}
+.ft{flex-wrap:wrap;gap:6px}
+.lsel span,.status>*{flex-shrink:0}
+@media(max-width:1000px){.status .push,.status>span:nth-child(2){display:none}}
+.kvrow span:first-child{white-space:normal}
+@media(max-width:900px){.flow[style*="repeat(5"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}.flow[style*="repeat(5"] .node::after{display:none}}
+@media(max-width:600px){.flow[style]{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:640px){.mbar{right:58px;flex-wrap:wrap}.mbar .ibtn{padding-left:8px;padding-right:8px}}
+@media(max-height:560px) and (min-width:641px){.globebox{min-height:300px;height:calc(100vh - 170px)}}
+@media(min-width:1800px){.app{grid-template-columns:96px minmax(0,1fr) 420px}}
 </style>
 
 <!--LIBS-->
 <!--CITIES-->
+<!--3D-->
 <script>
 {
 /* ================= DATA ================= */
@@ -1004,7 +1024,7 @@ const vis=(lon,lat)=>mode!=='globe'||d3.geoDistance([lon,lat],[-rot[0],-rot[1]])
 const pt=(lon,lat)=>{const p=proj([lon,lat]);return p?`translate(${p[0].toFixed(1)},${p[1].toFixed(1)})`:''};
 function render(ts){if(mode==='globe')proj.rotate(rot);else proj.rotate([rot[0],0]);if(typeof glDraw==='function')glDraw();
  if(mode==='globe'){const [cx,cy]=proj.translate();gRing.attr('cx',cx).attr('cy',cy).attr('r',proj.scale()*1.07).attr('display',null)}else gRing.attr('display','none');
- gSphere.attr('d',path({type:'Sphere'})).attr('fill',GL&&mode==='globe'?'rgba(0,0,0,0)':'#06080a');gGrat.attr('d',path(grat));const wOn=layerOn('watch')&&!lifeOn;countries.attr('d',path).classed('csel',d=>sel==='country:'+d.properties.name).style('fill',d=>{if(sel==='country:'+d.properties.name)return null;const w=wOn&&WCOL[d.properties.name];return w?hexA(KIND[w.k].c,.26):null});
+ gSphere.attr('d',path({type:'Sphere'})).attr('fill',glTier&&mode==='globe'?'rgba(0,0,0,0)':'#06080a');gGrat.attr('d',path(grat));const wOn=layerOn('watch')&&!lifeOn;countries.attr('d',path).classed('csel',d=>sel==='country:'+d.properties.name).style('fill',d=>{if(sel==='country:'+d.properties.name)return null;const w=wOn&&WCOL[d.properties.name];return w?hexA(KIND[w.k].c,.26):null});
  gZ.selectAll('path').data(wOn?ZONES:[]).join('path').attr('d',d=>path(d.g)).attr('fill',d=>hexA(KIND[d.k].c,.22)).attr('stroke',d=>KIND[d.k].c).attr('stroke-width',1).attr('stroke-dasharray','3 3').attr('pointer-events','none');
  gMesh.attr('d',path(meshGeo));
  const th=activeThread?TH.find(x=>x.id===activeThread):null;
@@ -1713,56 +1733,30 @@ function mRecord(o,r){const L=LIFE[o.id],c=L?chron(L):[];
   <p class="label">Limits</p><ul>${(r.limit||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
   <p style="margin:6px 0 0;font-size:13px;color:var(--ink-dim)">${(r.sess||0)} sessions taught. No serious complaints on record.</p></div>`}
 function mBind(el){el.querySelectorAll('[data-mpref]').forEach(b=>b.onclick=()=>{MPREF=b.dataset.mpref;store.set('mtitle',MPREF);zRe()});el.querySelectorAll('[data-mopen]').forEach(b=>b.onclick=()=>{mOpen=mOpen===b.dataset.mopen?null:b.dataset.mopen;zRe()});el.querySelectorAll('[data-mall]').forEach(b=>b.onclick=()=>{mShowAll=!mShowAll;zRe()})}
-/* ================= 3D GLOBE (Three.js), quality tiers and fallback ================= */
-const GLQ=['Off','Low','Medium','High'];
-var glPref=store.get('quality','auto'),GL=null,glTier=0,glFrames=[],glFailed=false;
-function detectTier(){try{const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))return 0}catch(e){return 0}
- const mem=navigator.deviceMemory||4,cores=navigator.hardwareConcurrency||4,mob=matchMedia('(pointer:coarse)').matches||innerWidth<700,save=navigator.connection&&navigator.connection.saveData;
- if(save)return 1;if(!mob&&mem>=8&&cores>=8)return 3;if(mem>=4&&cores>=4)return 2;return 1}
-function wantTier(){return glPref==='auto'?detectTier():+glPref}
-function loadThree(cb){if(window.THREE)return cb(true);const add=(src,next)=>{const s=document.createElement('script');s.src=src;s.onload=()=>cb(!!window.THREE);s.onerror=next;document.head.appendChild(s)};
- add('vendor/three.min.js',()=>add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',()=>{glFailed=true;cb(false)}))}
-function sunVec(){const d=new Date(),doy=(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-Date.UTC(d.getUTCFullYear(),0,0))/864e5,h=d.getUTCHours()+d.getUTCMinutes()/60;
- const lon=(12-h)*15*Math.PI/180,lat=23.44*Math.sin(2*Math.PI*(doy-81)/365)*Math.PI/180;return [Math.cos(lat)*Math.sin(lon),Math.sin(lat),Math.cos(lat)*Math.cos(lon)]}
+/* ================= 3D (Three.js) glue =================
+   The 3D scenes themselves live in src/3d (config.js, core.js, scenes/*.js).
+   This block only connects them to the app: which tier, when to show which
+   scene, and the quality button. See src/3d/README.md. */
+const GLQ=P3D.TIER_NAMES;
+var glPref=store.get('quality','auto'),glTier=0,isLandFn=null;
+function wantTier(){return glPref==='auto'?P3D.detectTier():+glPref}
 function landMask(){const w=720,h=360,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');const p=d3.geoEquirectangular().scale(w/(2*Math.PI)).translate([w/2,h/2]);x.fillStyle='#fff';x.beginPath();d3.geoPath(p,x)({type:'FeatureCollection',features:world});x.fill();const D=x.getImageData(0,0,w,h).data;return (lon,lat)=>{const i=Math.min(h-1,Math.max(0,Math.floor((90-lat)/180*h))),j=Math.min(w-1,Math.max(0,Math.floor((lon+180)/360*w)));return D[(i*w+j)*4]>128}}
-function glBuild(tier){glDispose();if(!tier||!window.THREE){document.body.classList.remove('q3');fig.classList.remove('gl');return}
- const T=THREE,cv=document.createElement('canvas');cv.id='glc';cv.setAttribute('aria-hidden','true');fig.insertBefore(cv,fig.firstChild);
- let R;try{R=new T.WebGLRenderer({canvas:cv,antialias:tier>1,alpha:true,powerPreference:tier>2?'high-performance':'default'})}catch(e){cv.remove();glFailed=true;return}
- R.setPixelRatio(Math.min(devicePixelRatio||1,[1,1,1.5,2][tier]));R.setClearColor(0,0);
- const S=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,-5000,5000);cam.position.z=1000;
- const earth=new T.Group();earth.rotation.order='XYZ';S.add(earth);
- const sun=sunVec(),U={uSun:{value:new T.Vector3(...sun)},uSize:{value:[0,1.5,1.8,2.1][tier]*(Math.min(devicePixelRatio||1,2))},uT:{value:0}};
- // ocean sphere with a fresnel rim and day side light
- const sph=new T.Mesh(new T.SphereGeometry(.996,[0,32,48,72][tier],[0,24,32,48][tier]),new T.ShaderMaterial({uniforms:U,vertexShader:'varying vec3 vN;varying vec3 vP;void main(){vN=normalize(normalMatrix*normal);vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:'uniform vec3 uSun;varying vec3 vN;varying vec3 vP;void main(){float rim=pow(1.-max(vN.z,0.),2.6);float day=smoothstep(-.15,.35,dot(normalize(vP),uSun));vec3 c=mix(vec3(.012,.016,.022),vec3(.02,.05,.07),day);c+=vec3(.25,.55,.75)*rim*.55;gl_FragColor=vec4(c,1.);}'}));
- earth.add(sph);
- // land made of dots, brighter where the sun is up
- const n=[0,9000,20000,36000][tier],isL=landMask(),pos=[],ga=Math.PI*(3-Math.sqrt(5));
- for(let i=0;i<n;i++){const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),th=ga*i,x=Math.cos(th)*r,z=Math.sin(th)*r;const lat=Math.asin(y)*180/Math.PI,lon=Math.atan2(x,z)*180/Math.PI;if(isL(lon,lat))pos.push(x*1.001,y*1.001,z*1.001)}
- const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
- const pts=new T.Points(g,new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,vertexShader:'uniform float uSize;uniform vec3 uSun;varying float vD;varying float vF;void main(){vD=smoothstep(-.12,.3,dot(normalize(position),uSun));vec4 mv=modelViewMatrix*vec4(position,1.);vF=normalize(normalMatrix*position).z;gl_PointSize=uSize;gl_Position=projectionMatrix*mv;}',
-  fragmentShader:'varying float vD;varying float vF;void main(){vec2 q=gl_PointCoord-.5;if(dot(q,q)>.25)discard;vec3 day=vec3(.82,.9,.95);vec3 night=vec3(1.,.55,.25);float a=mix(.42,.95,vD)*smoothstep(0.,.25,vF);gl_FragColor=vec4(mix(night*.55,day,vD),a);}'}));
- earth.add(pts);
- // atmosphere halo
- const hc=document.createElement('canvas');hc.width=hc.height=256;const hx=hc.getContext('2d'),gr=hx.createRadialGradient(128,128,92,128,128,128);gr.addColorStop(0,'rgba(90,170,230,.38)');gr.addColorStop(.35,'rgba(70,140,210,.14)');gr.addColorStop(1,'rgba(40,90,160,0)');hx.fillStyle=gr;hx.fillRect(0,0,256,256);
- const halo=new T.Mesh(new T.PlaneGeometry(2.78,2.78),new T.MeshBasicMaterial({map:new T.CanvasTexture(hc),transparent:true,depthWrite:false,blending:T.AdditiveBlending}));halo.position.z=-900;S.add(halo);
- // stars
- let stars=null;if(tier>1){const sp=[],m=tier>2?1600:800;for(let i=0;i<m;i++)sp.push((Math.random()-.5)*4,(Math.random()-.5)*2.4,-950);const sg=new T.BufferGeometry();sg.setAttribute('position',new T.Float32BufferAttribute(sp,3));stars=new T.Points(sg,new T.PointsMaterial({color:0xcfe3ee,size:tier>2?1.4:1.1,sizeAttenuation:false,transparent:true,opacity:.55,depthWrite:false}));S.add(stars)}
- GL={R,S,cam,earth,halo,stars,cv,U,tier};glTier=tier;fig.classList.add('gl');document.body.classList.toggle('q3',tier>=3);glDraw()}
-function glDispose(){if(!GL)return;GL.S.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}});GL.R.dispose();GL.cv.remove();GL=null;fig.classList.remove('gl')}
-function glDraw(){if(!GL)return;const on=mode==='globe'&&view==='atlas';GL.cv.style.display=on?'':'none';fig.classList.toggle('gl',on);if(!on)return;
- const w=W,h=H;GL.R.setSize(w,h,false);GL.cv.style.width=w+'px';GL.cv.style.height=h+'px';const c=GL.cam;c.left=-w/2;c.right=w/2;c.top=h/2;c.bottom=-h/2;c.updateProjectionMatrix();
- const s=proj.scale(),[tx,ty]=proj.translate(),ox=tx-w/2,oy=-(ty-h/2);
- GL.earth.scale.setScalar(s);GL.earth.position.set(ox,oy,0);GL.earth.rotation.y=rot[0]*Math.PI/180;GL.earth.rotation.x=-rot[1]*Math.PI/180;
- GL.halo.scale.setScalar(s);GL.halo.position.set(ox,oy,-900);if(GL.stars){GL.stars.scale.set(w/2,h/2,1);GL.stars.position.set((rot[0]*.4)%40,0,0)}
- GL.R.render(GL.S,GL.cam);
- const t=performance.now();glFrames.push(t);while(glFrames.length&&t-glFrames[0]>3000)glFrames.shift()}
-// watchdog: if the globe spins slowly on this device, step down one level
-setInterval(()=>{if(!GL||glPref!=="auto"||GL.tier<=1||!glBusy())return;const f=glFrames;if(f.length<10)return;const fps=(f.length-1)/((f[f.length-1]-f[0])/1000);if(fps<26){glBuild(GL.tier-1);toast('3D set to '+GLQ[glTier]+' for smoother motion');qLabel()}},3500);
-function glBusy(){return !!(spinning||anim)}
-function qLabel(){const b=$('qB');if(b)b.textContent='3D '+(glPref==='auto'?'AUTO · ':'')+(GL?GLQ[glTier]:glFailed?'2D':'OFF').toUpperCase()}
-window.personaGL=()=>({on:!!GL,tier:glTier,pref:glPref,failed:glFailed});
-function glStart(){const tq=wantTier();if(!tq){glBuild(0);qLabel();return}loadThree(ok=>{if(ok)glBuild(tq);qLabel()})}
+function glClasses(){const b=document.body,low=glPref==='auto'?P3D.detectTier()<=1:glTier===1;
+ b.classList.toggle('q3',glTier>=3);b.classList.toggle('lowfx',low);b.classList.toggle('p3d',glTier>0);b.dataset.q=glTier}
+function glBuild(tier){P3D.setTier(window.THREE&&!P3D.failed?tier:0);glTier=P3D.tier;
+ if(glTier){if(!isLandFn)isLandFn=landMask();
+  if(!P3D.mount('globe',fig,{id:'glc',prepend:true,autoSize:false,isLand:isLandFn,visible:false})){P3D.setTier(0);glTier=0}
+  else P3D.mount('backdrop',document.body,{id:'p3dbg',prepend:true,fitTo:document.querySelector('.stage'),visible:view!=='atlas'})}
+ if(!glTier)fig.classList.remove('gl');glClasses();glDraw()}
+function glDraw(){const on=mode==='globe'&&view==='atlas'&&!!P3D.stage('globe');P3D.show('globe',on);fig.classList.toggle('gl',on);P3D.show('backdrop',view!=='atlas');
+ if(on){const [tx,ty]=proj.translate();P3D.draw('globe',{w:W,h:H,scale:proj.scale(),tx,ty,rot})}}
+function glBusy(){return !!(spinning||anim)||view!=='atlas'}
+function qLabel(){const b=$('qB');if(b)b.textContent='3D '+(glPref==='auto'?'AUTO · ':'')+(glTier?GLQ[glTier]:P3D.failed?'2D':'OFF').toUpperCase()}
+P3D.isBusy=glBusy;
+P3D.onSlow=t=>{glBuild(t);toast('3D set to '+GLQ[glTier]+' for smoother motion');qLabel()};
+P3D.onLost=()=>{glTier=0;fig.classList.remove('gl');glClasses();qLabel();toast('3D paused by the browser, showing the flat look')};
+window.personaGL=()=>({on:glTier>0,tier:glTier,pref:glPref,failed:P3D.failed,scenes:['globe','backdrop'].filter(n=>P3D.stage(n))});
+function glStart(){const tq=wantTier();P3D.auto=glPref==='auto';if(!tq){glBuild(0);qLabel();return}P3D.load(ok=>{glBuild(ok?tq:0);qLabel()})}
 /* ================= ONBOARDING AND JOURNEY ================= */
 const STYLE={seeker:'Ask why and dig deep',bridge:'Talk it through with people',maker:'Try it with my hands',visionary:'Imagine a new way'};
 const ARCH={seeker:{n:'The Seeker',d:'You ask why until you reach the bottom. Your road runs through ideas, books and big questions.'},bridge:{n:'The Bridge',d:'You understand the world through people. Your road runs through rooms, friends and mentors.'},maker:{n:'The Maker',d:'You learn by building. Your road runs through workshops, projects and real fixes.'},visionary:{n:'The Visionary',d:'You see what is not there yet. Your road runs toward ideas nobody has tried.'}};
@@ -1927,7 +1921,7 @@ setInterval(()=>{if(!document.hidden)$('clock').textContent=new Date().toTimeStr
 drawContacts();drawCounts();applyLang();placeDossier();drawTrend();
 const h0=location.hash.slice(1);setView(V[h0]||h0==='atlas'?h0:'journey');if(!PROF)openOB();glStart();
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==view&&(V[h]||h==='atlas'))setView(h)});
-{const qb=$('qB');if(qb)qb.onclick=()=>{const o=['auto','0','1','2','3'];glPref=o[(o.indexOf(String(glPref))+1)%o.length];store.set('quality',glPref);glFailed=false;glStart();toast('3D: '+(glPref==='auto'?'automatic for this device':GLQ[+glPref]))}}
+{const qb=$('qB');if(qb)qb.onclick=()=>{const o=['auto','0','1','2','3'];glPref=o[(o.indexOf(String(glPref))+1)%o.length];store.set('quality',glPref);P3D.resetFailed();glStart();toast('3D: '+(glPref==='auto'?'automatic for this device':GLQ[+glPref]))}}
 $('meB').textContent=ini(FS.me.n||'Y');
 setTimeout(()=>fly(BY.irhoud.lon,BY.irhoud.lat,reduce?1:1800,()=>{if(!reduce)setSpin(true)}),300);
 }
