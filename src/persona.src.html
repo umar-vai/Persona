@@ -267,7 +267,19 @@ body.lowfx .sweep{display:none}
 body.lowfx .fx{background:radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.45) 100%)}
 body.lowfx *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 #fig>svg#globe{position:relative;z-index:1}
-#fig.gl .country{fill:rgba(255,255,255,.012);stroke:rgba(228,236,241,.14)}
+/* atlas controls must sit above the globe svg, or clicks never reach them */
+.mbar,.ctrl,.hud,.cap{z-index:2}
+.p3dcredit{position:fixed;right:14px;bottom:34px;z-index:3;font:9.5px var(--f-mono);letter-spacing:.06em;color:var(--ink-faint);pointer-events:none;opacity:.8}
+.locask{position:fixed;right:18px;bottom:44px;z-index:70;width:min(360px,calc(100vw - 36px));padding:14px 16px;background:var(--panel-2);box-shadow:0 24px 60px rgba(0,0,0,.6);display:grid;gap:6px}.locask b{font-size:15px}.locask p{margin:0;color:var(--ink-dim);font-size:13.5px}
+@media(max-width:640px){.p3dcredit{bottom:66px;right:10px}.locask{bottom:72px;right:12px}}
+.devset{padding:14px 18px;margin-bottom:16px}.devrow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}.devrow:first-of-type{border-top:0}
+.devrow b{font-weight:600}.devrow p{margin:2px 0 0;color:var(--ink-dim);font-size:13.5px}.seg{display:flex;gap:4px;flex-wrap:wrap}.seg .ibtn[aria-pressed=true]{color:var(--ink);border-color:var(--signal);box-shadow:inset 0 -2px 0 var(--signal)}
+.ctrl .ibtn{width:42px;height:42px;font-size:17px;padding:0;background:rgba(10,13,15,.82)}
+.ctrl .ibtn:hover,.mbar .ibtn:hover{color:var(--ink);border-color:var(--line-2)}
+.mbar .ibtn{background:rgba(10,13,15,.82)}
+.zlvl{font:500 10px var(--f-mono);color:var(--ink-faint);text-align:center;letter-spacing:.08em}
+@media(pointer:coarse){.ctrl .ibtn{width:46px;height:46px}.mbar .ibtn{height:40px}}
+#fig.gl .country{fill:rgba(150,180,200,var(--landA,.012));stroke:rgba(228,236,241,.16)}
 #fig.gl .country:hover{fill:rgba(255,51,68,.14);stroke:rgba(255,51,68,.6)}
 #fig.gl .country.csel{fill:rgba(255,51,68,.25)}
 .qbtn{font:500 10px var(--f-mono);letter-spacing:.1em;color:var(--ink-dim);border:1px solid var(--line-2);padding:3px 8px;min-height:24px}
@@ -391,7 +403,7 @@ body.bn .label{font-size:12px}body.bn .ftab{font-size:13px}body.bn .navbtn b{fon
         <svg id="globe" role="img" aria-label="Interactive globe with knowledge stations"><defs><pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1.5" height="1.5" fill="rgba(228,236,241,.5)"/></pattern></defs></svg>
         <div class="hud t"><span id="hudL">UPLINK // ATLAS</span><span id="nodeN">35 NODES</span></div>
         <div class="mbar"><button class="ibtn" type="button" data-proj="globe" aria-pressed="true">GLOBE</button><button class="ibtn" type="button" data-proj="flat" aria-pressed="false">FLAT</button><button class="ibtn" type="button" id="lifeB" aria-pressed="false" title="Show a life map on the globe">LIFE</button><button class="ibtn" type="button" id="citiesB" aria-pressed="true" title="Show cities when you zoom in">CITIES</button><button class="ibtn" type="button" id="pinB" aria-pressed="false" title="Click the globe to drop a pin on your life map">PIN</button></div>
-        <div class="ctrl"><button class="ibtn" type="button" id="zin" aria-label="Zoom in">+</button><button class="ibtn" type="button" id="zout" aria-label="Zoom out">−</button><button class="ibtn" type="button" id="spinB" aria-label="Spin" aria-pressed="true">⟳</button><button class="ibtn" type="button" id="streetB" title="Zoom to street level here" aria-label="Street level">⌖</button></div>
+        <div class="ctrl"><button class="ibtn" type="button" id="zin" aria-label="Zoom in">+</button><button class="ibtn" type="button" id="zout" aria-label="Zoom out">−</button><span class="zlvl" id="zlvl">1.0×</span><button class="ibtn" type="button" id="zreset" aria-label="Reset view" title="Reset view">⌂</button><button class="ibtn" type="button" id="spinB" aria-label="Spin" aria-pressed="true">⟳</button><button class="ibtn" type="button" id="streetB" title="Zoom to street level here" aria-label="Street level">⌖</button></div>
         <div class="street" id="street" hidden></div>
         <div class="cap" id="cap"><div class="tx"><b id="capT"></b><span id="capS"></span></div><button class="ibtn" type="button" id="capPrev" aria-label="Previous step">‹</button><button class="ibtn" type="button" id="capNext" aria-label="Next step">›</button><button class="ibtn" type="button" id="capX" aria-label="Close thread">✕</button></div>
         <div class="hud b tnum"><span id="over">DRAG TO SPIN</span><span id="hudPos">LON +000.00 LAT +00.00 · X1.00</span></div>
@@ -661,7 +673,7 @@ button.kc:hover{border-color:var(--line-2)}
     <span><span class="g">●</span> OFFLINE MAP READY</span>
     <span><span class="r">●</span> STAMPS <span id="stS">1</span></span>
     <b id="sN" hidden></b>
-    <button class="qbtn" type="button" id="qB" title="3D quality for this device">3D</button><span class="push">CONCEPT PREVIEW · SAMPLE MENTORS</span>
+    <button class="qbtn" type="button" id="qB" title="3D quality for this device">3D</button><button class="qbtn" type="button" id="sfxB" data-nosfx title="Click sounds">SFX</button><span class="push">CONCEPT PREVIEW · SAMPLE MENTORS</span>
     <span class="modes" role="group" aria-label="Display mode"><button data-mode="normal" aria-pressed="true">NORMAL</button><button data-mode="crt" aria-pressed="false">CRT</button><button data-mode="nvg" aria-pressed="false">NVG</button><button data-mode="flir" aria-pressed="false">FLIR</button></span>
   </footer>
 </div>
@@ -705,6 +717,7 @@ button.kc:hover{border-color:var(--line-2)}
 
 <!--LIBS-->
 <!--CITIES-->
+<!--SFX-->
 <!--3D-->
 <script>
 {
@@ -982,7 +995,7 @@ const D2R=Math.PI/180;
 const CITIES=(typeof CITY_RAW==='string'?CITY_RAW.split(';'):[]).map((r,i)=>{const [n,cc,la,lo,p,cap]=r.split('|');const lat=+la,lon=+lo;return {i,n,cc,lat,lon,p:+p,cap:cap==='1',v:[Math.cos(lat*D2R)*Math.sin(lon*D2R),Math.sin(lat*D2R),Math.cos(lat*D2R)*Math.cos(lon*D2R)]}});
 let showCities=store.get('cities',true);
 const regionName=(()=>{try{const d=new Intl.DisplayNames(['en'],{type:'region'});return c=>{try{return d.of(c)||c}catch(e){return c}}}catch(e){return c=>c}})();
-const cityCut=()=>zoom<1.6?Infinity:zoom<2.5?2000:zoom<4?500:zoom<7?150:zoom<12?50:0;
+const cityCut=()=>zoom<1.6?8000:zoom<2.5?2000:zoom<4?500:zoom<7?150:zoom<12?50:0;
 const popTxt=p=>p>=1000?(p/1000).toFixed(p>=10000?0:1)+' million':p+',000';
 function visibleCities(){const cut=showCities?cityCut():Infinity;if(cut===Infinity)return [];const lo=-rot[0]*D2R,la=(mode==='globe'?-rot[1]:0)*D2R,cv=[Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)],out=[];
  for(const c of CITIES){if(out.length>=700)break;if(c.p<cut&&!(c.cap&&zoom>=1.6))continue;if(mode==='globe'&&c.v[0]*cv[0]+c.v[1]*cv[1]+c.v[2]*cv[2]<.08)continue;const q=proj([c.lon,c.lat]);if(!q||q[0]<-20||q[1]<-20||q[0]>W+20||q[1]>H+20)continue;out.push({c,x:q[0],y:q[1]})}return out}
@@ -1043,16 +1056,27 @@ function render(ts){if(mode==='globe')proj.rotate(rot);else proj.rotate([rot[0],
  $('hudPos').textContent=`LON ${lo>=0?'+':''}${lo.toFixed(2).padStart(6,'0')} LAT ${cl[1]>=0?'+':''}${cl[1].toFixed(2)} · X${zoom.toFixed(2)}`}
 size();render();
 new ResizeObserver(()=>{size();render()}).observe(fig);
-svg.call(d3.drag().on('start',()=>setSpin(false)).on('drag',e=>{const k=(mode==='globe'?80:110)/proj.scale()*zoom;rot[0]+=e.dx*k;if(mode==='globe')rot[1]=Math.max(-80,Math.min(80,rot[1]-e.dy*k));else{offY=Math.max(-H*zoom,Math.min(H*zoom,offY+e.dy));size()}render()}));
-const setZoom=z=>{zoom=Math.max(.8,Math.min(30,z));size();render()};
-$('zin').onclick=()=>setZoom(zoom*1.35);$('zout').onclick=()=>setZoom(zoom/1.35);svg.on('dblclick',()=>setZoom(zoom*1.35));
+let pinch=null;
+svg.call(d3.drag().filter(e=>!pinch&&!e.button&&!(e.touches&&e.touches.length>1)).on('start',()=>setSpin(false)).on('drag',e=>{if(pinch)return;const k=57.3/proj.scale();rot[0]+=e.dx*k;if(mode==='globe')rot[1]=Math.max(-80,Math.min(80,rot[1]-e.dy*k));else{offY=Math.max(-H*zoom,Math.min(H*zoom,offY+e.dy));size()}render()}));
+let zAnim=null;
+function setZoom(z,instant){z=Math.max(.8,Math.min(30,z));if(zAnim){zAnim.stop();zAnim=null}
+ if(instant||reduce||Math.abs(z-zoom)<.01){zoom=z;size();render();zLabel();return}
+ const z0=zoom;zAnim=d3.timer(el=>{const t=Math.min(1,el/280),e=1-Math.pow(1-t,3);zoom=z0*Math.pow(z/z0,e);size();render();zLabel();if(t>=1){zAnim.stop();zAnim=null}})}
+function zLabel(){fig.style.setProperty('--landA',zoom<2?.012:Math.min(.11,.012+(zoom-2)*.02).toFixed(3));const l=$('zlvl');if(l)l.textContent=(zoom<10?zoom.toFixed(1):Math.round(zoom))+'×'}
+svg.node().addEventListener('wheel',e=>{e.preventDefault();setSpin(false);setZoom(zoom*Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*.0022),true)},{passive:false});
+{const D=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);const n=svg.node();
+ n.addEventListener('touchstart',e=>{if(e.touches.length===2){pinch={d:D(e.touches),z:zoom};setSpin(false)}},{passive:true});
+ n.addEventListener('touchmove',e=>{if(pinch&&e.touches.length===2){e.preventDefault();setZoom(pinch.z*D(e.touches)/pinch.d,true)}},{passive:false});
+ n.addEventListener('touchend',e=>{if(e.touches.length<2)setTimeout(()=>{pinch=null},60)},{passive:true})}
+$('zin').onclick=()=>{setSpin(false);setZoom(zoom*1.6)};$('zout').onclick=()=>setZoom(zoom/1.6);svg.on('dblclick',()=>setZoom(zoom*1.6));
+$('zreset').onclick=()=>{offY=0;setZoom(1)};
 function setSpin(v){spinning=v;$('spinB').setAttribute('aria-pressed',v)}
 $('spinB').onclick=()=>setSpin(!spinning);
 $('streetB').onclick=()=>{let la,lo,nm;if(BY[sel]){la=BY[sel].lat;lo=BY[sel].lon;nm=BY[sel].n}else{la=+(-rot[1]).toFixed(3);lo=+((((-rot[0])%360)+540)%360-180).toFixed(3);nm=countryAt(lo,la)||'View centre'}openStreet(la,lo,zoom>2.5?15:12,nm)};
 $('citiesB').setAttribute('aria-pressed',String(showCities));$('citiesB').onclick=()=>{showCities=!showCities;store.set('cities',showCities);$('citiesB').setAttribute('aria-pressed',String(showCities));if(showCities&&zoom<2.5)setZoom(2.6);else render()};
 $('lifeB').onclick=()=>{if(lifeOn){lifeOn=false;$('lifeB').setAttribute('aria-pressed','false');render()}else showLife(lifeFor)};
 $('pinB').onclick=()=>{togglePin(!pinMode);if(pinMode&&!lifeOn){lifeFor='me';lifeOn=true;$('lifeB').setAttribute('aria-pressed','true');render()}};
-document.querySelectorAll('[data-proj]').forEach(b=>b.onclick=()=>{mode=b.dataset.proj;zoom=1;offY=0;document.querySelectorAll('[data-proj]').forEach(x=>x.setAttribute('aria-pressed',x===b));size();render()});
+document.querySelectorAll('[data-proj]').forEach(b=>b.onclick=()=>{mode=b.dataset.proj;zoom=1;offY=0;zLabel();document.querySelectorAll('[data-proj]').forEach(x=>x.setAttribute('aria-pressed',x===b));size();render()});
 let last=0;d3.timer(el=>{const dt=el-last;last=el;if(document.hidden||view!=='atlas')return;if(spinning&&!anim&&mode==='globe')rot[0]+=dt*.005;if(!anim&&!reduce)render(el)});
 
 /* travel */
@@ -1081,7 +1105,10 @@ const mapLinks=(la,lo,q,z)=>A(`https://www.google.com/maps/search/?api=1&query=$
 const nearLinks=(term,la,lo)=>A(`https://www.google.com/maps/search/${encodeURIComponent(term)}/@${la},${lo},13z`,'Google Maps')+A(`https://maps.apple.com/?q=${encodeURIComponent(term)}&sll=${la},${lo}`,'Apple Maps')+A(`https://www.openstreetmap.org/search?query=${encodeURIComponent(term)}#map=13/${la}/${lo}`,'OpenStreetMap');
 const relLinks=nm=>['Islam','Christianity','Hinduism','Buddhism','Judaism','Sikhism'].map(r=>{const q=encodeURIComponent(REL[r]+' '+nm);return `<div><b>${r}</b><a href="https://www.google.com/maps/search/${q}" target="_blank" rel="noopener">Google</a><a href="https://maps.apple.com/?q=${q}" target="_blank" rel="noopener">Apple</a><a href="https://www.openstreetmap.org/search?query=${q}" target="_blank" rel="noopener">OSM</a></div>`}).join('');
 function ctrlBar(x){return x.control?`<span class="label">Who holds what</span><div class="cbar">${x.control.map(([l,v,c])=>`<i style="width:${v}%;background:${c}" title="${esc(l)}"></i>`).join('')}</div>${x.control.map(([l,v,c])=>`<div class="kvrow"><span style="color:${c}">■ ${esc(l)}</span><span>${v}%</span></div>`).join('')}<p class="label" style="margin:6px 0 0">${esc(x.cnote)}</p>`:`<span class="label">Who holds what</span><p style="margin:6px 0 0;color:var(--ink-dim);font-size:13.5px">No reliable percentage. See the affected areas.</p>`}
-function finishDos(h){const el=$('dossier');el.innerHTML=h;bindAddLife(el);el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));el.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>openRoom(b.dataset.room));el.querySelectorAll('[data-thread]').forEach(b=>b.onclick=()=>openThread(b.dataset.thread))}
+function finishDos(h){const el=$('dossier');el.innerHTML=h;bindAddLife(el);el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+ el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{setQuality(b.dataset.q);drawOther()});
+ el.querySelectorAll('[data-loc]').forEach(b=>b.onclick=()=>b.dataset.loc==='gps'?requestLoc():useCountry());
+ el.querySelectorAll('[data-sfx]').forEach(b=>b.onclick=()=>{if(window.SFX)SFX.set(b.dataset.sfx==='1');sfxLabel();drawOther()});el.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>openRoom(b.dataset.room));el.querySelectorAll('[data-thread]').forEach(b=>b.onclick=()=>openThread(b.dataset.thread))}
 function drawCountry(name){const f=world.find(d=>d.properties.name===name);const [lo,la]=d3.geoCentroid(f);const nm=CNAME[name]||name,w=WCOL[name];const room=allPosts().filter(p=>inRoom(p,name)).length;const here=ALL.filter(s=>s.c!=='watch'&&s.pl&&s.pl.includes(nm));
  finishDos(`<div class="dh"><span class="label">Country</span><span class="label">${ll(la,lo)}</span></div><h2>${esc(nm)}</h2>
  ${relCountries().includes(name)?`<div class="blk"><span class="label"><i style="background:#7fd4ff"></i>Relations with other countries</span><p>${RELS.filter(r=>r.a===name||r.b===name).length} relationships on record, from the past to today.</p><div class="dbtns" style="margin-top:6px"><button class="btn" type="button" data-rel="${esc(name)}">Play the relations timeline</button></div></div>`:''}
@@ -1746,10 +1773,43 @@ function glClasses(){const b=document.body,low=glPref==='auto'?P3D.detectTier()<
 function glBuild(tier){P3D.setTier(window.THREE&&!P3D.failed?tier:0);glTier=P3D.tier;
  if(glTier){if(!isLandFn)isLandFn=landMask();
   if(!P3D.mount('globe',fig,{id:'glc',prepend:true,autoSize:false,isLand:isLandFn,visible:false})){P3D.setTier(0);glTier=0}
-  else P3D.mount('backdrop',document.body,{id:'p3dbg',prepend:true,fitTo:document.querySelector('.stage'),visible:view!=='atlas'})}
+  else mountBg()}
  if(!glTier)fig.classList.remove('gl');glClasses();glDraw()}
-function glDraw(){const on=mode==='globe'&&view==='atlas'&&!!P3D.stage('globe');P3D.show('globe',on);fig.classList.toggle('gl',on);P3D.show('backdrop',view!=='atlas');
- if(on){const [tx,ty]=proj.translate();P3D.draw('globe',{w:W,h:H,scale:proj.scale(),tx,ty,rot})}}
+function glDraw(){const on=mode==='globe'&&view==='atlas'&&!!P3D.stage('globe');P3D.show('globe',on);fig.classList.toggle('gl',on);P3D.show('backdrop',view!=='atlas');{const cr=$('p3dCredit');if(cr)cr.hidden=!cr.textContent||view==='atlas'}
+ if(on){const [tx,ty]=proj.translate();P3D.draw('globe',{w:W,h:H,scale:proj.scale(),tx,ty,rot,zoom})}}
+
+/* ---- your place: the map behind every view (scene src/3d/scenes/backdrop.js) ----
+   GPS spot if the person allowed it, otherwise the country from their profile,
+   otherwise the city of their time zone. The position stays on this device;
+   map pictures load from CARTO (OpenStreetMap data) when online. */
+let LOC=store.get('loc',null);
+// the biggest city within about 15 km, otherwise the nearest one
+function nearCity(lat,lon){let b=null,bd=1e9,big=null;const k=Math.cos(lat*D2R);for(const c of CITIES){const d=(c.lat-lat)**2+((c.lon-lon)*k)**2;if(d<bd){bd=d;b=c}if(d<.018&&(!big||c.p>big.p))big=c}return big||b}
+function locFallback(){if(PROF&&PROF.country){const f=world.find(d=>d.properties.name===PROF.country);if(f){const [lo,la]=d3.geoCentroid(f);return {lat:la,lon:lo,src:'country',name:cName(PROF.country)}}}
+ try{const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').split('/').pop().replace(/_/g,' ');const c=CITIES.find(c=>c.n===tz);if(c)return {lat:c.lat,lon:c.lon,src:'tz',name:c.n}}catch(e){}
+ return {lat:23.81,lon:90.41,src:'default',name:'Dhaka'}}
+function bgPlace(){if(LOC&&LOC.src==='gps'){const c=nearCity(LOC.lat,LOC.lon);return {...LOC,name:c?c.n:'You are here'}}return locFallback()}
+function paintPlace(ctx,size,project,z){const pr=d3.geoTransform({point(lon,lat){const q=project(lon,lat);this.stream.point(q[0],q[1])}}),pth=d3.geoPath(pr,ctx);
+ ctx.fillStyle='#0c1418';ctx.beginPath();pth({type:'FeatureCollection',features:world});ctx.fill();
+ ctx.strokeStyle='rgba(150,195,225,.6)';ctx.lineWidth=1.4;ctx.beginPath();pth(topojson.mesh(WORLD,WORLD.objects.countries));ctx.stroke();
+ const cut=z>=11?0:z>=8?100:z>=6?400:1500;ctx.font='600 13px "IBM Plex Mono",ui-monospace,monospace';
+ for(const c of CITIES){if(c.p<cut&&!c.cap)continue;const [x,y]=project(c.lon,c.lat);if(x<0||y<0||x>size||y>size)continue;
+  ctx.fillStyle='rgba(205,228,242,.85)';ctx.fillRect(x-2.5,y-2.5,5,5);if(c.cap||c.p>=cut*4||z>=11){ctx.fillStyle='rgba(205,228,242,.65)';ctx.fillText(c.n.toUpperCase(),x+8,y+4)}}}
+function bgCredit(t){let e=$('p3dCredit');if(!e){e=document.createElement('div');e.id='p3dCredit';e.className='p3dcredit';document.body.appendChild(e)}e.textContent=t||'';e.hidden=!t||view==='atlas'}
+function mountBg(){if(!glTier)return;const P=bgPlace(),C=P3D.config.backdrop;
+ P3D.mount('backdrop',document.body,{id:'p3dbg',prepend:true,fitTo:document.querySelector('.stage'),visible:view!=='atlas',lat:P.lat,lon:P.lon,
+  zoom:P.src==='gps'?undefined:P.src==='country'?C.countryZoom:9,label:P.name.toUpperCase()+' · '+ll(P.lat,P.lon),paintFallback:paintPlace,onCredit:bgCredit})}
+function requestLoc(){if(!navigator.geolocation){toast('This browser cannot share a location.');return}
+ navigator.geolocation.getCurrentPosition(p=>{LOC={lat:+p.coords.latitude.toFixed(4),lon:+p.coords.longitude.toFixed(4),acc:Math.round(p.coords.accuracy),src:'gps',at:Date.now()};store.set('loc',LOC);store.set('locAsk','yes');mountBg();toast('Showing your place in the background');if(view==='system')drawOther()},
+  err=>{store.set('locAsk','no');toast(err.code===1?'Location not allowed. Showing your country instead.':'Could not find your location. Showing your country instead.')},{enableHighAccuracy:true,timeout:15000,maximumAge:600000})}
+function useCountry(){LOC=null;store.set('loc',null);store.set('locAsk','no');mountBg();if(view==='system')drawOther()}
+function locAskCard(){if(store.get('locAsk',null)||(LOC&&LOC.src==='gps')||!navigator.geolocation||!PROF||!glTier||$('locAsk'))return;
+ const d=document.createElement('div');d.id='locAsk';d.className='locask card ticks';d.setAttribute('role','dialog');d.setAttribute('aria-label','Show your place');
+ d.innerHTML='<span class="label">Your place</span><b>Show the map of where you are behind Persona?</b><p>Your browser will ask for your location. It stays on this device. Map pictures come from OpenStreetMap and CARTO.</p><div class="dbtns"><button class="btn hot" type="button" id="locYes">Allow</button><button class="btn" type="button" id="locNo">Not now</button></div>';
+ document.body.appendChild(d);$('locYes').onclick=()=>{d.remove();requestLoc()};$('locNo').onclick=()=>{d.remove();store.set('locAsk','no')}}
+// refresh a saved GPS spot quietly when permission is already granted
+if(LOC&&LOC.src==='gps'&&Date.now()-(LOC.at||0)>6*3600e3&&navigator.permissions)navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')requestLoc()}).catch(()=>{});
+setTimeout(locAskCard,2500);
 function glBusy(){return !!(spinning||anim)||view!=='atlas'}
 function qLabel(){const b=$('qB');if(b)b.textContent='3D '+(glPref==='auto'?'AUTO · ':'')+(glTier?GLQ[glTier]:P3D.failed?'2D':'OFF').toUpperCase()}
 P3D.isBusy=glBusy;
@@ -1855,6 +1915,7 @@ stamps:()=>{const SA=ALL.filter(s=>s.c!=='watch');const vs=SA.filter(s=>visited.
  <span class="label" id="copyMsg"></span>
  ${notes.length?notes.map(n=>`<div class="card note"><div class="m">${esc(n.where)} · ${esc(new Date(n.time).toLocaleString(lang==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</div><p>${esc(n.text)}</p></div>`).join(''):'<div class="card" style="padding:20px;color:var(--ink-dim)">No thoughts yet. Open a station, press Write a thought, and save it here.</div>'}`},
 system:()=>`<div class="vhead"><div><h1>How Persona connects</h1><p>One loop ties everything together. A learner gets a passport, explores a real world map, stops at stations, follows the threads that connect them, meets real Mentors where they live, and brings their own view to the Commons.</p></div></div>
+<div class="card ticks devset"><span class="label">This device</span><div class="devrow"><div><b>3D quality</b><p>Auto picks the best level for this device and steps down if motion gets slow.</p></div><div class="seg" role="group" aria-label="3D quality">${['auto','0','1','2','3'].map(k=>`<button type="button" class="ibtn" data-q="${k}" aria-pressed="${String(glPref)===k}">${k==='auto'?'Auto':GLQ[+k]}</button>`).join('')}</div></div><div class="devrow"><div><b>Background map</b><p>${LOC&&LOC.src==='gps'?'Showing your own place, '+esc(bgPlace().name)+'. It stays on this device.':'Showing '+esc(bgPlace().name)+'. Allow your location to see your exact place.'}</p></div><div class="seg" role="group" aria-label="Background map"><button type="button" class="ibtn" data-loc="gps" aria-pressed="${!!(LOC&&LOC.src==='gps')}">My location</button><button type="button" class="ibtn" data-loc="country" aria-pressed="${!(LOC&&LOC.src==='gps')}">My country</button></div></div><div class="devrow"><div><b>Click sounds</b><p>Soft futuristic sounds when you tap buttons.</p></div><div class="seg" role="group" aria-label="Click sounds"><button type="button" class="ibtn" data-sfx="1" data-nosfx aria-pressed="${window.SFX&&SFX.on}">On</button><button type="button" class="ibtn" data-sfx="0" data-nosfx aria-pressed="${!(window.SFX&&SFX.on)}">Off</button></div></div></div>
  <div class="flow">${[['Learner','Picks a language and gets a passport. Age decides what is shown.'],['Atlas','A real globe with five layers: history, belief, thought, society, Mentors.'],['Stations','Each real place explains what happened, why it matters, what to do and not do, in text and audio.'],['Threads','Lines between stations show how ideas travelled. Facts become one story.'],['Mentors','Real teachers pin their place and subject. Learners travel there to ask.'],['Commons','Learners write what they think about big questions and compare views.']].map(([a,b])=>`<div class="card ticks node"><span class="label" style="color:var(--signal)">●</span><b>${a}</b><p>${b}</p></div>`).join('')}</div>
  <div class="card" style="padding:12px 16px;border-style:dashed;color:var(--ink-dim);font-size:14px"><b style="color:var(--ink)">The loop:</b> what a learner writes in the Commons suggests the next station; every visit adds a stamp. Nothing is locked. The map only remembers where you have been.</div>
  <div class="grid3">${[['Content as simple files','Every station, thread and Mentor is one small data entry. Writers add places without touching code.'],['Works offline','The world map lives inside the file, so it opens with weak or no internet.'],['Real people, safely','Mentors are verified. No private messages between adults and children. Parents approve and see every session.'],['Fair to every belief','Each faith is described in words its followers accept. People with no religion are an equal voice.'],['Honest about contested ideas','Rumours and conspiracy theories get stations with labels: well supported, debated, or not supported by evidence.'],['One code, every screen','This page becomes an installable phone app, then Android and iOS, from the same content.']].map(([a,b])=>`<div class="card ticks sc"><h3>${a}</h3><p style="-webkit-line-clamp:unset">${b}</p></div>`).join('')}</div>
@@ -1921,7 +1982,10 @@ setInterval(()=>{if(!document.hidden)$('clock').textContent=new Date().toTimeStr
 drawContacts();drawCounts();applyLang();placeDossier();drawTrend();
 const h0=location.hash.slice(1);setView(V[h0]||h0==='atlas'?h0:'journey');if(!PROF)openOB();glStart();
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==view&&(V[h]||h==='atlas'))setView(h)});
-{const qb=$('qB');if(qb)qb.onclick=()=>{const o=['auto','0','1','2','3'];glPref=o[(o.indexOf(String(glPref))+1)%o.length];store.set('quality',glPref);P3D.resetFailed();glStart();toast('3D: '+(glPref==='auto'?'automatic for this device':GLQ[+glPref]))}}
+function setQuality(q){glPref=q;store.set('quality',glPref);P3D.resetFailed();glStart()}
+function sfxLabel(){const b=$('sfxB');if(b){const on=!!(window.SFX&&SFX.on);b.textContent='SFX '+(on?'ON':'OFF');b.setAttribute('aria-pressed',String(on))}}
+{const sb=$('sfxB');if(sb){sfxLabel();sb.onclick=()=>{if(window.SFX)SFX.set(!SFX.on);sfxLabel()}}}
+{const qb=$('qB');if(qb)qb.onclick=()=>{const o=['auto','0','1','2','3'];setQuality(o[(o.indexOf(String(glPref))+1)%o.length]);toast('3D: '+(glPref==='auto'?'automatic for this device':GLQ[+glPref]))}}
 $('meB').textContent=ini(FS.me.n||'Y');
 setTimeout(()=>fly(BY.irhoud.lon,BY.irhoud.lat,reduce?1:1800,()=>{if(!reduce)setSpin(true)}),300);
 }

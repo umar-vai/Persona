@@ -108,6 +108,22 @@ Done:
   * Git repo set up with `.gitignore`, `.gitattributes`, this guide and
     `CLAUDE.md`.
 
+* **v0.11 round 1 (owner feedback, 10 Dec 2026):**
+  * Atlas zoom and toggles fixed: the globe svg had `z-index:1` and sat on top of
+    the buttons, so clicks never reached them. Controls now sit above (`z-index:2`),
+    are bigger, zoom is smooth, mouse wheel and two finger pinch zoom work, a
+    reset button and a zoom readout were added, dragging speed follows zoom,
+    the biggest cities show before zooming, land fills in when zoomed.
+  * Background is now the person's own place (`scenes/backdrop.js`): a tilted
+    street map that sways slowly, a red marker and the place name. A small card
+    asks first; the browser location stays on the device (`persona.loc`).
+    Without permission it shows the profile country, then the time zone city.
+    Online it uses OpenStreetMap tiles (credit shown), offline it paints land,
+    borders and cities from the built in data.
+  * Click sounds (`src/audio/sfx.js`, Web Audio, no files) with an on/off
+    switch in the status bar and in System, This device (also 3D quality and
+    background map there, since phones hide the status bar).
+
 Known gap:
 * `docs/PERSONA_SPEC.md` (v0.9) describes four themes (Uplink, Aurora, Atlas,
   Obsidian), a boot sequence and other premium motion. **That code is not in

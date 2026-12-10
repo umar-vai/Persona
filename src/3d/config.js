@@ -42,6 +42,7 @@ window.P3D_CONFIG = {
     sphereRings:    [0, 24, 32, 48],
     landDots:       [0, 9000, 20000, 36000],
     dotSize:        [0, 1.5, 1.8, 2.1],  // pixels, multiplied by pixel ratio
+    maxDotGrow:     3.2,                 // dots grow up to this many times when zoomed in
     stars:          [0, 0, 800, 1600],
     starSize:       [0, 0, 1.1, 1.4],
     colors: {
@@ -56,31 +57,40 @@ window.P3D_CONFIG = {
     }
   },
 
-  /* ------------- Ambient backdrop (src/3d/scenes/backdrop.js) ------------- */
-  /* Shown behind every view except the atlas. Low draws one still frame. */
+  /* --------- Your place backdrop (src/3d/scenes/backdrop.js) --------- */
+  /* A tilted map of where you are, behind every view except the atlas.
+     It drifts gently; Low and reduced motion get one still frame. */
   backdrop: {
     animate:   [false, false, true, true],
-    maxFps:    [0, 0, 30, 60],
-    planetDots:[0, 2600, 6000, 12000],     // dotted planet rising in the corner
-    dust:      [0, 300, 900, 2200],        // floating specks with depth
-    nodes:     [0, 0, 9, 16],              // signal nodes joined by arcs
-    arcSegments: 48,
-    /* the planet is placed relative to the visible screen so it works on
-       wide monitors and tall phones alike: 1 = screen edge, 0 = centre */
-    planetAnchor: [0.6, -0.92],            // right, bottom
-    planetDepth: -6,
-    planetSize: 0.88,                      // radius as a share of half the screen height
-    planetMaxShareOfWidth: 1.25,           // keeps it modest on tall phones
-    spinSpeed: 0.018,                      // radians per second
-    driftSpeed: 0.12,
-    parallax: 0.6,                         // how far the camera follows the pointer
-    opacity: 0.8,                          // master fade for the whole backdrop
+    maxFps:    [0, 0, 30, 45],
+    tileGrid:  [0, 3, 5, 7],               // map tiles per side (256 px each)
+    tileZoom:  [0, 13, 13, 14],            // street level zoom for a GPS spot
+    countryZoom: 5,                        // zoom when we only know the country
+    /* OpenStreetMap standard tiles (free, credit required, light use only).
+       They are light coloured, so tileInvert turns them into the dark look. */
+    tileUrl: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    subdomains: '',
+    tileInvert: true,
+    credit: 'Map data © OpenStreetMap contributors',
+    planeSize: 16,                         // world units of the map plane
+    distance: 7.5,                         // camera distance from the spot
+    tiltDeg: 52,                           // 0 = straight down, 90 = flat horizon
+    lookAhead: 1.2,                        // look a bit beyond the spot
+    fov: 45,
+    driftDeg: 7,                           // how far it sways left and right
+    driftPeriod: 80,                       // seconds for one slow sway
+    parallaxDeg: 3,                        // lean toward the pointer
+    beamHeight: 0.9,
+    labelHeight: 0.15,
+    gridLines: 24,
+    contrast: 1.0,
+    opacity: 0.9,                          // master fade for the whole backdrop
     colors: {
-      ink: 0xd6e4ec,
-      signal: 0xff3344,
-      ok: 0x8ff0bf,
-      planetDay: [0.84, 0.91, 0.95],
-      planetShade: [0.25, 0.32, 0.38]
+      base:  [0.018, 0.026, 0.032],        // the dark ground
+      ink:   [0.62, 0.76, 0.86],           // roads, coasts and borders
+      warm:  [1.0, 0.45, 0.38],            // a touch of signal red on the brightest lines
+      glow:  [1.0, 0.3, 0.32],             // halo around your spot
+      marker: 0xff3344
     }
   }
 };

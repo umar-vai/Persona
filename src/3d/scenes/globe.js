@@ -63,7 +63,7 @@ P3D.scene('globe', {
       stars = new T.Points(sg, new T.PointsMaterial({ color: col.star, size: pick(C.starSize, t), sizeAttenuation: false, transparent: true, opacity: 0.55, depthWrite: false }));
       st.scene.add(stars);
     }
-    st.g = { earth: earth, halo: halo, stars: stars, U: U, sunAt: Date.now() };
+    st.g = { earth: earth, halo: halo, stars: stars, U: U, sunAt: Date.now(), baseSize: U.uSize.value };
 
     function sunVec() {
       var d = new Date(), doy = (Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5;
@@ -81,6 +81,8 @@ P3D.scene('globe', {
       st.canvas.style.width = w + 'px'; st.canvas.style.height = h + 'px';
       var c = st.camera; c.left = -w / 2; c.right = w / 2; c.top = h / 2; c.bottom = -h / 2; c.updateProjectionMatrix();
     }
+    // land dots grow a little as you zoom in, so the land stays solid
+    G.U.uSize.value = G.baseSize * Math.min(st.cfg.globe.maxDotGrow, Math.pow(Math.max(1, p.zoom || 1), 0.5));
     if (Date.now() - G.sunAt > 60000) { G.U.uSun.value.fromArray(G.sunVec()); G.sunAt = Date.now(); }
     var s = p.scale, ox = p.tx - w / 2, oy = -(p.ty - h / 2);
     G.earth.scale.setScalar(s); G.earth.position.set(ox, oy, 0);

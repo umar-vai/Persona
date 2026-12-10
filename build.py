@@ -25,11 +25,15 @@ d3dir = root / 'src' / '3d'
 parts = [d3dir / 'config.js', d3dir / 'core.js'] + sorted((d3dir / 'scenes').glob('*.js'))
 three_d = '\n'.join(f'<script>/* {p.relative_to(root).as_posix()} */\n{read(p)}</script>' for p in parts)
 
+# sound effects (src/audio/*.js)
+sfx = '\n'.join(f'<script>/* {p.relative_to(root).as_posix()} */\n{read(p)}</script>' for p in sorted((root / 'src' / 'audio').glob('*.js')))
+
 libs = f'<script>{d3}</script>\n<script>{tj}</script>\n<script>const WORLD={world};</script>'
-for marker in ('<!--LIBS-->', '<!--CITIES-->', '<!--3D-->'):
+for marker in ('<!--LIBS-->', '<!--CITIES-->', '<!--SFX-->', '<!--3D-->'):
     assert marker in src, f'marker {marker} missing in src/persona.src.html'
 out = (src.replace('<!--LIBS-->', libs)
           .replace('<!--CITIES-->', '<script>const CITY_RAW=' + json.dumps(cities) + ';</script>')
+          .replace('<!--SFX-->', sfx)
           .replace('<!--3D-->', three_d))
 (root / 'index.html').write_text(out, encoding='utf8', newline='\n')
 print('built index.html', len(out) // 1024, 'KB with', len(parts), '3D modules')
