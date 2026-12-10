@@ -57,6 +57,23 @@ window.P3D_CONFIG = {
     }
   },
 
+  /* ------------- My Journey map (src/3d/scenes/route.js) ------------- */
+  route: {
+    animate:  [false, false, true, true],
+    maxFps:   [0, 0, 30, 60],
+    landDots: [0, 4000, 9000, 16000],
+    dotSize: 1.6,
+    swayDeg: 14,             // gentle turn left and right
+    swayPeriod: 26,          // seconds for one turn
+    labelHeight: 0.085,
+    colors: {
+      land: 0xb8cfdc,
+      done: 0x8ff0bf,        // road already travelled
+      todo: 0xffc861,        // road still to go
+      start: 0x8ff0bf, past: 0xd6e4ec, now: 0xff3344, next: 0xffc861, dest: 0xff3344
+    }
+  },
+
   /* --------- Your place backdrop (src/3d/scenes/backdrop.js) --------- */
   /* A tilted map of where you are, behind every view except the atlas.
      It drifts gently; Low and reduced motion get one still frame. */

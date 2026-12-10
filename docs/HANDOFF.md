@@ -124,6 +124,23 @@ Done:
     switch in the status bar and in System, This device (also 3D quality and
     background map there, since phones hide the status bar).
 
+* **v0.11 round 2 (10 Dec 2026):**
+  * My Day: day score, a 24 hour dial and KPI tiles (`.dayhero`), cleaner rows.
+  * My Journey: "Your road" card with progress %, km travelled and to go, a
+    start, now, next, destination timeline, an add stop form (city or country
+    search) and a side 3D globe (`scenes/route.js`, settings in `config.route`)
+    with green arcs for the road done and dashed amber arcs for the road ahead.
+    SVG fallback when 3D is off. "What I'm studying" card (`LME.study`).
+  * Life map: premium stats (accent lines, coloured values), glass people pickers.
+
+Still to do from the owner's feedback (rounds 3 and 4): World Watch war
+history (past and now), country former names, relations picker (conflict,
+friendly, trade, imports, exports, specialties), traded goods dataset with
+sources, Learn categorized and visual, Circle rebuild (find by field, friend
+requests, circle impact), Zakat calculator, gift UI, history and amount due,
+world giving comparison (ODA, IMF, World Bank), NGO hub (counts, lists,
+founders, funding flows, add NGO form).
+
 Known gap:
 * `docs/PERSONA_SPEC.md` (v0.9) describes four themes (Uplink, Aurora, Atlas,
   Obsidian), a boot sequence and other premium motion. **That code is not in

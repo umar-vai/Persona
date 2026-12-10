@@ -573,6 +573,18 @@ textarea:focus{border-color:var(--line-2)}
 .lstat div{padding:12px 14px;border-right:1px solid var(--line)}.lstat div:last-child{border-right:0}
 .lstat b{display:block;font:600 22px var(--f-display);margin-top:4px;white-space:nowrap}
 .lstat small{font:10px var(--f-mono);color:var(--ink-faint)}
+/* premium life map */
+.lstat{background:linear-gradient(160deg,rgba(20,30,36,.94),rgba(10,14,17,.94));border:1px solid rgba(143,240,191,.18);box-shadow:0 18px 40px -24px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.04)}
+.lstat div{position:relative}
+.lstat div::before{content:'';position:absolute;left:14px;right:14px;top:0;height:2px;background:var(--acc,#8ff0bf);opacity:.7}
+.lstat div:nth-child(1){--acc:#8ff0bf}.lstat div:nth-child(2){--acc:#7fd4ff}.lstat div:nth-child(3){--acc:#ffc861}.lstat div:nth-child(4){--acc:#ff8fb8}.lstat div:nth-child(5){--acc:#c9a7ff}.lstat div:nth-child(6){--acc:#ff6b6b}
+.lstat b{color:var(--acc,var(--ink));text-shadow:0 0 18px color-mix(in srgb,var(--acc,#fff) 35%,transparent)}
+.people{padding:8px;background:rgba(10,14,17,.82);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.people button{background:rgba(255,255,255,.02);transition:border-color .2s,color .2s,background .2s}
+.people button:hover{border-color:rgba(143,240,191,.5);color:var(--ink)}
+.people button[aria-pressed=true]{background:linear-gradient(90deg,rgba(143,240,191,.16),rgba(143,240,191,.03));box-shadow:inset 2px 0 0 var(--ok)}
+.two>.card{background:rgba(12,17,20,.9)}
+body.lowfx .people{backdrop-filter:none}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
 .two>.card{padding:16px 18px}
 .two h2,.sec2{margin:0 0 10px;font:600 16px var(--f-display);text-transform:uppercase;letter-spacing:.05em;display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -702,6 +714,58 @@ button.kc:hover{border-color:var(--line-2)}
  .globebox{height:58vh;min-height:360px}
  .stage{padding-bottom:16px}
 }
+
+
+/* ===== My Journey road and 3D map ===== */
+.jroad2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0;padding:0;margin-bottom:16px;overflow:hidden}
+.jr-left{padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px;border-right:1px solid var(--line)}
+.jprog b{display:block;font:700 34px var(--f-display);margin:4px 0}
+.jkm{display:flex;gap:16px;flex-wrap:wrap;font:500 11px var(--f-mono);color:var(--ink-dim);letter-spacing:.06em;text-transform:uppercase}.jkm i{display:inline-block;width:8px;height:8px;margin-right:6px}
+.jbar{height:6px;background:repeating-linear-gradient(90deg,rgba(255,200,97,.35) 0 6px,transparent 6px 10px);margin-top:10px;position:relative}.jbar i{position:absolute;inset:0 auto 0 0;background:var(--ok);box-shadow:0 0 12px rgba(143,240,191,.5);transition:width .6s ease}
+.jdream{margin:10px 0 0;color:var(--signal);font:600 13px var(--f-mono);letter-spacing:.04em;text-transform:uppercase}
+.jtl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.jtl li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0;position:relative}
+.jtl li>i{width:12px;height:12px;margin:5px 0 0 5px;border:2px solid var(--ink-dim);background:var(--void);position:relative;z-index:1}
+.jtl li:not(:last-child)::after{content:"";position:absolute;left:10px;top:24px;bottom:-6px;width:2px;background:var(--line-2)}
+.jtl li.start>i{border-color:var(--ok);background:var(--ok)}.jtl li.now>i{border-color:var(--signal);background:var(--signal);box-shadow:0 0 0 4px rgba(255,51,68,.18)}
+.jtl li.next>i{border-color:var(--warn)}.jtl li.dest>i{border-color:var(--signal);transform:rotate(45deg)}.jtl li.ghost{opacity:.55}
+.jtl li.start::after,.jtl li.past::after{background:var(--ok)}.jtl li.now::after,.jtl li.next::after{background:repeating-linear-gradient(180deg,var(--warn) 0 4px,transparent 4px 8px)}
+.jtl b{display:block;font-weight:600}.jtl small{display:block;color:var(--ink-faint);font-size:12.5px}
+.jrm{color:var(--ink-faint);font-size:12px;padding:4px 6px}.jrm:hover{color:var(--signal)}
+.jadd{border:1px solid var(--line-2);padding:12px;display:grid;gap:10px;background:rgba(4,5,6,.4)}
+.jadd label{display:grid;gap:4px}.jadd input,.jadd select{background:var(--panel-2);border:1px solid var(--line-2);padding:9px 10px;color:var(--ink);font-size:14px}
+.jadd2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}.jsug{display:flex;flex-wrap:wrap;gap:6px}
+.jr-map{position:relative;min-height:420px;background:radial-gradient(ellipse at 50% 50%,rgba(127,212,255,.06),transparent 65%)}
+.jr-map .jcv,.jr-map .jsvg{position:absolute;inset:0;width:100%;height:100%}
+.jhint{position:absolute;left:12px;top:10px;z-index:2;pointer-events:none}
+.jleg{position:absolute;left:12px;bottom:10px;z-index:2;display:flex;gap:12px;flex-wrap:wrap;font:500 10px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);pointer-events:none}.jleg i{display:inline-block;width:8px;height:8px;margin-right:5px}
+.jstudy{padding:16px 18px;margin-bottom:16px}.jstudy h2{margin:0}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto 110px auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.slv{display:flex;gap:3px}.slv button{width:22px;height:10px;border:1px solid var(--line-2);background:transparent;padding:0}.slv button.on{background:var(--ok);border-color:var(--ok);box-shadow:0 0 8px rgba(143,240,191,.4)}
+@media(max-width:900px){.jroad2{grid-template-columns:minmax(0,1fr)}.jr-left{border-right:0;border-bottom:1px solid var(--line)}.jr-map{min-height:340px;order:-1}}
+@media(max-width:520px){.srow{grid-template-columns:minmax(0,1fr) auto}.srow .label{display:none}.jadd2{grid-template-columns:minmax(0,1fr)}}
+/* ===== My Day, premium look ===== */
+.dayhero{display:grid;grid-template-columns:minmax(0,1fr) 230px minmax(0,1.25fr);gap:22px;align-items:center;padding:20px 22px;margin-bottom:16px;
+ background:radial-gradient(ellipse 60% 90% at 0% 0%,rgba(143,240,191,.07),transparent 60%),radial-gradient(ellipse 60% 90% at 100% 100%,rgba(127,212,255,.07),transparent 60%),rgba(10,13,15,.86)}
+.dscore b{display:block;font:700 72px/1 var(--f-display);margin:8px 0 2px;letter-spacing:-.02em}
+.dscore .dmood{font:600 13px var(--f-mono);letter-spacing:.14em;text-transform:uppercase}
+.dscore p{margin:10px 0 0;color:var(--ink-dim);font-size:13.5px;max-width:34ch}
+.dial{width:100%;max-width:230px;display:block;margin:auto;overflow:visible}
+.dial text{font:500 9px var(--f-mono);fill:var(--ink-faint);letter-spacing:.1em}.dial .dbig{font:700 34px var(--f-display);fill:var(--ink);letter-spacing:0}
+.dial circle{transition:stroke-dasharray .5s ease}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{border:1px solid var(--line);padding:10px 12px;background:rgba(4,5,6,.35)}
+.kpi b{display:block;font:700 24px var(--f-display);margin:4px 0 6px}
+.kpi small{display:block;margin-top:6px;font-size:12px;color:var(--ink-faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kbar{height:4px;background:rgba(214,228,236,.08);position:relative;overflow:hidden}.kbar i{position:absolute;inset:0 auto 0 0;transition:width .5s ease;box-shadow:0 0 10px currentColor}
+.fwsel .chip[aria-pressed=true]{color:var(--ink);border-color:var(--ok);background:rgba(143,240,191,.08)}
+.chk{border-radius:0;transition:background .2s}.chk:hover{background:rgba(214,228,236,.03)}.chk.on span{color:var(--ink)}
+.trow2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.trow2 .tlab{display:flex;gap:8px;align-items:center;min-width:0}.trow2 .tlab i{width:9px;height:9px;flex:0 0 9px}
+.trow2 .tt{height:8px;background:rgba(214,228,236,.06);position:relative}.trow2 .tt i{position:absolute;inset:0 auto 0 0;transition:width .4s ease;opacity:.9}
+.wday.today .wcol{outline:1px solid var(--ok);outline-offset:3px}.wday .wg{color:var(--ok);min-height:14px}
+@media(max-width:1000px){.dayhero{grid-template-columns:minmax(0,1fr) 200px}.kpis{grid-column:1 / -1;grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){.dayhero{grid-template-columns:minmax(0,1fr);text-align:left}.ddial{order:-1}.dial{max-width:200px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.trow2{grid-template-columns:minmax(0,1fr) auto}.trow2 .tt{grid-column:1 / -1;order:3}}
 /* Responsive safety net (added with the Three.js work) */
 .kvrow span,.card p,.card li,.dos p{overflow-wrap:anywhere}
 .ft{flex-wrap:wrap;gap:6px}
@@ -1521,21 +1585,39 @@ function dailyView(){const k=todayK(),L=dayLog(k),tot=TCAT.reduce((a,[c])=>a+hrs
  const wk=[...Array(7)].map((_,i)=>dkey(dayN(6-i)));const wsum=c=>wk.reduce((a,d)=>a+hrs(d,c),0);const waste=wsum('waste'),learn=wsum('learn'),days=wk.filter(d=>DY.log[d]&&Object.keys(DY.log[d].t).length).length||1;
  const biggest=TCAT.filter(([c])=>!['sleep','other'].includes(c)).map(([c,l])=>[l,wsum(c)]).sort((a,b)=>b[1]-a[1])[0];
  const avgLearn=learn/days,pace=Math.round(avgLearn*365);
- const ring=(p,col)=>`<svg viewBox="0 0 44 44" class="ring2" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(214,228,236,.12)" stroke-width="4"/><circle cx="22" cy="22" r="18" fill="none" stroke="${col}" stroke-width="4" stroke-dasharray="${(p/100*113).toFixed(1)} 113" transform="rotate(-90 22 22)"/><text x="22" y="26" text-anchor="middle">${p}%</text></svg>`;
  const fws=['My own rules',...Object.keys(FW)];
+ /* day score: guidance followed, learning against the goal, little wasted time */
+ const gT=DY.fw.length?Math.round(DY.fw.reduce((a,f)=>a+fwScore(f,1),0)/DY.fw.length):0,lT=hrs(k,'learn'),wT=hrs(k,'waste'),sT=hrs(k,'sleep');
+ const score=tot||gT?Math.round(.45*gT+.35*Math.min(1,lT/(DY.goal||1))*100+.2*(1-Math.min(1,wT/3))*100):0;
+ const mood=score>=80?['Strong day','var(--ok)']:score>=55?['Good day','#7fd4ff']:score>=30?['Keep going','var(--warn)']:['Just starting','var(--ink-dim)'];
+ /* 24 hour dial */
+ const R=78,C2=2*Math.PI*R;let acc=0;const seg=TCAT.map(([c,l,col])=>{const h=hrs(k,c);if(!h)return '';const len=h/24*C2,o=`<circle cx="100" cy="100" r="${R}" fill="none" stroke="${col}" stroke-width="16" stroke-dasharray="${Math.max(0,len-2).toFixed(1)} ${C2.toFixed(1)}" stroke-dashoffset="${(-acc).toFixed(1)}" transform="rotate(-90 100 100)"><title>${esc(l)} ${h} h</title></circle>`;acc+=len;return o}).join('');
+ const ticks=[0,6,12,18].map(h=>{const a=h/24*2*Math.PI-Math.PI/2;return `<text x="${(100+Math.cos(a)*100).toFixed(1)}" y="${(104+Math.sin(a)*100).toFixed(1)}" text-anchor="middle">${String(h).padStart(2,'0')}</text>`}).join('');
+ const dial=`<svg viewBox="-12 -12 224 224" class="dial" role="img" aria-label="${tot.toFixed(1)} of 24 hours logged today"><circle cx="100" cy="100" r="${R}" fill="none" stroke="rgba(214,228,236,.08)" stroke-width="16"/>${seg}<circle cx="100" cy="100" r="58" fill="rgba(4,5,6,.6)" stroke="rgba(214,228,236,.12)"/><text x="100" y="98" text-anchor="middle" class="dbig">${tot.toFixed(1)}</text><text x="100" y="118" text-anchor="middle">OF 24 HOURS</text>${ticks}</svg>`;
+ const kpi=(lab,val,sub,col,pct)=>`<div class="kpi"><span class="label">${lab}</span><b style="color:${col}">${val}</b><div class="kbar"><i style="width:${Math.max(0,Math.min(100,pct)).toFixed(0)}%;background:${col}"></i></div><small>${sub}</small></div>`;
+ const maxH=Math.max(10,...TCAT.map(([c])=>hrs(k,c)));
  return `<div class="vhead"><div><h1>${esc(t('sDaily'))}</h1><p>Check in once a day. See how closely you follow the guidance you chose, and where your 24 hours really go. Only you can see this.</p></div>${DY.sample?`<button class="btn" type="button" data-dyclear>Clear the example days</button>`:''}</div>
  ${DY.sample?`<div class="card banner"><span class="label" style="color:var(--warn)">Example days</span><span style="flex:1;font-size:14px;color:var(--ink-dim)">The last six days are examples so you can see how it works. Clear them when you start.</span></div>`:''}
+ <div class="card ticks dayhero">
+  <div class="dscore"><span class="label">Today, ${esc(new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}))}</span><b class="tnum" style="color:${mood[1]}">${score}</b><span class="dmood" style="color:${mood[1]}">${mood[0]}</span><p>Your day score mixes the guidance you followed, learning against your goal, and how little time was lost.</p></div>
+  <div class="ddial">${dial}</div>
+  <div class="kpis">
+   ${kpi('Guidance',gT+'%',DY.fw.length?esc(DY.fw.join(', ')):'Pick what you follow','var(--ok)',gT)}
+   ${kpi('Learning',lT+' h','Goal '+DY.goal+' h a day','#7fd4ff',lT/(DY.goal||1)*100)}
+   ${kpi('Sleep',sT+' h','Aim for 9 to 12 h','#c9a7ff',sT/10*100)}
+   ${kpi('Lost time',wT+' h',wT>2?'More than 2 h today':'Under control','var(--signal)',wT/4*100)}
+  </div>
+ </div>
  <div class="two">
-  <div class="card ticks"><h2>Guidance I follow <span class="label">today, ${esc(new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long'}))}</span></h2>
-   <div class="fwsel">${fws.map(f=>`<button type="button" class="chip" data-fw="${esc(f)}" aria-pressed="${DY.fw.includes(f)}" style="${DY.fw.includes(f)?'color:var(--ink);border-color:var(--ok)':''}">${esc(f)}</button>`).join('')}</div>
-   ${DY.fw.map(f=>`<div class="fwb"><div class="dh"><b>${esc(f)}</b><span class="label">Today ${fwScore(f,1)}% · 7 days ${fwScore(f,7)}%</span></div>${fwItems(f).map((it,j)=>{const on=L.p[f]&&L.p[f][j];return `<button type="button" class="chk ${on?'on':''}" data-pr="${esc(f)}|${j}"><i>${on?'✓':''}</i><span>${esc(it)}</span>${f==='My own rules'?`<em data-rmown="${j}" aria-label="Remove">✕</em>`:''}</button>`}).join('')}${f==='My own rules'?`<div class="addrow"><input id="ownI" maxlength="60" placeholder="Add a rule of your own" aria-label="Add a rule"><button class="btn" type="button" data-addown>Add</button></div>`:''}</div>`).join('')||'<p style="color:var(--ink-dim)">Pick one or more above.</p>'}
+  <div class="card ticks"><h2>Guidance I follow</h2>
+   <div class="fwsel">${fws.map(f=>`<button type="button" class="chip" data-fw="${esc(f)}" aria-pressed="${DY.fw.includes(f)}">${esc(f)}</button>`).join('')}</div>
+   ${DY.fw.map(f=>{const sc=fwScore(f,1);return `<div class="fwb"><div class="dh"><b>${esc(f)}</b><span class="label">Today ${sc}% · 7 days ${fwScore(f,7)}%</span></div><div class="kbar" style="margin:6px 0 8px"><i style="width:${sc}%;background:var(--ok)"></i></div>${fwItems(f).map((it,j)=>{const on=L.p[f]&&L.p[f][j];return `<button type="button" class="chk ${on?'on':''}" data-pr="${esc(f)}|${j}"><i>${on?'✓':''}</i><span>${esc(it)}</span>${f==='My own rules'?`<em data-rmown="${j}" aria-label="Remove">✕</em>`:''}</button>`}).join('')}${f==='My own rules'?`<div class="addrow"><input id="ownI" maxlength="60" placeholder="Add a rule of your own" aria-label="Add a rule"><button class="btn" type="button" data-addown>Add</button></div>`:''}</div>`}).join('')||'<p style="color:var(--ink-dim)">Pick one or more above.</p>'}
    <p class="label" style="line-height:1.6;margin:10px 0 0">This shows how often you did what you aimed for. It is not a judgement of your faith or your worth.</p></div>
-  <div class="card ticks"><h2>Where my time went today <span class="label">${tot.toFixed(1)} of 24 hours logged</span></h2>
-   <div class="dbar">${TCAT.map(([c,l,col])=>hrs(k,c)?`<i style="width:${(hrs(k,c)/24*100).toFixed(2)}%;background:${col}" title="${esc(l)}"></i>`:'').join('')}${left?`<i style="width:${(left/24*100).toFixed(2)}%;background:transparent"></i>`:''}</div>
-   ${TCAT.map(([c,l,col])=>`<div class="trow"><span><i style="background:${col}"></i>${esc(l)}</span><span class="step"><button class="mini" type="button" data-th="${c}|-0.5" aria-label="Less ${esc(l)}">−</button><b class="tnum">${hrs(k,c)} h</b><button class="mini" type="button" data-th="${c}|0.5" aria-label="More ${esc(l)}">+</button></span></div>`).join('')}</div>
+  <div class="card ticks"><h2>Where my time went <span class="label">${left?left.toFixed(1)+' h not logged yet':'all 24 hours logged'}</span></h2>
+   ${TCAT.map(([c,l,col])=>{const h=hrs(k,c);return `<div class="trow2"><span class="tlab"><i style="background:${col}"></i>${esc(l)}</span><span class="tt"><i style="width:${(h/maxH*100).toFixed(1)}%;background:${col}"></i></span><span class="step"><button class="mini" type="button" data-th="${c}|-0.5" aria-label="Less ${esc(l)}">−</button><b class="tnum">${h} h</b><button class="mini" type="button" data-th="${c}|0.5" aria-label="More ${esc(l)}">+</button></span></div>`}).join('')}</div>
  </div>
  <div class="card ticks" style="padding:16px 18px"><h2 class="sec2" style="margin-bottom:12px">My last 7 days</h2>
-  <div class="week">${wk.map(d=>{const t2=TCAT.reduce((a,[c])=>a+hrs(d,c),0);return `<div class="wday"><div class="wcol">${TCAT.map(([c,l,col])=>hrs(d,c)?`<i style="height:${(hrs(d,c)/24*100).toFixed(1)}%;background:${col}" title="${esc(l)} ${hrs(d,c)} h"></i>`:'').join('')}</div><span class="label">${new Date(d).toLocaleDateString('en-GB',{weekday:'short'})}</span><span class="label">${DY.fw.length?fwScore(DY.fw[0],1)&&d===k?fwScore(DY.fw[0],1)+'%':'':''}</span></div>`}).join('')}</div>
+  <div class="week">${wk.map(d=>{const g=DY.fw.length&&DY.log[d]?Math.round(DY.fw.reduce((a,f)=>{const L2=DY.log[d],it=fwItems(f);return a+(it.length?it.filter((_,j)=>L2.p[f]&&L2.p[f][j]).length/it.length*100:0)},0)/DY.fw.length):null;return `<div class="wday ${d===k?'today':''}"><span class="label wg">${g===null?'':g+'%'}</span><div class="wcol">${TCAT.map(([c,l,col])=>hrs(d,c)?`<i style="height:${(hrs(d,c)/24*100).toFixed(1)}%;background:${col}" title="${esc(l)} ${hrs(d,c)} h"></i>`:'').join('')}</div><span class="label">${d===k?'Today':new Date(d).toLocaleDateString('en-GB',{weekday:'short'})}</span></div>`}).join('')}</div>
   <div class="ins">
    <div><span class="label" style="color:var(--signal)">Biggest leak</span><b>${waste.toFixed(1)} h</b><p>of scrolling and wasted time this week${days?`, about ${(waste/days).toFixed(1)} h a day`:''}.</p></div>
    <div><span class="label" style="color:var(--ok)">Learning</span><b>${learn.toFixed(1)} h</b><p>this week. Your goal is ${DY.goal} h a day: ${avgLearn>=DY.goal?'you are on track':'you are behind by '+(DY.goal-avgLearn).toFixed(1)+' h a day'}. <span class="step" style="display:inline-flex"><button class="mini" type="button" data-goal="-0.5" aria-label="Lower goal">−</button><button class="mini" type="button" data-goal="0.5" aria-label="Raise goal">+</button></span></p></div>
@@ -1774,8 +1856,8 @@ function glBuild(tier){P3D.setTier(window.THREE&&!P3D.failed?tier:0);glTier=P3D.
  if(glTier){if(!isLandFn)isLandFn=landMask();
   if(!P3D.mount('globe',fig,{id:'glc',prepend:true,autoSize:false,isLand:isLandFn,visible:false})){P3D.setTier(0);glTier=0}
   else mountBg()}
- if(!glTier)fig.classList.remove('gl');glClasses();glDraw()}
-function glDraw(){const on=mode==='globe'&&view==='atlas'&&!!P3D.stage('globe');P3D.show('globe',on);fig.classList.toggle('gl',on);P3D.show('backdrop',view!=='atlas');{const cr=$('p3dCredit');if(cr)cr.hidden=!cr.textContent||view==='atlas'}
+ if(!glTier)fig.classList.remove('gl');glClasses();glDraw();if(view==='journey'&&typeof mountRoute==='function')mountRoute()}
+function glDraw(){const on=mode==='globe'&&view==='atlas'&&!!P3D.stage('globe');P3D.show('globe',on);fig.classList.toggle('gl',on);P3D.show('backdrop',view!=='atlas');if(view!=='journey'&&P3D.stage('route'))P3D.unmount('route');{const cr=$('p3dCredit');if(cr)cr.hidden=!cr.textContent||view==='atlas'}
  if(on){const [tx,ty]=proj.translate();P3D.draw('globe',{w:W,h:H,scale:proj.scale(),tx,ty,rot,zoom})}}
 
 /* ---- your place: the map behind every view (scene src/3d/scenes/backdrop.js) ----
@@ -1867,15 +1949,67 @@ function nextStep(){const nb=!LME.stops.some(s=>s.type==='born');if(nb)return `<
  const sec=(LME.commit||[]).map(x=>SECTORS.find(s=>s.k===x.k)).filter(Boolean);if(!sec.length)return `<b class="nsb">Choose where you want to help</b><p>The Compass shows what the world needs and where.</p><div><button class="btn hot" type="button" data-sub2="compass">Open the Compass</button></div>`;
  const pool=[...sec.flatMap(s=>s.where()),...sec.flatMap(s=>s.before),...S.map(s=>s.id)].filter(id=>BY[id]&&!visited.includes(id));const id=pool[0];if(!id)return `<b class="nsb">Record your impact</b><p>Add what your work has changed to your life map.</p><div><button class="btn hot" type="button" data-sub2="life">Open my life map</button></div>`;const s=BY[id];
  return `<b class="nsb">${esc(s.n)}</b><p>${esc(s.what||s.status||s.note||'')}</p><div><button class="btn hot" type="button" data-go="${id}">Go there</button></div>`}
+/* ================= MY JOURNEY: road, 3D map, subjects ================= */
+let jAddOpen=false,jaPick=null;
+const JK={start:['Start','var(--ok)'],past:['Been there','var(--ink-dim)'],now:['Now','var(--signal)'],next:['Next','var(--warn)'],dest:['Destination','var(--signal)']};
+/* the road in order, with indexes back into LME.stops / LME.plan */
+function roadStops(){const c=chron(LME);let nowI=c.findIndex(s=>s.to==='now');if(nowI<0)nowI=c.length-1;
+ const out=c.map((s,i)=>({n:s.n,lat:s.lat,lon:s.lon,kind:s.type==='born'||i===0&&nowI!==0?'start':i===nowI?'now':'past',sub:(STYPE[s.type]||'')+(s.from&&s.from!=='Start'?' · '+s.from+(s.to&&s.to!==s.from?' to '+s.to:''):''),rm:'s|'+LME.stops.indexOf(s)}));
+ LME.plan.forEach((pl,i)=>{if(!pl.dest)out.push({n:pl.n,lat:pl.lat,lon:pl.lon,kind:'next',sub:'Planned'+(pl.when?' · '+pl.when:''),rm:'p|'+i})});
+ const d=LME.plan.findIndex(pl=>pl.dest);if(d>=0)out.push({n:LME.plan[d].n,lat:LME.plan[d].lat,lon:LME.plan[d].lon,kind:'dest',sub:'Destination'+(LME.plan[d].when?' · '+LME.plan[d].when:''),rm:'p|'+d});
+ return out}
+function roadKm(r){let done=0,left=0;const ni=Math.max(0,r.findIndex(x=>x.kind==='now')>=0?r.findIndex(x=>x.kind==='now'):r.filter(x=>x.kind==='start'||x.kind==='past').length-1);
+ for(let i=1;i<r.length;i++){const d=Math.round(d3.geoDistance([r[i-1].lon,r[i-1].lat],[r[i].lon,r[i].lat])*6371);if(i<=ni)done+=d;else left+=d}return {done,left}}
+function roadCard(){const P=PROF||{},r=roadStops(),{done,left}=roadKm(r),hasDest=r.some(x=>x.kind==='dest'),pct=done+left?Math.round(done/(done+left)*100):0;
+ const dream=P.dream?'One day I want to '+P.dream.replace(/^one day i want to\s*/i,''):'';
+ return `<div class="card ticks jroad2"><div class="jr-left">
+  <div class="jprog"><div><span class="label">Road travelled</span><b class="tnum">${hasDest?pct+'%':'Set a destination'}</b></div><div class="jkm tnum"><span><i style="background:var(--ok)"></i>${done.toLocaleString()} km travelled</span><span><i style="background:var(--warn)"></i>${left.toLocaleString()} km to go</span></div><div class="jbar"><i style="width:${pct}%"></i></div>${dream?`<p class="jdream">${esc(dream)}</p>`:''}</div>
+  <ol class="jtl">${r.map(x=>`<li class="${x.kind}"><i></i><div><span class="label" style="color:${JK[x.kind][1]}">${JK[x.kind][0]}</span><b>${esc(x.n)}</b><small>${esc(x.sub||'')}</small></div><button type="button" class="jrm" data-jrm="${x.rm}" aria-label="Remove ${esc(x.n)}">✕</button></li>`).join('')||'<li class="empty"><div><b>Your road is empty</b><small>Add where you were born, where you are now, the places you plan to go, and your destination.</small></div></li>'}${hasDest?'':`<li class="dest ghost"><i></i><div><span class="label" style="color:var(--signal)">Destination</span><b>Not set yet</b><small>Choose the place you want to reach.</small></div></li>`}</ol>
+  <div class="dbtns"><button class="btn hot" type="button" data-jaddopen>＋ Add a stop</button><button class="btn" type="button" data-lifeglobe="me">Big globe</button><button class="btn" type="button" data-sub2="life">Full life map</button></div>
+  ${jAddOpen?`<div class="jadd"><label><span class="label">Place</span><input id="jaQ" autocomplete="off" placeholder="Type a city or country" value="${jaPick?esc(jaPick.n):''}"></label><div class="jsug" id="jaS"></div>
+   <div class="jadd2"><label><span class="label">What is it</span><select id="jaK"><option value="past">I have been there</option><option value="now">I live here now</option><option value="next" selected>I plan to go</option><option value="dest">My destination</option></select></label><label><span class="label">Year or when</span><input id="jaW" maxlength="20" placeholder="2027"></label></div>
+   <div class="dbtns"><button class="btn hot" type="button" data-jadd>Add to my road</button><button class="btn" type="button" data-jaddopen>Cancel</button></div></div>`:''}
+ </div><div class="jr-map" id="jmap"><span class="label jhint">DRAG TO TURN</span><div class="jleg">${['start','now','next','dest'].map(k=>`<span><i style="background:${JK[k][1]}"></i>${JK[k][0]}</span>`).join('')}</div></div></div>`}
+const SLV=['Just started','Learning','Getting better','Good at it','Can teach it'];
+function studyCard(){const S=LME.study||(LME.study=[]),sug=KF.filter(([k])=>!S.some(x=>x.n===k)).slice(0,8);
+ return `<div class="card ticks jstudy"><div class="dh"><h2>What I am studying</h2><span class="label">${S.length} subjects</span></div>
+  ${S.map((x,i)=>`<div class="srow"><b>${esc((KF.find(f=>f[0]===x.n)||[0,x.n])[1])}</b><div class="slv" role="group" aria-label="Level">${SLV.map((l,j)=>`<button type="button" data-jlv="${i}|${j}" class="${j<=x.lvl?'on':''}" title="${l}" aria-label="${l}"></button>`).join('')}</div><span class="label">${SLV[x.lvl]}</span><button type="button" class="jrm" data-jsrm="${i}" aria-label="Remove">✕</button></div>`).join('')||'<p style="color:var(--ink-dim);margin:6px 0">Add the subjects you are learning. Tap the bars to show how far you have come.</p>'}
+  <div class="addrow"><input id="jsI" maxlength="40" placeholder="Add a subject, for example Algebra" aria-label="Add a subject"><button class="btn" type="button" data-jsadd>Add</button></div>
+  ${sug.length?`<div class="chips" style="margin-top:8px">${sug.map(([k,l])=>`<button type="button" class="chip" data-jsadd="${esc(k)}">＋ ${esc(l)}</button>`).join('')}</div>`:''}</div>`}
+function jBind(el){
+ el.querySelectorAll('[data-jaddopen]').forEach(b=>b.onclick=()=>{jAddOpen=!jAddOpen;jaPick=null;drawOther();if(jAddOpen&&$('jaQ'))$('jaQ').focus()});
+ const q=$('jaQ');if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();jaPick=null;const S=$('jaS');if(!v){S.innerHTML='';return}
+  const cs=CITIES.filter(c=>c.n.toLowerCase().startsWith(v)).sort((a,b)=>b.p-a.p).slice(0,6).map(c=>({n:c.n+', '+regionName(c.cc),lat:c.lat,lon:c.lon}));
+  const ks=world.filter(d=>cName(d.properties.name).toLowerCase().startsWith(v)).slice(0,3).map(d=>{const [lo,la]=d3.geoCentroid(d);return {n:cName(d.properties.name),lat:la,lon:lo}});
+  const all=[...cs,...ks];S.innerHTML=all.map((x,i)=>`<button type="button" class="chip" data-jpick="${i}">${esc(x.n)}</button>`).join('')||'<span class="label">No match. Try another spelling.</span>';
+  S.querySelectorAll('[data-jpick]').forEach(b=>b.onclick=()=>{jaPick=all[+b.dataset.jpick];q.value=jaPick.n;S.innerHTML=''})};
+ el.querySelectorAll('[data-jadd]').forEach(b=>b.onclick=()=>{if(!jaPick){toast('Pick a place from the list first');if(window.SFX)SFX.play('error');return}
+  const k=$('jaK').value,w=$('jaW').value.trim(),y=new Date().getFullYear(),P={n:jaPick.n,lat:+jaPick.lat.toFixed(3),lon:+jaPick.lon.toFixed(3)};
+  if(k==='past')LME.stops.push({...P,type:LME.stops.length?'live':'born',from:w||'',to:w||'',sector:'',impact:0,note:''});
+  if(k==='now'){LME.stops.forEach(s=>{if(s.to==='now')s.to=String(y)});LME.stops.push({...P,type:LME.stops.length?'live':'born',from:w||String(y),to:'now',sector:'',impact:0,note:''})}
+  if(k==='next')LME.plan.push({...P,when:w,why:''});
+  if(k==='dest'){LME.plan=LME.plan.filter(x=>!x.dest);LME.plan.push({...P,when:w,why:'Destination',dest:true})}
+  saveLife();jAddOpen=false;jaPick=null;toast('Added '+P.n+' to your road');drawOther()});
+ el.querySelectorAll('[data-jrm]').forEach(b=>b.onclick=()=>{const [t,i]=b.dataset.jrm.split('|');if(t==='s')LME.stops.splice(+i,1);else LME.plan.splice(+i,1);saveLife();drawOther()});
+ el.querySelectorAll('[data-jlv]').forEach(b=>b.onclick=()=>{const [i,l]=b.dataset.jlv.split('|').map(Number);LME.study[i].lvl=l;saveLife();drawOther()});
+ el.querySelectorAll('[data-jsrm]').forEach(b=>b.onclick=()=>{LME.study.splice(+b.dataset.jsrm,1);saveLife();drawOther()});
+ el.querySelectorAll('[data-jsadd]').forEach(b=>b.onclick=()=>{const v=b.dataset.jsadd||($('jsI')&&$('jsI').value.trim());if(!v)return;(LME.study||(LME.study=[])).push({n:v,lvl:0});if(!LME.know[v]&&KF.some(f=>f[0]===v))LME.know[v]=2;saveLife();drawOther()});
+ mountRoute()}
+function mountRoute(){const host=$('jmap');if(!host)return;const r=roadStops();host.querySelectorAll('.jsvg').forEach(x=>x.remove());
+ if(glTier){if(!isLandFn)isLandFn=landMask();if(P3D.mount('route',host,{className:'jcv',stops:r,isLand:isLandFn}))return}
+ // no 3D: a flat map drawn with d3
+ const w=host.clientWidth||400,h=host.clientHeight||320,pj=d3.geoNaturalEarth1().fitExtent([[10,10],[w-10,h-10]],{type:'Sphere'}),pa=d3.geoPath(pj);
+ const line=k=>{const pts=r.filter((x,i)=>k==='done'?i<=r.findIndex(y=>y.kind==='now'):i>=Math.max(0,r.findIndex(y=>y.kind==='now')));return pts.length>1?pa({type:'LineString',coordinates:pts.map(x=>[x.lon,x.lat])}):''};
+ host.insertAdjacentHTML('afterbegin',`<svg class="jsvg" viewBox="0 0 ${w} ${h}"><path d="${pa({type:'Sphere'})}" fill="#06090b" stroke="rgba(214,228,236,.15)"/><path d="${pa({type:'FeatureCollection',features:world})}" fill="rgba(184,207,220,.12)" stroke="rgba(214,228,236,.18)" stroke-width=".5"/><path d="${line('done')}" fill="none" stroke="#8ff0bf" stroke-width="2"/><path d="${line('todo')}" fill="none" stroke="#ffc861" stroke-width="2" stroke-dasharray="5 4"/>${r.map(x=>{const q=pj([x.lon,x.lat]);return q?`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="4" fill="${{start:'#8ff0bf',past:'#d6e4ec',now:'#ff3344',next:'#ffc861',dest:'#ff3344'}[x.kind]}"/>`:''}).join('')}</svg>`)}
 function journeyView(){const P=PROF||{},L=LME,c=chron(L),dist=km(L),A=ARCH[P.style]||ARCH.seeker,done=Object.keys(QS.done).length,act=QS.active.map(id=>QB[id]).filter(Boolean),sect=(L.commit||[]).map(x=>SECTORS.find(s=>s.k===x.k)).filter(Boolean);
  const road=[...c.map(s=>({k:s.type==='born'?'start':(s.to==='now'?'now':'past'),n:s.n,y:s.from,sub:STYPE[s.type]||''})),...(c.some(s=>s.type==='born')?[]:[{k:'start',n:'Not pinned yet',y:'',sub:'Where it began'}]),...L.plan.filter(p=>!p.dest).map(p=>({k:'next',n:p.n,y:p.when,sub:p.why||'Planned'})),{k:'dest',n:P.dream?'One day I want to '+P.dream.replace(/^one day i want to\s*/i,''):'Set your destination',y:'',sub:L.plan.find(p=>p.dest)?L.plan.find(p=>p.dest).n:'Where you want to arrive'}];
  const lab=r=>r.k==='start'?'Start':r.k==='now'?'Now':r.k==='next'?'Next':r.k==='dest'?'Destination':String(r.y||'');
  return `<div class="card ticks jhero"><div class="jid"><div class="av xl">${ini(P.name||FS.me.n||'You')}</div><div><span class="label" style="color:var(--signal)">${esc(A.n)}</span><h1>${esc(P.name||FS.me.n||'Explorer')}</h1><p>${esc(A.d)}</p><div class="tags">${(P.values||[]).map(v=>`<span>${esc(v)}</span>`).join('')}</div></div></div>
   <div class="jfacts"><div><span class="label">How you think</span><b>${esc(STYLE[P.style]||'Not set')}</b></div><div><span class="label">Right and wrong come from</span><b>${esc(P.moral||'Not set')}</b></div><div><span class="label">You learn best by</span><b>${esc(P.learn||'Not set')}</b></div><div><button class="btn" type="button" data-retake>${PROF?'Retake the questions':'Answer the questions'}</button></div></div></div>
  <span class="sec2">Your road, from start to destination</span>
- <div class="card ticks road"><div class="rtrack">${road.map(r=>`<div class="rn ${r.k}"><i></i><span class="label">${esc(lab(r))}</span><b>${esc(r.n)}</b><small>${esc(r.sub||'')}</small></div>`).join('')}</div>
-  <div class="dbtns" style="padding:0 16px 16px;margin:0"><button class="btn hot" type="button" data-lifeglobe="me">See my road on the globe</button><button class="btn" type="button" data-pinnow>＋ Add a place</button><button class="btn" type="button" data-sub2="life">Full life map</button></div></div>
+ ${roadCard()}
  <div class="card ticks lstat tnum"><div><span class="label">Walked</span><b>${dist.toLocaleString()} km</b><small>${(dist/40075*100).toFixed(1)}% AROUND EARTH</small></div><div><span class="label">Places</span><b>${c.length}</b><small>ON YOUR ROAD</small></div><div><span class="label">Explored</span><b>${visited.length}</b><small>STAMPS ON THE ATLAS</small></div><div><span class="label">Cards</span><b>${done} / ${QD.length}</b><small>IN YOUR BOOK</small></div><div><span class="label">Sectors</span><b>${sect.length}</b><small>${esc(sect.map(s=>s.k).join(', ').toUpperCase()||'NONE YET')}</small></div><div><span class="label">Impact</span><b>${L.impact.length}</b><small>MARKS LEFT</small></div></div>
+ ${studyCard()}
  <div class="quests">
   <div class="card ticks qc"><span class="label">Next step</span>${nextStep()}</div>
   <div class="card ticks qc"><span class="label">Tasks in your hands</span>${act.map(q=>{const p=Math.min(q.prog(),q.goal);return `<div class="jt"><div class="dh"><b>${esc(q.n)}</b><span style="font:700 15px var(--f-display);color:${RANK[q.r]}">${q.r}</span></div><p>${esc(q.task)}</p><div class="qbar"><i style="width:${(p/q.goal*100).toFixed(0)}%"></i></div></div>`}).join('')||'<p>No tasks in your hands.</p>'}<div><button class="btn" type="button" data-sub2="passport">Open my Book</button></div></div>
@@ -1930,7 +2064,7 @@ system:()=>`<div class="vhead"><div><h1>How Persona connects</h1><p>One loop tie
  <div class="vhead"><div><h1 style="font-size:18px">Plan</h1></div></div>
  <div class="phases">${[['Phase 1 · now','The atlas',['Real globe and flat map','28 stations, 7 threads, 38 places of worship','World watch with 15 situations','Feed, profiles, country rooms','Sample Mentors, Commons, passport'],1],['Phase 2','Deep content',['Hundreds of stations with full talks','Full Bangla and recorded voices','Live conflict data, OpenStreetMap worship data']],['Phase 3','Real people',['Accounts and parent consent','Telegram bridge and messages','Verified Mentors, moderated rooms']],['Phase 4','Apps and launch',['Installable phone app','Android and iOS','GitHub and public website']]].map(([a,b,l,n])=>`<div class="card ticks ph ${n?'now':''}"><span class="label" style="${n?'color:var(--signal)':''}">${a}</span><b>${b}</b><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`};
 function drawOther(){const el=$('v-other');if(view!=='relations')stopRel();el.innerHTML=V[view]();if(view==='relations')setTimeout(relInit,0);
- if(view==='circle')circleBind(el);if(view==='feed'){feedFx(el);if(!incTimer)scheduleInc(true)}if(view[0]==='z'&&V[view])zBind(el);if(view==='ostads')mBind(el);
+ if(view==='circle')circleBind(el);if(view==='feed'){feedFx(el);if(!incTimer)scheduleInc(true)}if(view[0]==='z'&&V[view])zBind(el);if(view==='ostads')mBind(el);if(view==='journey')jBind(el);
  el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
  el.querySelectorAll('[data-thread]').forEach(b=>b.onclick=()=>openThread(b.dataset.thread));
  el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{qi=+b.dataset.q;drawOther()});
