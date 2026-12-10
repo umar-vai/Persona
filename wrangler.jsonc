@@ -1,0 +1,15 @@
+// Cloudflare Worker that serves the Persona site (index.html and vendor/).
+// Deploy: npx wrangler deploy   (or connect the GitHub repo in Workers Builds
+// so every push to main deploys and every branch gets a preview URL).
+// Data bindings (D1, R2, KV) are added here once the owner approves the data plan
+// in docs/DEPLOY.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "persona",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "single-page-application"
+  }
+  // "routes": [{ "pattern": "persona.<owner domain>", "custom_domain": true }]
+}

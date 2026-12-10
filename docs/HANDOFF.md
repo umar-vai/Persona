@@ -153,6 +153,17 @@ Done:
     history, World giving comparison, NGO hub with add NGO form
     (`persona.ngos`).
 
+* **GitHub and Cloudflare setup (10 Dec 2026):**
+  * All code pushed to https://github.com/umar-vai/Persona (`main`). From now
+    on all coding happens in this repo. Note: the repo is **public**.
+  * `wrangler.jsonc` and `.assetsignore` added: a Worker `persona` serving
+    only `index.html` and `vendor/`. Tested locally with `wrangler dev`.
+    Not deployed yet. Plan and data proposal in `docs/DEPLOY.md`.
+  * Waiting on the owner: full domain for `persona.<domain>`, Cloudflare
+    access for Claude (authorize the Cloudflare connector or run
+    `npx wrangler login`), private (Cloudflare Access) or open preview, and
+    approval of the data plan.
+
 Known gap:
 * `docs/PERSONA_SPEC.md` (v0.9) describes four themes (Uplink, Aurora, Atlas,
   Obsidian), a boot sequence and other premium motion. **That code is not in
@@ -163,6 +174,9 @@ Known gap:
 
 ## 6. Next (suggested order)
 
+0. Finish Cloudflare: deploy the Worker, attach `persona.<domain>`, connect
+   Workers Builds to the GitHub repo, then build the D1 based `/api` from
+   `docs/DEPLOY.md` once the owner approves.
 1. Ask the owner about the missing themes (section 5) and rebuild them on the
    token system if wanted; each theme should also set `P3D_CONFIG` colours.
 2. More 3D, all as scenes in `src/3d/scenes`: 3D station markers and

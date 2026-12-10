@@ -1,0 +1,17 @@
+# Only index.html and vendor/ are served. Everything else stays private to the repo.
+.git
+.claude
+.wrangler
+node_modules
+src
+docs
+data
+build.py
+package.json
+package-lock.json
+wrangler.jsonc
+.assetsignore
+.gitignore
+.gitattributes
+CLAUDE.md
+README.md
