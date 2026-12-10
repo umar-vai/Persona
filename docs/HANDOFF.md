@@ -158,11 +158,12 @@ Done:
     on all coding happens in this repo. Note: the repo is **public**.
   * `wrangler.jsonc` and `.assetsignore` added: a Worker `persona` serving
     only `index.html` and `vendor/`. Tested locally with `wrangler dev`.
-    Not deployed yet. Plan and data proposal in `docs/DEPLOY.md`.
-  * Waiting on the owner: full domain for `persona.<domain>`, Cloudflare
-    access for Claude (authorize the Cloudflare connector or run
-    `npx wrangler login`), private (Cloudflare Access) or open preview, and
-    approval of the data plan.
+    **Live at https://persona.abdullahfahad.com** (Worker Custom Domain,
+    account muhammadabdullahfahad5, zone abdullahfahad.com). Checked in a
+    browser: app loads, `personaGL()` tier 3 with globe and backdrop.
+    Details and data proposal in `docs/DEPLOY.md`.
+  * Waiting on the owner: connect the GitHub repo in Workers Builds for auto
+    deploy, decide private (Cloudflare Access) or open, approve the data plan.
 
 Known gap:
 * `docs/PERSONA_SPEC.md` (v0.9) describes four themes (Uplink, Aurora, Atlas,
@@ -174,8 +175,8 @@ Known gap:
 
 ## 6. Next (suggested order)
 
-0. Finish Cloudflare: deploy the Worker, attach `persona.<domain>`, connect
-   Workers Builds to the GitHub repo, then build the D1 based `/api` from
+0. Finish Cloudflare: after any change run `npm run build` and
+   `npx wrangler deploy` (until Workers Builds is connected), then build the D1 based `/api` from
    `docs/DEPLOY.md` once the owner approves.
 1. Ask the owner about the missing themes (section 5) and rebuild them on the
    token system if wanted; each theme should also set `P3D_CONFIG` colours.

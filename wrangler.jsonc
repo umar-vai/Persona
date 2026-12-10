@@ -6,10 +6,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "persona",
+  "account_id": "1fdb3252722874771d6dc733d7cd6cb4",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./",
     "not_found_handling": "single-page-application"
-  }
-  // "routes": [{ "pattern": "persona.<owner domain>", "custom_domain": true }]
+  },
+  "routes": [{ "pattern": "persona.abdullahfahad.com", "custom_domain": true }]
 }
