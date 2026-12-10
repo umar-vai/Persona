@@ -133,13 +133,25 @@ Done:
     SVG fallback when 3D is off. "What I'm studying" card (`LME.study`).
   * Life map: premium stats (accent lines, coloured values), glass people pickers.
 
-Still to do from the owner's feedback (rounds 3 and 4): World Watch war
-history (past and now), country former names, relations picker (conflict,
-friendly, trade, imports, exports, specialties), traded goods dataset with
-sources, Learn categorized and visual, Circle rebuild (find by field, friend
-requests, circle impact), Zakat calculator, gift UI, history and amount due,
-world giving comparison (ODA, IMF, World Bank), NGO hub (counts, lists,
-founders, funding flows, add NGO form).
+* **v0.11 rounds 3 and 4 (10 Dec 2026):**
+  * Data lives in `src/data/*.js` (inlined at the `<!--DATA-->` marker by
+    build.py): `knowledge.js` (domains, 30 fields, 107 people), `history.js`
+    (48 past wars, names through history for about 45 countries), `trade.js`
+    (26 goods, 45 country profiles), `resources.js` (118 elements, 30
+    resources, regions), `giving.js` (world giving systems, ODA donors, NGO
+    counts per country, 42 NGOs). Each file says its sources and year.
+  * Sounds: sci fi interface palette (FM blips, noise ticks, small reverb).
+  * Learn: Fields of knowledge, Places (flat map, by country and age),
+    History makers by era; People > Hall of humanity with an inspiration
+    graph (`INSP` list) and the user's own chain (`persona.chain`).
+  * World: Wars in history (switch in World Watch), Trade (two country
+    compare, goods flows, own records `persona.trade`), Resources (periodic
+    table, mines map), Names in history.
+  * Circle: circle value, find people by field (sample profiles), friend
+    requests (`persona.friends`), kinds of circles and the ideal circle.
+  * Zakat: group chips and quick amounts when adding a gift, year by year
+    history, World giving comparison, NGO hub with add NGO form
+    (`persona.ngos`).
 
 Known gap:
 * `docs/PERSONA_SPEC.md` (v0.9) describes four themes (Uplink, Aurora, Atlas,
