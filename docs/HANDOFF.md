@@ -162,8 +162,11 @@ Done:
     account muhammadabdullahfahad5, zone abdullahfahad.com). Checked in a
     browser: app loads, `personaGL()` tier 3 with globe and backdrop.
     Details and data proposal in `docs/DEPLOY.md`.
+  * Owner decision: the preview at persona.abdullahfahad.com stays **open to
+    anyone** (no Cloudflare Access). This is the owner's go ahead to publish
+    there.
   * Waiting on the owner: connect the GitHub repo in Workers Builds for auto
-    deploy, decide private (Cloudflare Access) or open, approve the data plan.
+    deploy, approve the data plan.
 
 Known gap:
 * `docs/PERSONA_SPEC.md` (v0.9) describes four themes (Uplink, Aurora, Atlas,

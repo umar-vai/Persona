@@ -3,7 +3,8 @@
 Status (10 Dec 2026): **live at https://persona.abdullahfahad.com**, Worker
 `persona` in the Cloudflare account of muhammadabdullahfahad5 (account id in
 `wrangler.jsonc`), zone abdullahfahad.com, as a Worker Custom Domain. Open to
-anyone with the link for now (no Cloudflare Access yet). Deployed by hand with
+anyone: the owner decided on 10 Dec 2026 to keep it open (no Cloudflare
+Access). Deployed by hand with
 `npx wrangler deploy`; auto deploy from GitHub still needs the owner to
 connect the repo once (Workers & Pages > persona > Settings > Builds >
 Connect, pick umar-vai/Persona, branch main, build command empty, deploy
