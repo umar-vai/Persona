@@ -168,6 +168,21 @@ Done:
   * Waiting on the owner: connect the GitHub repo in Workers Builds for auto
     deploy, approve the data plan.
 
+* **Street level place (11 Dec 2026):**
+  * Background map zooms to street level for a GPS spot (z16, 17, 18 by tier,
+    `config.backdrop.tileZoom`) and draws a GPS accuracy circle (`opts.acc`).
+  * Street address: reverse geocoding with OpenStreetMap Nominatim, or Google
+    Geocoding when the person saved a key in System, Street map (`SM.key`, browser
+    only). Result kept in `persona.loc.addr`, shown on the marker label, in a small
+    chip at the bottom (`#placeChip`) and in System, This device, Street level.
+    Settings in `config.place` (lookup gap, move distance). Max one lookup per 20 s.
+  * Live tracking with `watchPosition`, on/off in System (`persona.live`).
+    Map redraws after 25 m of movement, at most every 12 s.
+  * Privacy: location stays in localStorage; only coordinates go to Nominatim or
+    Google to find the street name, and the permission card says so.
+  * Not done: Google map tiles (needs Map Tiles API session and billing). Tiles
+    are still OpenStreetMap. Not tested on a real phone GPS yet.
+
 Known gap:
 * `docs/PERSONA_SPEC.md` (v0.9) describes four themes (Uplink, Aurora, Atlas,
   Obsidian), a boot sequence and other premium motion. **That code is not in
@@ -177,6 +192,8 @@ Known gap:
   opened) or whether it should be rebuilt.
 
 ## 6. Next (suggested order)
+
+00. Test street level place on a real phone outside (GPS accuracy, battery with Live on). Decide if Google tiles are wanted.
 
 0. Finish Cloudflare: after any change run `npm run build` and
    `npx wrangler deploy` (until Workers Builds is connected), then build the D1 based `/api` from

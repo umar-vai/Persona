@@ -270,8 +270,9 @@ body.lowfx *{-webkit-backdrop-filter:none!important;backdrop-filter:none!importa
 /* atlas controls must sit above the globe svg, or clicks never reach them */
 .mbar,.ctrl,.hud,.cap{z-index:2}
 .p3dcredit{position:fixed;right:14px;bottom:34px;z-index:3;font:9.5px var(--f-mono);letter-spacing:.06em;color:var(--ink-faint);pointer-events:none;opacity:.8}
+.placechip{position:fixed;left:50%;transform:translateX(-50%);bottom:42px;z-index:3;width:max-content;max-width:min(420px,70vw);text-align:center;pointer-events:none;display:grid;gap:2px}.placechip b{font:600 12px var(--f-mono);color:var(--ink);line-height:1.35;text-shadow:0 1px 8px #000}.placechip span{font:9.5px var(--f-mono);letter-spacing:.06em;color:var(--ink-faint)}.livedot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff3344;margin-right:5px;vertical-align:1px;animation:livep 1.6s ease-in-out infinite}@keyframes livep{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.livedot{animation:none}}
 .locask{position:fixed;right:18px;bottom:44px;z-index:70;width:min(360px,calc(100vw - 36px));padding:14px 16px;background:var(--panel-2);box-shadow:0 24px 60px rgba(0,0,0,.6);display:grid;gap:6px}.locask b{font-size:15px}.locask p{margin:0;color:var(--ink-dim);font-size:13.5px}
-@media(max-width:640px){.p3dcredit{bottom:66px;right:10px}.locask{bottom:72px;right:12px}}
+@media(max-width:640px){.p3dcredit{bottom:66px;right:10px}.placechip{bottom:76px;max-width:84vw}.locask{bottom:72px;right:12px}}
 .devset{padding:14px 18px;margin-bottom:16px}.devrow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}.devrow:first-of-type{border-top:0}
 .devrow b{font-weight:600}.devrow p{margin:2px 0 0;color:var(--ink-dim);font-size:13.5px}.seg{display:flex;gap:4px;flex-wrap:wrap}.seg .ibtn[aria-pressed=true]{color:var(--ink);border-color:var(--signal);box-shadow:inset 0 -2px 0 var(--signal)}
 .ctrl .ibtn{width:42px;height:42px;font-size:17px;padding:0;background:rgba(10,13,15,.82)}
@@ -2511,7 +2512,7 @@ window.P3D_CONFIG = {
     animate:   [false, false, true, true],
     maxFps:    [0, 0, 30, 45],
     tileGrid:  [0, 3, 5, 7],               // map tiles per side (256 px each)
-    tileZoom:  [0, 13, 13, 14],            // street level zoom for a GPS spot
+    tileZoom:  [0, 16, 17, 18],            // street level zoom for a GPS spot (17 to 18 shows single streets)
     countryZoom: 5,                        // zoom when we only know the country
     /* OpenStreetMap standard tiles (free, credit required, light use only).
        They are light coloured, so tileInvert turns them into the dark look. */
@@ -2538,7 +2539,20 @@ window.P3D_CONFIG = {
       warm:  [1.0, 0.45, 0.38],            // a touch of signal red on the brightest lines
       glow:  [1.0, 0.3, 0.32],             // halo around your spot
       marker: 0xff3344
-    }
+    },
+    accuracyOpacity: 0.16,                 // fill of the GPS accuracy circle
+    accuracyMin: 0.12, accuracyMax: 2.6    // circle radius limits, in world units
+  },
+
+  /* --------- Street address and live tracking (used by the app glue) --------- */
+  place: {
+    nominatim: 'https://nominatim.openstreetmap.org/reverse',     // free, 1 request a second at most
+    google: 'https://maps.googleapis.com/maps/api/geocode/json',  // only if the person adds a key
+    minGapMs: 20000,         // least time between two address lookups
+    lookupMeters: 40,        // look up a new address after moving this far
+    remountMeters: 25,       // redraw the map after moving this far
+    remountGapMs: 12000,     // but not more often than this
+    watchTimeoutMs: 20000
   }
 };
 </script>
@@ -2797,6 +2811,7 @@ window.P3D_CONFIG = {
      lat, lon      the place to show
      zoom          map zoom (about 13 for a GPS spot, 5 or 6 for a country)
      label         text above the marker, for example "DHAKA · 23.81N 90.41E"
+     acc           GPS accuracy in metres; draws a soft circle of that size (street zoom only)
      paintFallback(ctx, size, project)  paints the offline map; project(lon, lat) -> [x, y]
      onCredit(text or '')               shows or hides the map credit
    Tune it in src/3d/config.js under "backdrop".
@@ -2860,6 +2875,16 @@ P3D.scene('backdrop', {
     var beamG = new T.BufferGeometry().setFromPoints([new T.Vector3(0, 0, 0), new T.Vector3(0, C.beamHeight, 0)]);
     var beam = new T.Line(beamG, new T.LineBasicMaterial({ color: col.marker, transparent: true, opacity: 0.5 }));
     mk.add(beam);
+    /* accuracy circle: how sure the GPS is, drawn to the map scale */
+    var accCircle = null;
+    if (o.acc > 0) {
+      var mpp = 156543.03392 * Math.cos(o.lat * Math.PI / 180) / n;          // metres per pixel
+      var ar = Math.max(C.accuracyMin, Math.min(C.accuracyMax, o.acc / mpp * (S / size)));
+      accCircle = new T.Group();
+      var af = new T.Mesh(new T.CircleGeometry(ar, 64), new T.MeshBasicMaterial({ color: col.marker, transparent: true, opacity: 0, depthWrite: false }));
+      var ae = new T.Mesh(new T.RingGeometry(ar * 0.985, ar, 64), new T.MeshBasicMaterial({ color: col.marker, transparent: true, opacity: 0, side: T.DoubleSide, depthWrite: false }));
+      af.rotation.x = ae.rotation.x = -Math.PI / 2; accCircle.add(af); accCircle.add(ae); mk.add(accCircle);
+    }
     var label = null;
     if (o.label) {
       var lc = document.createElement('canvas'), lx = lc.getContext('2d'), fs = 44;
@@ -2878,7 +2903,7 @@ P3D.scene('backdrop', {
     /* ---- camera ---- */
     var cam = new T.PerspectiveCamera(C.fov, 1, 0.1, 200); st.camera = cam;
 
-    st.g = { U: U, tex: tex, ring: ring, dot: dot, beam: beam, label: label, mk: mk, sx: sx, sz: sz, born: performance.now() / 1000, tx: 0, ty: 0, px: 0, py: 0, alive: true };
+    st.g = { acc: accCircle, U: U, tex: tex, ring: ring, dot: dot, beam: beam, label: label, mk: mk, sx: sx, sz: sz, born: performance.now() / 1000, tx: 0, ty: 0, px: 0, py: 0, alive: true };
 
     /* ---- real map tiles, drawn over the offline map as they arrive ---- */
     if (C.tileUrl && navigator.onLine !== false) {
@@ -2931,6 +2956,7 @@ P3D.scene('backdrop', {
     G.ring.scale.setScalar(1 + p * 2.2); G.ring.material.opacity = (1 - p) * 0.8 * fade;
     G.dot.material.opacity = fade; G.beam.material.opacity = 0.45 * fade;
     if (G.label) G.label.material.opacity = fade;
+    if (G.acc) { G.acc.children[0].material.opacity = C.accuracyOpacity * fade; G.acc.children[1].material.opacity = 0.5 * fade; }
   },
 
   dispose: function (st) {
@@ -3545,7 +3571,7 @@ const relLinks=nm=>['Islam','Christianity','Hinduism','Buddhism','Judaism','Sikh
 function ctrlBar(x){return x.control?`<span class="label">Who holds what</span><div class="cbar">${x.control.map(([l,v,c])=>`<i style="width:${v}%;background:${c}" title="${esc(l)}"></i>`).join('')}</div>${x.control.map(([l,v,c])=>`<div class="kvrow"><span style="color:${c}">■ ${esc(l)}</span><span>${v}%</span></div>`).join('')}<p class="label" style="margin:6px 0 0">${esc(x.cnote)}</p>`:`<span class="label">Who holds what</span><p style="margin:6px 0 0;color:var(--ink-dim);font-size:13.5px">No reliable percentage. See the affected areas.</p>`}
 function finishDos(h){const el=$('dossier');el.innerHTML=h;bindAddLife(el);el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
  el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{setQuality(b.dataset.q);drawOther()});
- el.querySelectorAll('[data-loc]').forEach(b=>b.onclick=()=>b.dataset.loc==='gps'?requestLoc():useCountry());
+ el.querySelectorAll('[data-loc]').forEach(b=>b.onclick=()=>b.dataset.loc==='gps'?requestLoc():useCountry());el.querySelectorAll('[data-live]').forEach(b=>b.onclick=()=>setLive(b.dataset.live==='1'));
  el.querySelectorAll('[data-sfx]').forEach(b=>b.onclick=()=>{if(window.SFX)SFX.set(b.dataset.sfx==='1');sfxLabel();drawOther()});el.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>openRoom(b.dataset.room));el.querySelectorAll('[data-thread]').forEach(b=>b.onclick=()=>openThread(b.dataset.thread))}
 function drawCountry(name){const f=world.find(d=>d.properties.name===name);const [lo,la]=d3.geoCentroid(f);const nm=CNAME[name]||name,w=WCOL[name];const room=allPosts().filter(p=>inRoom(p,name)).length;const here=ALL.filter(s=>s.c!=='watch'&&s.pl&&s.pl.includes(nm));
  finishDos(`<div class="dh"><span class="label">Country</span><span class="label">${ll(la,lo)}</span></div><h2>${esc(nm)}</h2>
@@ -4275,7 +4301,7 @@ function glBuild(tier){P3D.setTier(window.THREE&&!P3D.failed?tier:0);glTier=P3D.
   if(!P3D.mount('globe',fig,{id:'glc',prepend:true,autoSize:false,isLand:isLandFn,visible:false})){P3D.setTier(0);glTier=0}
   else mountBg()}
  if(!glTier)fig.classList.remove('gl');glClasses();glDraw();if(view==='journey'&&typeof mountRoute==='function')mountRoute()}
-function glDraw(){const on=mode==='globe'&&view==='atlas'&&!!P3D.stage('globe');P3D.show('globe',on);fig.classList.toggle('gl',on);P3D.show('backdrop',view!=='atlas');if(view!=='journey'&&P3D.stage('route'))P3D.unmount('route');{const cr=$('p3dCredit');if(cr)cr.hidden=!cr.textContent||view==='atlas'}
+function glDraw(){const on=mode==='globe'&&view==='atlas'&&!!P3D.stage('globe');P3D.show('globe',on);fig.classList.toggle('gl',on);P3D.show('backdrop',view!=='atlas');if(view!=='journey'&&P3D.stage('route'))P3D.unmount('route');{const cr=$('p3dCredit');if(cr)cr.hidden=!cr.textContent||view==='atlas';const pc=$('placeChip');if(pc)pc.hidden=view==='atlas'||!(LOC&&LOC.src==='gps')}
  if(on){const [tx,ty]=proj.translate();P3D.draw('globe',{w:W,h:H,scale:proj.scale(),tx,ty,rot,zoom})}}
 
 /* ---- your place: the map behind every view (scene src/3d/scenes/backdrop.js) ----
@@ -4288,7 +4314,7 @@ function nearCity(lat,lon){let b=null,bd=1e9,big=null;const k=Math.cos(lat*D2R);
 function locFallback(){if(PROF&&PROF.country){const f=world.find(d=>d.properties.name===PROF.country);if(f){const [lo,la]=d3.geoCentroid(f);return {lat:la,lon:lo,src:'country',name:cName(PROF.country)}}}
  try{const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').split('/').pop().replace(/_/g,' ');const c=CITIES.find(c=>c.n===tz);if(c)return {lat:c.lat,lon:c.lon,src:'tz',name:c.n}}catch(e){}
  return {lat:23.81,lon:90.41,src:'default',name:'Dhaka'}}
-function bgPlace(){if(LOC&&LOC.src==='gps'){const c=nearCity(LOC.lat,LOC.lon);return {...LOC,name:c?c.n:'You are here'}}return locFallback()}
+function bgPlace(){if(LOC&&LOC.src==='gps'){const c=nearCity(LOC.lat,LOC.lon),a=LOC.addr;return {...LOC,name:(a&&a.short)||(c?c.n:'You are here'),city:c?c.n:''}}return locFallback()}
 function paintPlace(ctx,size,project,z){const pr=d3.geoTransform({point(lon,lat){const q=project(lon,lat);this.stream.point(q[0],q[1])}}),pth=d3.geoPath(pr,ctx);
  ctx.fillStyle='#0c1418';ctx.beginPath();pth({type:'FeatureCollection',features:world});ctx.fill();
  ctx.strokeStyle='rgba(150,195,225,.6)';ctx.lineWidth=1.4;ctx.beginPath();pth(topojson.mesh(WORLD,WORLD.objects.countries));ctx.stroke();
@@ -4296,19 +4322,51 @@ function paintPlace(ctx,size,project,z){const pr=d3.geoTransform({point(lon,lat)
  for(const c of CITIES){if(c.p<cut&&!c.cap)continue;const [x,y]=project(c.lon,c.lat);if(x<0||y<0||x>size||y>size)continue;
   ctx.fillStyle='rgba(205,228,242,.85)';ctx.fillRect(x-2.5,y-2.5,5,5);if(c.cap||c.p>=cut*4||z>=11){ctx.fillStyle='rgba(205,228,242,.65)';ctx.fillText(c.n.toUpperCase(),x+8,y+4)}}}
 function bgCredit(t){let e=$('p3dCredit');if(!e){e=document.createElement('div');e.id='p3dCredit';e.className='p3dcredit';document.body.appendChild(e)}e.textContent=t||'';e.hidden=!t||view==='atlas'}
-function mountBg(){if(!glTier)return;const P=bgPlace(),C=P3D.config.backdrop;
- P3D.mount('backdrop',document.body,{id:'p3dbg',prepend:true,fitTo:document.querySelector('.stage'),visible:view!=='atlas',lat:P.lat,lon:P.lon,
-  zoom:P.src==='gps'?undefined:P.src==='country'?C.countryZoom:9,label:P.name.toUpperCase()+' · '+ll(P.lat,P.lon),paintFallback:paintPlace,onCredit:bgCredit})}
+function mountBg(){if(!glTier)return;const P=bgPlace(),C=P3D.config.backdrop,gps=P.src==='gps';
+ P3D.mount('backdrop',document.body,{id:'p3dbg',prepend:true,fitTo:document.querySelector('.stage'),visible:view!=='atlas',lat:P.lat,lon:P.lon,acc:gps?P.acc:0,
+  zoom:gps?undefined:P.src==='country'?C.countryZoom:9,label:P.name.toUpperCase().slice(0,44)+' · '+(gps?P.lat.toFixed(4)+(P.lat>=0?'N ':'S ')+P.lon.toFixed(4)+(P.lon>=0?'E':'W'):ll(P.lat,P.lon)),paintFallback:paintPlace,onCredit:bgCredit});placeChip()}
+/* ---- street address: OpenStreetMap Nominatim, or Google Geocoding if the person added a key (System, Street map) ---- */
+const distM=(a,b,c,d)=>{const k=Math.cos(a*D2R),x=(d-b)*k*111320,y=(c-a)*111320;return Math.hypot(x,y)};
+let geoAt=0,geoBusy=false,geoSpot=null,LIVE=store.get('live',false),watchId=null,lastMount=0;
+function parseOSM(j){const a=j.address||{};const road=a.road||a.pedestrian||a.footway||a.path||a.residential||a.cycleway||'';const num=a.house_number||'';
+ const area=a.neighbourhood||a.suburb||a.quarter||a.city_district||a.village||'';const city=a.city||a.town||a.municipality||a.county||a.state_district||'';
+ const first=(j.display_name||'').split(',').slice(0,2).map(x=>x.trim()).filter(Boolean);
+ const short=[[num,road].filter(Boolean).join(' '),area||city].filter(Boolean).join(', ')||first.join(', ');
+ return {short,road:[num,road].filter(Boolean).join(' '),area,city,state:a.state||'',postcode:a.postcode||'',country:a.country||'',full:j.display_name||short,src:'OpenStreetMap'}}
+function parseGoogle(j){const r=j.results&&j.results[0];if(!r)return null;const g=t=>{const c=r.address_components.find(c=>c.types.includes(t));return c?c.long_name:''};
+ const road=[g('street_number'),g('route')].filter(Boolean).join(' '),area=g('sublocality')||g('neighborhood')||g('sublocality_level_1'),city=g('locality')||g('administrative_area_level_2');
+ return {short:[road,area||city].filter(Boolean).join(', ')||r.formatted_address.split(',').slice(0,2).join(',').trim(),road,area,city,state:g('administrative_area_level_1'),postcode:g('postal_code'),country:g('country'),full:r.formatted_address,src:'Google Maps'}}
+async function revGeo(lat,lon){const G=P3D.config.place,lg=lang==='bn'?'bn,en':'en';
+ if(SM.key){try{const r=await fetch(`${G.google}?latlng=${lat},${lon}&language=${lang==='bn'?'bn':'en'}&key=${encodeURIComponent(SM.key)}`);const j=await r.json();if(j.status==='OK'){const o=parseGoogle(j);if(o)return o}}catch(e){}}
+ const r=await fetch(`${G.nominatim}?format=jsonv2&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1&accept-language=${lg}`);if(!r.ok)throw new Error('geocode '+r.status);return parseOSM(await r.json())}
+async function lookupAddr(force){if(!LOC||LOC.src!=='gps'||geoBusy||navigator.onLine===false)return;const G=P3D.config.place,now=Date.now();
+ if(!force&&geoSpot&&distM(geoSpot.lat,geoSpot.lon,LOC.lat,LOC.lon)<G.lookupMeters)return;if(!force&&now-geoAt<G.minGapMs)return;
+ geoBusy=true;geoAt=now;const at={lat:LOC.lat,lon:LOC.lon};
+ try{const a=await revGeo(at.lat,at.lon);if(LOC&&LOC.src==='gps'){const first=!LOC.addr;LOC.addr=a;geoSpot=at;store.set('loc',LOC);if(first||a.short!==(bgPlace().name))mountBg();placeChip();if(view==='system')drawOther()}}
+ catch(e){/* offline or blocked: the city name stays */}finally{geoBusy=false}}
+function placeChip(){let e=$('placeChip');const on=LOC&&LOC.src==='gps'&&glTier;if(!on){if(e)e.hidden=true;return}
+ if(!e){e=document.createElement('div');e.id='placeChip';e.className='placechip';document.body.appendChild(e)}
+ const a=LOC.addr,l1=a?a.full:'Finding your street…';e.hidden=view==='atlas';
+ e.innerHTML=`<b>${esc(l1)}</b><span>${watchId!=null?'<i class="livedot"></i>LIVE · ':''}ACCURACY ±${LOC.acc||'?'} M${a?' · '+esc(a.src.toUpperCase()):''}</span>`}
+function applyFix(p){const la=+p.coords.latitude.toFixed(5),lo=+p.coords.longitude.toFixed(5),G=P3D.config.place,now=Date.now();
+ const moved=LOC&&LOC.src==='gps'?distM(LOC.lat,LOC.lon,la,lo):1e9,old=LOC&&LOC.src==='gps'?LOC:null;
+ LOC={lat:la,lon:lo,acc:Math.round(p.coords.accuracy),src:'gps',at:now,addr:old?old.addr:null};store.set('loc',LOC);store.set('locAsk','yes');
+ if(moved>=G.remountMeters&&now-lastMount>G.remountGapMs||!old){lastMount=now;mountBg()}else placeChip();
+ lookupAddr(!old);if(view==='system')drawOther()}
+function startLive(){if(watchId!=null||!navigator.geolocation)return;const G=P3D.config.place;
+ watchId=navigator.geolocation.watchPosition(applyFix,err=>{if(err.code===1){stopLive();toast('Location not allowed. Live tracking is off.')}},{enableHighAccuracy:true,maximumAge:5000,timeout:G.watchTimeoutMs});placeChip()}
+function stopLive(){if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null}placeChip()}
+function setLive(on){LIVE=!!on;store.set('live',LIVE);if(LIVE&&LOC&&LOC.src==='gps')startLive();else stopLive();if(view==='system')drawOther()}
 function requestLoc(){if(!navigator.geolocation){toast('This browser cannot share a location.');return}
- navigator.geolocation.getCurrentPosition(p=>{LOC={lat:+p.coords.latitude.toFixed(4),lon:+p.coords.longitude.toFixed(4),acc:Math.round(p.coords.accuracy),src:'gps',at:Date.now()};store.set('loc',LOC);store.set('locAsk','yes');mountBg();toast('Showing your place in the background');if(view==='system')drawOther()},
-  err=>{store.set('locAsk','no');toast(err.code===1?'Location not allowed. Showing your country instead.':'Could not find your location. Showing your country instead.')},{enableHighAccuracy:true,timeout:15000,maximumAge:600000})}
-function useCountry(){LOC=null;store.set('loc',null);store.set('locAsk','no');mountBg();if(view==='system')drawOther()}
+ navigator.geolocation.getCurrentPosition(p=>{applyFix(p);if(LIVE)startLive();toast('Showing your place in the background')},
+  err=>{store.set('locAsk','no');toast(err.code===1?'Location not allowed. Showing your country instead.':'Could not find your location. Showing your country instead.')},{enableHighAccuracy:true,timeout:15000,maximumAge:0})}
+function useCountry(){stopLive();LOC=null;store.set('loc',null);store.set('locAsk','no');mountBg();placeChip();if(view==='system')drawOther()}
 function locAskCard(){if(store.get('locAsk',null)||(LOC&&LOC.src==='gps')||!navigator.geolocation||!PROF||!glTier||$('locAsk'))return;
  const d=document.createElement('div');d.id='locAsk';d.className='locask card ticks';d.setAttribute('role','dialog');d.setAttribute('aria-label','Show your place');
- d.innerHTML='<span class="label">Your place</span><b>Show the map of where you are behind Persona?</b><p>Your browser will ask for your location. It stays on this device. Map pictures come from OpenStreetMap and CARTO.</p><div class="dbtns"><button class="btn hot" type="button" id="locYes">Allow</button><button class="btn" type="button" id="locNo">Not now</button></div>';
+ d.innerHTML='<span class="label">Your place</span><b>Show the street map of where you are behind Persona?</b><p>Your browser will ask for your location. It stays on this device. Your coordinates are sent to OpenStreetMap (or Google, if you add a key) only to find your street name. Map pictures come from OpenStreetMap.</p><div class="dbtns"><button class="btn hot" type="button" id="locYes">Allow</button><button class="btn" type="button" id="locNo">Not now</button></div>';
  document.body.appendChild(d);$('locYes').onclick=()=>{d.remove();requestLoc()};$('locNo').onclick=()=>{d.remove();store.set('locAsk','no')}}
-// refresh a saved GPS spot quietly when permission is already granted
-if(LOC&&LOC.src==='gps'&&Date.now()-(LOC.at||0)>6*3600e3&&navigator.permissions)navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')requestLoc()}).catch(()=>{});
+// refresh a saved GPS spot quietly when permission is already granted; start live tracking if it was on
+if(LOC&&LOC.src==='gps'&&navigator.permissions)navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted'){if(LIVE)startLive();if(Date.now()-(LOC.at||0)>6*3600e3||!LOC.addr)requestLoc();else lookupAddr(false)}}).catch(()=>{});
 setTimeout(locAskCard,2500);
 function glBusy(){return !!(spinning||anim)||view!=='atlas'}
 function qLabel(){const b=$('qB');if(b)b.textContent='3D '+(glPref==='auto'?'AUTO · ':'')+(glTier?GLQ[glTier]:P3D.failed?'2D':'OFF').toUpperCase()}
@@ -4738,7 +4796,7 @@ stamps:()=>{const SA=ALL.filter(s=>s.c!=='watch');const vs=SA.filter(s=>visited.
  <span class="label" id="copyMsg"></span>
  ${notes.length?notes.map(n=>`<div class="card note"><div class="m">${esc(n.where)} · ${esc(new Date(n.time).toLocaleString(lang==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</div><p>${esc(n.text)}</p></div>`).join(''):'<div class="card" style="padding:20px;color:var(--ink-dim)">No thoughts yet. Open a station, press Write a thought, and save it here.</div>'}`},
 system:()=>`<div class="vhead"><div><h1>How Persona connects</h1><p>One loop ties everything together. A learner gets a passport, explores a real world map, stops at stations, follows the threads that connect them, meets real Mentors where they live, and brings their own view to the Commons.</p></div></div>
-<div class="card ticks devset"><span class="label">This device</span><div class="devrow"><div><b>3D quality</b><p>Auto picks the best level for this device and steps down if motion gets slow.</p></div><div class="seg" role="group" aria-label="3D quality">${['auto','0','1','2','3'].map(k=>`<button type="button" class="ibtn" data-q="${k}" aria-pressed="${String(glPref)===k}">${k==='auto'?'Auto':GLQ[+k]}</button>`).join('')}</div></div><div class="devrow"><div><b>Background map</b><p>${LOC&&LOC.src==='gps'?'Showing your own place, '+esc(bgPlace().name)+'. It stays on this device.':'Showing '+esc(bgPlace().name)+'. Allow your location to see your exact place.'}</p></div><div class="seg" role="group" aria-label="Background map"><button type="button" class="ibtn" data-loc="gps" aria-pressed="${!!(LOC&&LOC.src==='gps')}">My location</button><button type="button" class="ibtn" data-loc="country" aria-pressed="${!(LOC&&LOC.src==='gps')}">My country</button></div></div><div class="devrow"><div><b>Click sounds</b><p>Soft futuristic sounds when you tap buttons.</p></div><div class="seg" role="group" aria-label="Click sounds"><button type="button" class="ibtn" data-sfx="1" data-nosfx aria-pressed="${window.SFX&&SFX.on}">On</button><button type="button" class="ibtn" data-sfx="0" data-nosfx aria-pressed="${!(window.SFX&&SFX.on)}">Off</button></div></div></div>
+<div class="card ticks devset"><span class="label">This device</span><div class="devrow"><div><b>3D quality</b><p>Auto picks the best level for this device and steps down if motion gets slow.</p></div><div class="seg" role="group" aria-label="3D quality">${['auto','0','1','2','3'].map(k=>`<button type="button" class="ibtn" data-q="${k}" aria-pressed="${String(glPref)===k}">${k==='auto'?'Auto':GLQ[+k]}</button>`).join('')}</div></div><div class="devrow"><div><b>Background map</b><p>${LOC&&LOC.src==='gps'?'Showing your own place, '+esc(bgPlace().name)+'. It stays on this device.':'Showing '+esc(bgPlace().name)+'. Allow your location to see your exact place.'}</p></div><div class="seg" role="group" aria-label="Background map"><button type="button" class="ibtn" data-loc="gps" aria-pressed="${!!(LOC&&LOC.src==='gps')}">My location</button><button type="button" class="ibtn" data-loc="country" aria-pressed="${!(LOC&&LOC.src==='gps')}">My country</button></div></div><div class="devrow"><div><b>Street level</b><p>${LOC&&LOC.src==='gps'?(LOC.addr?esc(LOC.addr.full)+'. ':'Finding your street. ')+'Accuracy about '+(LOC.acc||'?')+' metres. Address from '+esc(LOC.addr?LOC.addr.src:'OpenStreetMap')+'. Add a Google Maps key under Street map to use Google instead.':'Choose My location above to see your street address and an accuracy circle.'}</p></div><div class="seg" role="group" aria-label="Live tracking"><button type="button" class="ibtn" data-live="1" aria-pressed="${!!LIVE}">Live on</button><button type="button" class="ibtn" data-live="0" aria-pressed="${!LIVE}">Live off</button></div></div><div class="devrow"><div><b>Click sounds</b><p>Soft futuristic sounds when you tap buttons.</p></div><div class="seg" role="group" aria-label="Click sounds"><button type="button" class="ibtn" data-sfx="1" data-nosfx aria-pressed="${window.SFX&&SFX.on}">On</button><button type="button" class="ibtn" data-sfx="0" data-nosfx aria-pressed="${!(window.SFX&&SFX.on)}">Off</button></div></div></div>
  <div class="flow">${[['Learner','Picks a language and gets a passport. Age decides what is shown.'],['Atlas','A real globe with five layers: history, belief, thought, society, Mentors.'],['Stations','Each real place explains what happened, why it matters, what to do and not do, in text and audio.'],['Threads','Lines between stations show how ideas travelled. Facts become one story.'],['Mentors','Real teachers pin their place and subject. Learners travel there to ask.'],['Commons','Learners write what they think about big questions and compare views.']].map(([a,b])=>`<div class="card ticks node"><span class="label" style="color:var(--signal)">●</span><b>${a}</b><p>${b}</p></div>`).join('')}</div>
  <div class="card" style="padding:12px 16px;border-style:dashed;color:var(--ink-dim);font-size:14px"><b style="color:var(--ink)">The loop:</b> what a learner writes in the Commons suggests the next station; every visit adds a stamp. Nothing is locked. The map only remembers where you have been.</div>
  <div class="grid3">${[['Content as simple files','Every station, thread and Mentor is one small data entry. Writers add places without touching code.'],['Works offline','The world map lives inside the file, so it opens with weak or no internet.'],['Real people, safely','Mentors are verified. No private messages between adults and children. Parents approve and see every session.'],['Fair to every belief','Each faith is described in words its followers accept. People with no religion are an equal voice.'],['Honest about contested ideas','Rumours and conspiracy theories get stations with labels: well supported, debated, or not supported by evidence.'],['One code, every screen','This page becomes an installable phone app, then Android and iOS, from the same content.']].map(([a,b])=>`<div class="card ticks sc"><h3>${a}</h3><p style="-webkit-line-clamp:unset">${b}</p></div>`).join('')}</div>
