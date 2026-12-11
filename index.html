@@ -25,6 +25,12 @@ html[data-theme=emerald]{--void:#04120e;--panel:#08201a;--panel-2:#0d2c24;--ink-
 html[data-theme=invert]{--void:#f1efe9;--panel:#0b0c0e;--panel-2:#17191d;--ink-rgb:14,14,16;--panel-rgb:11,12,14;--void-rgb:241,239,233;--shade-rgb:30,30,34;--signal-rgb:214,34,48;--ok-rgb:16,128,92;--warn-rgb:168,106,0;--thought-rgb:11,106,168;--line:rgba(14,14,16,.16);--line-2:rgba(14,14,16,.4);--ink:#0e0e10;--ink-dim:#44464c;--ink-faint:#5f626a;--signal:#d62230;--ok:#10805c;--warn:#a86a00;--story:#a86a00;--belief:#6b45c4;--thought:#0b6aa8;--society:#10805c;--ostad:#c2336b;color-scheme:light}
 /* inverted: light page, black cards. Inside a card the colours flip back to white on black */
 html[data-theme=invert] :is(.card,.results,.cap,.rscreen,.zmapc,.locask,.street,.toast,.slot,.av,.ob>div,.lsel,.ibtn,.search,.dossier,.prof .cover){--ink-rgb:241,241,243;--panel-rgb:11,12,14;--shade-rgb:0,0,0;--signal-rgb:255,77,92;--ok-rgb:143,240,191;--warn-rgb:255,200,97;--thought-rgb:127,212,255;--line:rgba(241,241,243,.13);--line-2:rgba(241,241,243,.3);--ink:#f1f1f3;--ink-dim:#a4a8b0;--ink-faint:#7c8088;--signal:#ff4d5c;--ok:#8ff0bf;--warn:#ffc861;--story:#ffc861;--belief:#c9a7ff;--thought:#7fd4ff;--society:#8ff0bf;--ostad:#ff8fb8;--void:#050506;color:var(--ink)}
+html[data-theme=atlas] .fx{background:radial-gradient(ellipse at center,transparent 70%,rgba(var(--shade-rgb),.16) 100%)}
+html[data-theme=atlas] .sweep{display:none}html[data-theme=atlas] .card{box-shadow:0 1px 2px rgba(var(--shade-rgb),.12)}html[data-theme=atlas] .navbtn .dot{color:#fff}
+html[data-theme=aurora]{--void:#070a1c;--panel:#0d1330;--panel-2:#141c40;--ink-rgb:230,240,255;--panel-rgb:13,19,48;--void-rgb:7,10,28;--shade-rgb:2,4,18;--signal-rgb:120,240,200;--ok-rgb:120,240,200;--warn-rgb:255,214,140;--thought-rgb:150,190,255;--line:rgba(170,200,255,.15);--line-2:rgba(170,200,255,.34);--ink:#e6f0ff;--ink-dim:#a3b4dc;--ink-faint:#7d90bf;--signal:#78f0c8;--ok:#78f0c8;--warn:#ffd68c;--story:#ffd68c;--belief:#c8a8ff;--thought:#96beff;--society:#78f0c8;--ostad:#ff9ccc;color-scheme:dark}
+html[data-theme=aurora] body{background:radial-gradient(900px 500px at 10% 0%,rgba(120,240,200,.14),transparent 60%),radial-gradient(800px 500px at 95% 10%,rgba(170,120,255,.16),transparent 60%),var(--void)}
+html[data-theme=atlas]{--void:#efe5cc;--panel:#f8f1de;--panel-2:#ede2c6;--ink-rgb:48,36,22;--panel-rgb:248,241,222;--void-rgb:239,229,204;--shade-rgb:70,50,20;--signal-rgb:166,52,36;--ok-rgb:46,110,70;--warn-rgb:150,96,16;--thought-rgb:30,90,130;--line:rgba(60,44,24,.18);--line-2:rgba(60,44,24,.38);--ink:#30241a;--ink-dim:#5b4a38;--ink-faint:#76624c;--signal:#a63424;--ok:#2e6e46;--warn:#96600f;--story:#96600f;--belief:#6a4a9a;--thought:#1e5a82;--society:#2e6e46;--ostad:#a8386a;color-scheme:light}
+html[data-theme=obsidian]{--void:#030303;--panel:#0b0a09;--panel-2:#141210;--ink-rgb:240,232,214;--panel-rgb:11,10,9;--void-rgb:3,3,3;--shade-rgb:0,0,0;--signal-rgb:216,180,106;--ok-rgb:150,220,170;--warn-rgb:216,180,106;--thought-rgb:170,200,230;--line:rgba(216,180,106,.16);--line-2:rgba(216,180,106,.36);--ink:#f0e8d6;--ink-dim:#a89c84;--ink-faint:#7d725f;--signal:#d8b46a;--ok:#96dcaa;--warn:#d8b46a;--story:#d8b46a;--belief:#c8b0e8;--thought:#aac8e6;--society:#96dcaa;--ostad:#e8a0b8;color-scheme:dark}
 html[data-theme=light] .fx,html[data-theme=invert] .fx{background:radial-gradient(ellipse at center,transparent 72%,rgba(var(--shade-rgb),.10) 100%)}
 html[data-theme=light] .sweep,html[data-theme=invert] .sweep{display:none}
 html[data-theme=light] .card,html[data-theme=invert] .card{box-shadow:0 1px 2px rgba(var(--shade-rgb),.08)}
@@ -2628,6 +2634,36 @@ window.P3D_THEMES = {
     route: { colors: { land: 0xb4e0cf, done: 0x78f0b4, todo: 0xf0c85a, start: 0x78f0b4, past: 0xe2f6ee, now: 0xf0c85a, next: 0xf0c85a, dest: 0xf0c85a } },
     backdrop: { colors: { base: [0.015, 0.05, 0.04], ink: [0.58, 0.90, 0.76], warm: [0.9, 0.78, 0.3], glow: [0.9, 0.75, 0.3], marker: 0xf0c85a } }
   },
+  aurora: {
+    globe: { colors: {
+      oceanNight: [0.02, 0.03, 0.10], oceanDay: [0.05, 0.09, 0.22],
+      rim: [0.45, 0.95, 0.80], rimStrength: 0.7,
+      landDay: [0.78, 0.95, 0.92], landNight: [0.75, 0.6, 1.0],
+      halo: ['rgba(120,240,200,.36)', 'rgba(150,120,255,.16)', 'rgba(100,80,220,0)'],
+      star: 0xd6e8ff } },
+    route: { colors: { land: 0xb6d8f0, done: 0x78f0c8, todo: 0xffd68c, start: 0x78f0c8, past: 0xe6f0ff, now: 0x78f0c8, next: 0xffd68c, dest: 0xc8a8ff } },
+    backdrop: { colors: { base: [0.025, 0.035, 0.11], ink: [0.55, 0.92, 0.82], warm: [0.7, 0.5, 1.0], glow: [0.5, 0.9, 0.8], marker: 0x78f0c8 } }
+  },
+  atlas: {
+    globe: { colors: {
+      oceanNight: [0.80, 0.84, 0.82], oceanDay: [0.84, 0.89, 0.86],
+      rim: [0.55, 0.45, 0.30], rimStrength: 0.2,
+      landDay: [0.36, 0.26, 0.15], landNight: [0.5, 0.36, 0.2],
+      halo: ['rgba(120,90,40,.18)', 'rgba(120,90,40,.06)', 'rgba(120,90,40,0)'],
+      star: 0x9a8a70 } },
+    route: { colors: { land: 0x6a5238, done: 0x2e6e46, todo: 0x96600f, start: 0x2e6e46, past: 0x4a3a28, now: 0xa63424, next: 0x96600f, dest: 0xa63424 } },
+    backdrop: { opacity: 0.75, colors: { base: [0.94, 0.90, 0.80], ink: [0.30, 0.22, 0.13], warm: [0, 0, 0], glow: [0, 0, 0], marker: 0xa63424 } }
+  },
+  obsidian: {
+    globe: { colors: {
+      oceanNight: [0.008, 0.008, 0.01], oceanDay: [0.025, 0.022, 0.02],
+      rim: [0.85, 0.70, 0.42], rimStrength: 0.5,
+      landDay: [0.95, 0.88, 0.72], landNight: [1.0, 0.75, 0.35],
+      halo: ['rgba(216,180,106,.30)', 'rgba(216,180,106,.10)', 'rgba(216,180,106,0)'],
+      star: 0xe8d8b0 } },
+    route: { colors: { land: 0xd8c8a0, done: 0x96dcaa, todo: 0xd8b46a, start: 0x96dcaa, past: 0xf0e8d6, now: 0xd8b46a, next: 0xd8b46a, dest: 0xd8b46a } },
+    backdrop: { colors: { base: [0.012, 0.011, 0.01], ink: [0.85, 0.72, 0.45], warm: [1.0, 0.85, 0.5], glow: [0.85, 0.7, 0.4], marker: 0xd8b46a } }
+  },
   invert: {
     /* light page with black cards: the globe and route sit on black cards, so only the page backdrop turns light */
     backdrop: { opacity: 0.8, colors: { base: [0.95, 0.94, 0.91], ink: [0.12, 0.12, 0.14], warm: [0, 0, 0], glow: [0, 0, 0], marker: 0xd62230 } }
@@ -4874,7 +4910,7 @@ function drawOther(){const el=$('v-other');if(view!=='relations')stopRel();el.in
    PF (above) holds every switch. applyPrefs() turns them into body classes
    and theme data, so CSS does the hiding. To add a switch: add a key to PFD,
    a CSS rule body.no-<key> {...} (or code in setPref), and a row in SETG. */
-const THEMES=[['dark','Dark console','গাঢ় কনসোল',['#040506','#0a0d0f','#ff3344']],['light','Light','হালকা',['#eef1f5','#ffffff','#d92638']],['blue','Blue','নীল',['#06132b','#0b1f3f','#3ea0ff']],['invert','Inverted','উল্টো',['#f1efe9','#0b0c0e','#d62230']],['emerald','Emerald','সবুজ',['#04120e','#08201a','#f0c85a']]];
+const THEMES=[['dark','Uplink (dark console)','আপলিংক (গাঢ় কনসোল)',['#040506','#0a0d0f','#ff3344']],['light','Light','হালকা',['#eef1f5','#ffffff','#d92638']],['blue','Blue','নীল',['#06132b','#0b1f3f','#3ea0ff']],['invert','Inverted','উল্টো',['#f1efe9','#0b0c0e','#d62230']],['emerald','Emerald','সবুজ',['#04120e','#08201a','#f0c85a']],['aurora','Aurora','অরোরা',['#070a1c','#141c40','#78f0c8']],['atlas','Atlas','অ্যাটলাস',['#efe5cc','#f8f1de','#a63424']],['obsidian','Obsidian','অবসিডিয়ান',['#030303','#141210','#d8b46a']]];
 let P3BASE=null;
 function theme3D(){const C=P3D.config,TH=window.P3D_THEMES||{};if(!P3BASE)P3BASE=JSON.parse(JSON.stringify({g:C.globe.colors,r:C.route.colors,b:C.backdrop.colors,o:C.backdrop.opacity}));
  const o=TH[PF.theme]||{};C.globe.colors=Object.assign({},P3BASE.g,(o.globe||{}).colors);C.route.colors=Object.assign({},P3BASE.r,(o.route||{}).colors);C.backdrop.colors=Object.assign({},P3BASE.b,(o.backdrop||{}).colors);C.backdrop.opacity=(o.backdrop&&o.backdrop.opacity)||P3BASE.o}

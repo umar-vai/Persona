@@ -169,8 +169,9 @@ Done:
     deploy, approve the data plan.
 
 * **Themes and Settings (11 Dec 2026, owner request):**
-  * Five themes on a token system: Dark console (default), Light, Blue, Inverted
-    (light page, black cards) and Emerald. `html[data-theme]` swaps the CSS
+  * Eight themes on a token system: Uplink (the dark console, default), Light, Blue,
+    Inverted (light page, black cards), Emerald, and the spec themes Aurora (glass and
+    northern lights), Atlas (printed paper, light) and Obsidian (black and champagne gold). `html[data-theme]` swaps the CSS
     variables at the top of `src/persona.src.html`; fixed colours in CSS were
     turned into `rgba(var(--ink-rgb),...)` style tokens. 3D colours per theme
     are in `window.P3D_THEMES` at the end of `src/3d/config.js`; changing theme
@@ -203,9 +204,9 @@ Known gap (the spec themes are separate from the new Settings themes above):
 0. Finish Cloudflare: after any change run `npm run build` and
    `npx wrangler deploy` (until Workers Builds is connected), then build the D1 based `/api` from
    `docs/DEPLOY.md` once the owner approves.
-1. Themes now exist as tokens plus `P3D_THEMES`. Ask the owner if the spec themes
-   (Uplink, Aurora, Atlas, Obsidian) should be added the same way, and whether
-   more switches are wanted in Settings.
+1. Themes exist as tokens plus `P3D_THEMES` (all four spec themes done). Ask the
+   owner whether more switches are wanted in Settings. The spec's boot sequence and
+   premium motion are still not built.
 2. More 3D, all as scenes in `src/3d/scenes`: 3D station markers and
    threads on the globe (move markers from SVG into Three.js with picking),
    a 3D Book of cards, a 3D life map path, a small 3D scene for each section
