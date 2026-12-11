@@ -14,6 +14,7 @@
      lat, lon      the place to show
      zoom          map zoom (about 13 for a GPS spot, 5 or 6 for a country)
      label         text above the marker, for example "DHAKA · 23.81N 90.41E"
+     acc           GPS accuracy in metres; draws a soft circle of that size (street zoom only)
      paintFallback(ctx, size, project)  paints the offline map; project(lon, lat) -> [x, y]
      onCredit(text or '')               shows or hides the map credit
    Tune it in src/3d/config.js under "backdrop".
@@ -77,6 +78,16 @@ P3D.scene('backdrop', {
     var beamG = new T.BufferGeometry().setFromPoints([new T.Vector3(0, 0, 0), new T.Vector3(0, C.beamHeight, 0)]);
     var beam = new T.Line(beamG, new T.LineBasicMaterial({ color: col.marker, transparent: true, opacity: 0.5 }));
     mk.add(beam);
+    /* accuracy circle: how sure the GPS is, drawn to the map scale */
+    var accCircle = null;
+    if (o.acc > 0) {
+      var mpp = 156543.03392 * Math.cos(o.lat * Math.PI / 180) / n;          // metres per pixel
+      var ar = Math.max(C.accuracyMin, Math.min(C.accuracyMax, o.acc / mpp * (S / size)));
+      accCircle = new T.Group();
+      var af = new T.Mesh(new T.CircleGeometry(ar, 64), new T.MeshBasicMaterial({ color: col.marker, transparent: true, opacity: 0, depthWrite: false }));
+      var ae = new T.Mesh(new T.RingGeometry(ar * 0.985, ar, 64), new T.MeshBasicMaterial({ color: col.marker, transparent: true, opacity: 0, side: T.DoubleSide, depthWrite: false }));
+      af.rotation.x = ae.rotation.x = -Math.PI / 2; accCircle.add(af); accCircle.add(ae); mk.add(accCircle);
+    }
     var label = null;
     if (o.label) {
       var lc = document.createElement('canvas'), lx = lc.getContext('2d'), fs = 44;
@@ -95,7 +106,7 @@ P3D.scene('backdrop', {
     /* ---- camera ---- */
     var cam = new T.PerspectiveCamera(C.fov, 1, 0.1, 200); st.camera = cam;
 
-    st.g = { U: U, tex: tex, ring: ring, dot: dot, beam: beam, label: label, mk: mk, sx: sx, sz: sz, born: performance.now() / 1000, tx: 0, ty: 0, px: 0, py: 0, alive: true };
+    st.g = { acc: accCircle, U: U, tex: tex, ring: ring, dot: dot, beam: beam, label: label, mk: mk, sx: sx, sz: sz, born: performance.now() / 1000, tx: 0, ty: 0, px: 0, py: 0, alive: true };
 
     /* ---- real map tiles, drawn over the offline map as they arrive ---- */
     if (C.tileUrl && navigator.onLine !== false) {
@@ -148,6 +159,7 @@ P3D.scene('backdrop', {
     G.ring.scale.setScalar(1 + p * 2.2); G.ring.material.opacity = (1 - p) * 0.8 * fade;
     G.dot.material.opacity = fade; G.beam.material.opacity = 0.45 * fade;
     if (G.label) G.label.material.opacity = fade;
+    if (G.acc) { G.acc.children[0].material.opacity = C.accuracyOpacity * fade; G.acc.children[1].material.opacity = 0.5 * fade; }
   },
 
   dispose: function (st) {

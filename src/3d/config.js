@@ -81,7 +81,7 @@ window.P3D_CONFIG = {
     animate:   [false, false, true, true],
     maxFps:    [0, 0, 30, 45],
     tileGrid:  [0, 3, 5, 7],               // map tiles per side (256 px each)
-    tileZoom:  [0, 13, 13, 14],            // street level zoom for a GPS spot
+    tileZoom:  [0, 16, 17, 18],            // street level zoom for a GPS spot (17 to 18 shows single streets)
     countryZoom: 5,                        // zoom when we only know the country
     /* OpenStreetMap standard tiles (free, credit required, light use only).
        They are light coloured, so tileInvert turns them into the dark look. */
@@ -108,6 +108,19 @@ window.P3D_CONFIG = {
       warm:  [1.0, 0.45, 0.38],            // a touch of signal red on the brightest lines
       glow:  [1.0, 0.3, 0.32],             // halo around your spot
       marker: 0xff3344
-    }
+    },
+    accuracyOpacity: 0.16,                 // fill of the GPS accuracy circle
+    accuracyMin: 0.12, accuracyMax: 2.6    // circle radius limits, in world units
+  },
+
+  /* --------- Street address and live tracking (used by the app glue) --------- */
+  place: {
+    nominatim: 'https://nominatim.openstreetmap.org/reverse',     // free, 1 request a second at most
+    google: 'https://maps.googleapis.com/maps/api/geocode/json',  // only if the person adds a key
+    minGapMs: 20000,         // least time between two address lookups
+    lookupMeters: 40,        // look up a new address after moving this far
+    remountMeters: 25,       // redraw the map after moving this far
+    remountGapMs: 12000,     // but not more often than this
+    watchTimeoutMs: 20000
   }
 };
