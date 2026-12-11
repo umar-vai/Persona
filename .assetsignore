@@ -15,3 +15,7 @@ wrangler.jsonc
 .gitattributes
 CLAUDE.md
 README.md
+worker
+migrations
+.dev.vars
+.dev.vars.example

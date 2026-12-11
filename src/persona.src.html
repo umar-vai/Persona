@@ -93,13 +93,14 @@ body.m-crt .fx{background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,t
     <button class="navbtn" data-sec="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><b data-i="sLearn">Learn</b></button>
     <button class="navbtn" data-sec="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5m1-4.6c2.2.2 3.8 1.7 4.4 4.6"/></svg><b data-i="sPeople">People</b></button>
     <button class="navbtn" data-sec="zakat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15.5 4.5a7.5 7.5 0 1 0 4 12.6 6 6 0 1 1-4-12.6z"/><path d="M17.5 7.5l.7 1.6 1.7.2-1.3 1.1.4 1.7-1.5-.9-1.5.9.4-1.7-1.3-1.1 1.7-.2z"/></svg><b data-i="sZakat">Zakat</b></button>
+    <button class="navbtn" data-sec="qard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4.5"/><path d="M3 18.5c2.5-1.8 5-1.8 7.5 0l3.2 1.2c.8.3.6 1.5-.3 1.5H8.5"/><path d="M13.7 19.5l6-3c.9-.4 1.7.6 1 1.3l-4.4 4"/></svg><b data-i="sQard">Qard</b></button>
   </nav>
 
   <header class="top">
     <label class="search"><span>Q//</span><input id="q" autocomplete="off" aria-label="Search"><div class="results" id="results" hidden></div></label>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="telemetry tnum"><span><i>POS</i><b id="pos">31.85N 8.87W</b></span><span><i data-i="tLocal">LOCAL</i><b id="clock">00:00:00</b></span></div>
-    <button class="ibtn" id="meB" type="button" aria-label="My journey" title="My journey"></button><button class="ibtn" id="gearB" type="button" aria-label="Settings and plan" title="Settings and plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button><button class="ibtn" id="langBtn" type="button" aria-label="Switch language">বাংলা</button>
+    <button class="ibtn" id="acctB" type="button" aria-label="Account" title="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.6 3.7-5.4 7.2-5.4s6.3 1.8 7.2 5.4"/></svg></button><button class="ibtn" id="meB" type="button" aria-label="My journey" title="My journey"></button><button class="ibtn" id="gearB" type="button" aria-label="Settings and plan" title="Settings and plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button><button class="ibtn" id="langBtn" type="button" aria-label="Switch language">বাংলা</button>
   </header>
 
   <main class="stage" id="stage">
@@ -910,6 +911,7 @@ button.kc:hover{border-color:var(--line-2)}
 @media(max-width:640px){.mbar{right:58px;flex-wrap:wrap}.mbar .ibtn{padding-left:8px;padding-right:8px}}
 @media(max-height:560px) and (min-width:641px){.globebox{min-height:300px;height:calc(100vh - 170px)}}
 @media(min-width:1800px){.app{grid-template-columns:96px minmax(0,1fr) 420px}}
+/*QARDCSS*/
 </style>
 
 <!--LIBS-->
@@ -2460,7 +2462,9 @@ function resBind(el){el.querySelectorAll('[data-el]').forEach(b=>b.onclick=()=>{
  el.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{rsSel=b.dataset.rs;drawOther();const d=$('rsDet');if(d)d.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
  if(view==='resources')setTimeout(rsInit,0)}
 
+/*QARDJS*/
 const V={
+qpool:qPoolView,qmine:qMineView,qacct:qAcctView,qadmin:qAdminView,
 resources:resView,zgive:zgiveView,ngo:ngoView,
 trade:tradeView,
 names:namesView,
@@ -2513,7 +2517,7 @@ system:()=>`<div class="vhead"><div><h1>How Persona connects</h1><p>One loop tie
  <div class="vhead"><div><h1 style="font-size:18px">Plan</h1></div></div>
  <div class="phases">${[['Phase 1 · now','The atlas',['Real globe and flat map','28 stations, 7 threads, 38 places of worship','World watch with 15 situations','Feed, profiles, country rooms','Sample Mentors, Commons, passport'],1],['Phase 2','Deep content',['Hundreds of stations with full talks','Full Bangla and recorded voices','Live conflict data, OpenStreetMap worship data']],['Phase 3','Real people',['Accounts and parent consent','Telegram bridge and messages','Verified Mentors, moderated rooms']],['Phase 4','Apps and launch',['Installable phone app','Android and iOS','GitHub and public website']]].map(([a,b,l,n])=>`<div class="card ticks ph ${n?'now':''}"><span class="label" style="${n?'color:var(--signal)':''}">${a}</span><b>${b}</b><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`};
 function drawOther(){const el=$('v-other');if(view!=='relations')stopRel();el.innerHTML=V[view]();if(view==='relations')setTimeout(relInit,0);
- if(view==='circle'){circleBind(el);frBind(el)}if(view==='feed'){feedFx(el);if(!incTimer)scheduleInc(true)}if(view[0]==='z'&&V[view])zBind(el);if(view==='ostads')mBind(el);if(view==='journey')jBind(el);if(['fields','places','history'].includes(view))learnBind(el);if(view==='watch'||view==='names')worldBind(el);if(view==='trade')tradeBind(el);if(view==='resources')resBind(el);if(view==='ngo')ngoBind(el);if(view==='hall')hallBind(el);
+ if(view==='circle'){circleBind(el);frBind(el)}if(view==='feed'){feedFx(el);if(!incTimer)scheduleInc(true)}if(view[0]==='z'&&V[view])zBind(el);if(view==='ostads')mBind(el);if(view==='journey')jBind(el);if(['fields','places','history'].includes(view))learnBind(el);if(view==='watch'||view==='names')worldBind(el);if(view==='trade')tradeBind(el);if(view==='resources')resBind(el);if(view==='ngo')ngoBind(el);if(view[0]==='q'&&V[view])qBind(el);if(view==='hall')hallBind(el);
  el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
  el.querySelectorAll('[data-thread]').forEach(b=>b.onclick=()=>openThread(b.dataset.thread));
  el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{qi=+b.dataset.q;drawOther()});
@@ -2536,16 +2540,17 @@ function drawOther(){const el=$('v-other');if(view!=='relations')stopRel();el.in
 function drawTabs(){const keys=['all',...Object.keys(CAT)],show=view==='atlas'||view==='archive';$('tabs').innerHTML=show?`<label class="lsel"><span>${esc(t('sLayer').toUpperCase())}</span><select id="layerSel" aria-label="Layer">${keys.map(k=>`<option value="${k}" ${filter===k?'selected':''}>${esc(k==='all'?t('all'):CAT[k].long)}</option>`).join('')}</select></label>`:'';if(show)$('layerSel').onchange=e=>{filter=e.target.value;render();if(view==='archive')drawOther()}}
 function drawContacts(){if(!$('contacts'))return;$('contacts').innerHTML=O.map(o=>`<button class="contact" type="button" data-c="${o.id}"><div class="av ${o.on?'on':''}">${ini(o.n)}</div><b>${esc(o.n)}</b><span>${esc(o.pl.split(',')[0])}</span></button>`).join('');$('contacts').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>go(b.dataset.c))}
 function drawCounts(){$('bookDot').textContent=Object.keys(QS.done).length;$('stS').textContent=visited.length;$('sN').textContent=S.length;$('nodeN').textContent=ALL.length+' NODES';if(view==='passport')drawOther()}
-const SEC={journey:[['journey','sOverview'],['daily','sDaily'],['life','nLife'],['compass','nCompass'],['passport','nPass']],world:[['atlas','sMap'],['relations','sRel'],['watch','nWatch'],['trade','nTrade'],['resources','nRes'],['names','nNames']],learn:[['fields','nFields'],['places','nPlaces'],['history','sHistory'],['threads','nThreads'],['commons','nCommons']],people:[['feed','nFeed'],['circle','sCircle'],['rooms','sRooms'],['ostads','nOstads'],['hall','nHall']],zakat:[['zcalc','sZCalc'],['zledger','sZLedger'],['zworld','sZWorld'],['zgive','sZGive'],['ngo','sNgo']]};
+const SEC={journey:[['journey','sOverview'],['daily','sDaily'],['life','nLife'],['compass','nCompass'],['passport','nPass']],world:[['atlas','sMap'],['relations','sRel'],['watch','nWatch'],['trade','nTrade'],['resources','nRes'],['names','nNames']],learn:[['fields','nFields'],['places','nPlaces'],['history','sHistory'],['threads','nThreads'],['commons','nCommons']],people:[['feed','nFeed'],['circle','sCircle'],['rooms','sRooms'],['ostads','nOstads'],['hall','nHall']],zakat:[['zcalc','sZCalc'],['zledger','sZLedger'],['zworld','sZWorld'],['zgive','sZGive'],['ngo','sNgo']],qard:[['qpool','sQPool'],['qmine','sQMine'],['qacct','sQAcct'],['qadmin','sQAdmin']]};
 const secOf=v=>Object.keys(SEC).find(k=>SEC[k].some(([x])=>x===v))||null;
 const lastSub=store.get('lastSub',{});
+function drawSub(){const sc=secOf(view),sn=$('subnav');sn.hidden=!sc;sn.innerHTML=sc?SEC[sc].filter(([x])=>x!=='qadmin'||(typeof qAdmin==='function'&&qAdmin())).map(([x,k])=>`<button class="ftab" type="button" data-sub="${x}" aria-selected="${x===view}">${esc(t(k))}</button>`).join(''):'';sn.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>setView(b.dataset.sub))}
 function setView(v){if(v==='feed'&&view!=='feed')fAnim=true;view=v;document.body.classList.toggle('atl',v==='atlas');const sc=secOf(v);if(sc){lastSub[sc]=v;store.set('lastSub',lastSub)}
  document.querySelectorAll('.navbtn[data-sec]').forEach(b=>b.setAttribute('aria-current',b.dataset.sec===sc?'page':'false'));
- const sn=$('subnav');sn.hidden=!sc;sn.innerHTML=sc?SEC[sc].map(([x,k])=>`<button class="ftab" type="button" data-sub="${x}" aria-selected="${x===v}">${esc(t(k))}</button>`).join(''):'';sn.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>setView(b.dataset.sub));
+ drawSub();
  $('v-atlas').hidden=v!=='atlas';if(typeof glDraw==='function'&&v!=='atlas')glDraw();$('v-other').hidden=v==='atlas';if(v!=='atlas'){drawOther();stopSpeak()}else{size();render()}
  drawTabs();$('stage').scrollTop=0;try{if(location.hash.slice(1)!==v)history[location.hash?'pushState':'replaceState'](null,'','#'+v)}catch(e){}}
 document.querySelectorAll('.navbtn[data-sec]').forEach(b=>b.onclick=()=>setView(lastSub[b.dataset.sec]||SEC[b.dataset.sec][0][0]));
-$('gearB').onclick=()=>setView('system');$('meB').onclick=()=>setView('journey');
+$('gearB').onclick=()=>setView('system');$('acctB').onclick=()=>setView('qacct');$('meB').onclick=()=>setView('journey');
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{document.body.className=(b.dataset.mode==='normal'?'':'m-'+b.dataset.mode)+(lang==='bn'?' bn':'');document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 $('q').addEventListener('input',()=>{const v=$('q').value.trim().toLowerCase(),r=$('results');if(!v){r.hidden=true;return}
  const cts=world.filter(d=>(d.properties.name+' '+(CNAME[d.properties.name]||'')).toLowerCase().includes(v)).slice(0,3).map(d=>({ct:d}));
@@ -2558,7 +2563,7 @@ $('q').addEventListener('input',()=>{const v=$('q').value.trim().toLowerCase(),r
  r.querySelectorAll('[data-ct]').forEach(b=>b.onclick=e=>{e.preventDefault();r.hidden=true;$('q').value='';openTag('country|'+b.dataset.ct)})});
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))$('results').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('results').hidden=true});
-function applyLang(){document.documentElement.lang=lang;document.body.classList.toggle('bn',lang==='bn');document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$('q').placeholder=t('ph');$('langBtn').textContent=lang==='bn'?'EN':'বাংলা';drawTabs();drawDossier();if(view!=='atlas')drawOther()}
+function applyLang(){document.documentElement.lang=lang;document.body.classList.toggle('bn',lang==='bn');document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$('q').placeholder=t('ph');$('langBtn').textContent=lang==='bn'?'EN':'বাংলা';drawTabs();if(typeof drawSub==='function'&&secOf(view))drawSub();drawDossier();if(view!=='atlas')drawOther()}
 $('langBtn').onclick=()=>{lang=lang==='bn'?'en':'bn';store.set('lang',lang);applyLang()};
 setInterval(()=>{if(!document.hidden)$('clock').textContent=new Date().toTimeString().slice(0,8)},1000);
 
