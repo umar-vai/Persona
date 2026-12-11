@@ -1,16 +1,29 @@
-// Cloudflare Worker that serves the Persona site (index.html and vendor/).
-// Deploy: npx wrangler deploy   (or connect the GitHub repo in Workers Builds
-// so every push to main deploys and every branch gets a preview URL).
-// Data bindings (D1, R2, KV) are added here once the owner approves the data plan
-// in docs/DEPLOY.md.
+// Cloudflare Worker that serves the Persona site (index.html and vendor/) and the /api
+// (accounts and the Qard pool, worker/index.js). Deploy: npx wrangler deploy
+// Secrets (never in this file): npx wrangler secret put ADMIN_EMAILS   (comma separated)
+// Local test: copy .dev.vars.example to .dev.vars, then npx wrangler dev
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "persona",
   "account_id": "1fdb3252722874771d6dc733d7cd6cb4",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "persona", "database_id": "f98d1bd8-76aa-4a85-8641-54159336a888", "migrations_dir": "migrations" }
+  ],
+  "vars": {
+    // Public value from Google Cloud Console, OAuth client of type Web. Not a secret.
+    "GOOGLE_CLIENT_ID": "",
+    "POOL_CURRENCY": "BDT",
+    "MIN_LOAN": "500",
+    "MAX_LOAN": "20000",
+    "MAX_MONTHS": "12"
   },
   "routes": [{ "pattern": "persona.abdullahfahad.com", "custom_domain": true }]
 }

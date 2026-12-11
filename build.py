@@ -31,13 +31,18 @@ sfx = '\n'.join(f'<script>/* {p.relative_to(root).as_posix()} */\n{read(p)}</scr
 # plain data files (src/data/*.js): knowledge tree, history, trade
 data = '\n'.join(f'<script>/* {p.relative_to(root).as_posix()} */\n{read(p)}</script>' for p in sorted((root / 'src' / 'data').glob('*.js')))
 
+qard_js = read(root / 'src' / 'qard' / 'qard.js')
+qard_css = read(root / 'src' / 'qard' / 'qard.css')
+
 libs = f'<script>{d3}</script>\n<script>{tj}</script>\n<script>const WORLD={world};</script>'
-for marker in ('<!--LIBS-->', '<!--CITIES-->', '<!--DATA-->', '<!--SFX-->', '<!--3D-->'):
+for marker in ('/*QARDJS*/', '/*QARDCSS*/', '<!--LIBS-->', '<!--CITIES-->', '<!--DATA-->', '<!--SFX-->', '<!--3D-->'):
     assert marker in src, f'marker {marker} missing in src/persona.src.html'
 out = (src.replace('<!--LIBS-->', libs)
           .replace('<!--CITIES-->', '<script>const CITY_RAW=' + json.dumps(cities) + ';</script>')
           .replace('<!--DATA-->', data)
           .replace('<!--SFX-->', sfx)
-          .replace('<!--3D-->', three_d))
+          .replace('<!--3D-->', three_d)
+          .replace('/*QARDJS*/', qard_js)
+          .replace('/*QARDCSS*/', qard_css))
 (root / 'index.html').write_text(out, encoding='utf8', newline='\n')
 print('built index.html', len(out) // 1024, 'KB with', len(parts), '3D modules')

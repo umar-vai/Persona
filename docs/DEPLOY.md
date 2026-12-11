@@ -44,3 +44,21 @@ each `persona.*` collection in D1, keep localStorage as an offline cache.
 
 Children's data (ages 10 to 12) means COPPA style rules: parent consent, no
 public profiles by default, no exact location shared, delete on request.
+
+## 3. Accounts and the Qard pool (v0.12)
+
+The Worker now has a D1 database `persona` (id in `wrangler.jsonc`, schema in
+`migrations/`, already applied remotely) and `/api/*` routes in
+`worker/index.js`. Steps still to do before it goes live:
+
+1. **Google sign in.** In Google Cloud Console create an OAuth client of type
+   Web application. Authorised JavaScript origins: `https://persona.abdullahfahad.com`
+   (and `http://localhost:8787` for local tests). Copy the client id (it is public)
+   into `vars.GOOGLE_CLIENT_ID` in `wrangler.jsonc`. No client secret is needed.
+2. **Admins.** `npx wrangler secret put ADMIN_EMAILS` and type the admin email
+   addresses, comma separated. Kept as a secret so the public repo shows no emails.
+3. **Deploy.** `npm run build` then `npx wrangler deploy`.
+4. Sign in with Google once with an admin email, open Qard, Admin.
+5. Do not set `DEV_LOGIN` in production.
+
+Pool rules live in `vars`: `POOL_CURRENCY`, `MIN_LOAN`, `MAX_LOAN`, `MAX_MONTHS`.

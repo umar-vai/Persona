@@ -59,6 +59,9 @@ commit `index.html` together with source changes.
 | Path | What |
 |------|------|
 | `src/persona.src.html` | the app: layout, CSS, data arrays, all views and logic |
+| `worker/index.js` | Worker: `/api` for accounts and the Qard pool, serves the site |
+| `src/qard/` | Qard views (`qard.js`) and styles (`qard.css`) |
+| `migrations/` | D1 schema |
 | `src/3d/config.js` | every 3D number and colour per quality tier |
 | `src/3d/core.js` | the 3D engine `window.P3D` |
 | `src/3d/scenes/*.js` | one file per 3D element (globe, backdrop) |
@@ -168,6 +171,31 @@ Done:
   * Waiting on the owner: connect the GitHub repo in Workers Builds for auto
     deploy, approve the data plan.
 
+* **v0.12 Qard pool and accounts (11 Dec 2026, branch claude/sleepy-curie-1hqc07):**
+  * New nav section **Qard** under Zakat: Pool, My requests, Account, Admin
+    (`#qpool`, `#qmine`, `#qacct`, `#qadmin`). English and Bangla strings in `QT`.
+  * Interest free loan pool (qard hasan). Money never touches Persona: it keeps
+    a ledger only. Admin records money in, approves or rejects requests,
+    presses Release (pool drops at once, in one D1 transaction, refused if the
+    pool is short) and records repayments (pool rises). The pool page polls
+    every 5 seconds so numbers move live.
+  * Accounts: Google sign in (Google Identity Services, ID token checked in the
+    Worker, session cookie `persona_sid`, hashed in D1). Admins are the emails in
+    the secret `ADMIN_EMAILS`. Borrowers confirm they are 18 or older.
+  * Code: `worker/index.js` (API), `migrations/0001_init.sql` (D1: users,
+    sessions, loans, ledger), `src/qard/qard.js` and `qard.css` (inlined by
+    build.py at markers `/*QARDJS*/` and `/*QARDCSS*/`). D1 database `persona`
+    created in the owner Cloudflare account, schema applied remotely.
+  * Local test: copy `.dev.vars.example` to `.dev.vars`, run
+    `npx wrangler d1 migrations apply persona --local` then `npx wrangler dev`.
+    `DEV_LOGIN=1` gives a test sign in box (never set it in production).
+  * Tested locally end to end (deposit, request, approve, release, repay, pool
+    maths, one open loan rule, admin only routes, origin check) and in the
+    browser at 375, 768 and 1440 wide. Google sign in itself is NOT tested yet
+    because it needs the owner's Google client id.
+  * NOT deployed yet. Waiting on the owner: Google client id, admin email
+    secret, go ahead to deploy (see docs/DEPLOY.md section 3).
+
 Known gap:
 * `docs/PERSONA_SPEC.md` (v0.9) describes four themes (Uplink, Aurora, Atlas,
   Obsidian), a boot sequence and other premium motion. **That code is not in
@@ -178,6 +206,10 @@ Known gap:
 
 ## 6. Next (suggested order)
 
+00. Qard: after the owner makes the Google client id, put it in `wrangler.jsonc`
+   vars, set `ADMIN_EMAILS`, deploy and test a real sign in. Later ideas: users
+   report a payment they made, email or Telegram notice on approval, repayment
+   reminders, rate limits on sign in, parent consent rules for under 18s.
 0. Finish Cloudflare: after any change run `npm run build` and
    `npx wrangler deploy` (until Workers Builds is connected), then build the D1 based `/api` from
    `docs/DEPLOY.md` once the owner approves.
