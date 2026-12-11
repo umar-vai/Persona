@@ -111,3 +111,47 @@ window.P3D_CONFIG = {
     }
   }
 };
+
+/* =====================================================================
+   THEME OVERRIDES (picked in Settings). The base numbers above are the dark
+   console look. Each theme below replaces only the colours it lists, for
+   globe, route and backdrop. The app merges the chosen theme over the base
+   and remounts the scenes. Add a theme here, then in THEMES in the app.
+   ===================================================================== */
+window.P3D_THEMES = {
+  dark: {},
+  light: {
+    globe: { colors: {
+      oceanNight: [0.80, 0.86, 0.93], oceanDay: [0.86, 0.92, 0.97],
+      rim: [0.35, 0.55, 0.85], rimStrength: 0.22,
+      landDay: [0.10, 0.20, 0.32], landNight: [0.35, 0.40, 0.55],
+      halo: ['rgba(60,120,200,.20)', 'rgba(60,120,200,.07)', 'rgba(60,120,200,0)'],
+      star: 0x8c9bb0 } },
+    route: { colors: { land: 0x3d556b, done: 0x10805c, todo: 0xa86a00, start: 0x10805c, past: 0x2a3f55, now: 0xd92638, next: 0xa86a00, dest: 0xd92638 } },
+    backdrop: { opacity: 0.8, colors: { base: [0.95, 0.96, 0.98], ink: [0.20, 0.32, 0.46], warm: [0, 0, 0], glow: [0, 0, 0], marker: 0xd92638 } }
+  },
+  blue: {
+    globe: { colors: {
+      oceanNight: [0.02, 0.05, 0.13], oceanDay: [0.04, 0.11, 0.25],
+      rim: [0.30, 0.62, 1.0], rimStrength: 0.65,
+      landDay: [0.72, 0.86, 1.0], landNight: [0.55, 0.8, 1.0],
+      halo: ['rgba(70,150,255,.42)', 'rgba(60,120,230,.16)', 'rgba(40,90,200,0)'],
+      star: 0xbcd6ff } },
+    route: { colors: { land: 0xa9c8f2, done: 0x6ff0c4, todo: 0xffd27a, start: 0x6ff0c4, past: 0xe2eeff, now: 0x3ea0ff, next: 0xffd27a, dest: 0x3ea0ff } },
+    backdrop: { colors: { base: [0.02, 0.06, 0.15], ink: [0.55, 0.76, 1.0], warm: [0.4, 0.7, 1.0], glow: [0.2, 0.5, 1.0], marker: 0x3ea0ff } }
+  },
+  emerald: {
+    globe: { colors: {
+      oceanNight: [0.01, 0.045, 0.035], oceanDay: [0.02, 0.10, 0.08],
+      rim: [0.30, 0.85, 0.62], rimStrength: 0.6,
+      landDay: [0.80, 0.97, 0.90], landNight: [0.95, 0.80, 0.35],
+      halo: ['rgba(70,220,160,.36)', 'rgba(50,190,130,.14)', 'rgba(30,140,100,0)'],
+      star: 0xcdeee0 } },
+    route: { colors: { land: 0xb4e0cf, done: 0x78f0b4, todo: 0xf0c85a, start: 0x78f0b4, past: 0xe2f6ee, now: 0xf0c85a, next: 0xf0c85a, dest: 0xf0c85a } },
+    backdrop: { colors: { base: [0.015, 0.05, 0.04], ink: [0.58, 0.90, 0.76], warm: [0.9, 0.78, 0.3], glow: [0.9, 0.75, 0.3], marker: 0xf0c85a } }
+  },
+  invert: {
+    /* light page with black cards: the globe and route sit on black cards, so only the page backdrop turns light */
+    backdrop: { opacity: 0.8, colors: { base: [0.95, 0.94, 0.91], ink: [0.12, 0.12, 0.14], warm: [0, 0, 0], glow: [0, 0, 0], marker: 0xd62230 } }
+  }
+};
