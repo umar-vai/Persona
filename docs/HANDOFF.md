@@ -168,7 +168,30 @@ Done:
   * Waiting on the owner: connect the GitHub repo in Workers Builds for auto
     deploy, approve the data plan.
 
-Known gap:
+* **Themes and Settings (11 Dec 2026, owner request):**
+  * Eight themes on a token system: Uplink (the dark console, default), Light, Blue,
+    Inverted (light page, black cards), Emerald, and the spec themes Aurora (glass and
+    northern lights), Atlas (printed paper, light) and Obsidian (black and champagne gold). `html[data-theme]` swaps the CSS
+    variables at the top of `src/persona.src.html`; fixed colours in CSS were
+    turned into `rgba(var(--ink-rgb),...)` style tokens. 3D colours per theme
+    are in `window.P3D_THEMES` at the end of `src/3d/config.js`; changing theme
+    merges them and remounts the scenes.
+  * New Settings page (`#settings`), button at the bottom of the left menu
+    (last item of the bottom bar on phones). Theme picker, language, 3D
+    quality, display mode, and switches for: scanline sweep, edge shading,
+    corner marks, glass blur, animations, pulsing markers, larger text, tighter
+    spacing, place map backdrop, globe spin, thread dots, city names, click
+    sounds, right panel, status bar, position and clock, search, menu badges,
+    display mode switch, preview label, and the World, Learn, People and Zakat
+    menu sections. Saved in `persona.prefs`. Reset button included. Add a switch:
+    key in `PFD`, a `body.no-<key>` CSS rule or code in `setPref`, a row in `SETG`.
+  * Fixed: the display mode buttons used to wipe every body class (quality
+    classes); they now only change the `m-` class.
+  * Known, not fixed: Journey "Your road" empty state squeezes its text into a
+    one letter wide column on wide screens (also in Dark). Pastel kind colours
+    set in JavaScript (`KIND`) are a little pale on the Light theme.
+
+Known gap (the spec themes are separate from the new Settings themes above):
 * `docs/PERSONA_SPEC.md` (v0.9) describes four themes (Uplink, Aurora, Atlas,
   Obsidian), a boot sequence and other premium motion. **That code is not in
   any file the owner had on disk**: the source and the built `Persona.html`
@@ -181,8 +204,9 @@ Known gap:
 0. Finish Cloudflare: after any change run `npm run build` and
    `npx wrangler deploy` (until Workers Builds is connected), then build the D1 based `/api` from
    `docs/DEPLOY.md` once the owner approves.
-1. Ask the owner about the missing themes (section 5) and rebuild them on the
-   token system if wanted; each theme should also set `P3D_CONFIG` colours.
+1. Themes exist as tokens plus `P3D_THEMES` (all four spec themes done). Ask the
+   owner whether more switches are wanted in Settings. The spec's boot sequence and
+   premium motion are still not built.
 2. More 3D, all as scenes in `src/3d/scenes`: 3D station markers and
    threads on the globe (move markers from SVG into Three.js with picking),
    a 3D Book of cards, a 3D life map path, a small 3D scene for each section
