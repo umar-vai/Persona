@@ -14,7 +14,9 @@
      lat, lon      the place to show
      zoom          map zoom (about 13 for a GPS spot, 5 or 6 for a country)
      label         text above the marker, for example "DHAKA · 23.81N 90.41E"
-     acc           GPS accuracy in metres; draws a soft circle of that size (street zoom only)
+     acc           GPS accuracy in metres; draws a soft circle of that size
+     (the map is flat, seen from straight above; only the marker pulses)
+     st.g.moveTo(lat, lon, acc) slides the marker for live tracking
      paintFallback(ctx, size, project)  paints the offline map; project(lon, lat) -> [x, y]
      onCredit(text or '')               shows or hides the map credit
    Tune it in src/3d/config.js under "backdrop".
@@ -57,11 +59,11 @@ P3D.scene('backdrop', {
         'vec3 c=mix(' + v3(col.base) + ',' + v3(col.ink) + ',smoothstep(.03,.55,l)*' + C.contrast.toFixed(2) + ');' +
         'c+= ' + v3(col.warm) + '*smoothstep(.55,.95,l)*.35;' +
         // faint HUD grid
-        'vec2 g=abs(fract(vUv*' + C.gridLines.toFixed(1) + ')-.5);float gl=1.-smoothstep(.0,.012,min(g.x,g.y));c+=vec3(.5,.6,.65)*gl*.05;' +
+        'vec2 g=abs(fract(vUv*' + C.gridLines.toFixed(1) + ')-.5);float gl=1.-smoothstep(.0,.012,min(g.x,g.y));c+=vec3(.5,.6,.65)*gl*' + C.gridOpacity.toFixed(3) + ';' +
         // soft glow around our spot
         'float d=distance(vUv,uSpot);c+=' + v3(col.glow) + '*exp(-d*d*180.)*.25;' +
         // fade toward the plane edges so it melts into the dark
-        'float e=distance(vUv,vec2(.5));float a=(1.-smoothstep(.22,.5,e))*uFade;' +
+        'float e=distance(vUv,vec2(.5));float a=(1.-smoothstep(' + C.fadeStart.toFixed(2) + ',.5,e))*uFade;' +
         'gl_FragColor=vec4(c,a);}'
     }));
     plane.rotation.x = -Math.PI / 2;
@@ -75,14 +77,21 @@ P3D.scene('backdrop', {
     dot.rotation.x = -Math.PI / 2; mk.add(dot);
     var ring = new T.Mesh(new T.RingGeometry(0.16, 0.19, 48), new T.MeshBasicMaterial({ color: col.marker, transparent: true, side: T.DoubleSide, depthWrite: false }));
     ring.rotation.x = -Math.PI / 2; mk.add(ring);
-    var beamG = new T.BufferGeometry().setFromPoints([new T.Vector3(0, 0, 0), new T.Vector3(0, C.beamHeight, 0)]);
-    var beam = new T.Line(beamG, new T.LineBasicMaterial({ color: col.marker, transparent: true, opacity: 0.5 }));
-    mk.add(beam);
+    var beam = null;
+    if (C.beamHeight > 0) {
+      var beamG = new T.BufferGeometry().setFromPoints([new T.Vector3(0, 0, 0), new T.Vector3(0, C.beamHeight, 0)]);
+      beam = new T.Line(beamG, new T.LineBasicMaterial({ color: col.marker, transparent: true, opacity: 0.5 }));
+      mk.add(beam);
+    }
     /* accuracy circle: how sure the GPS is, drawn to the map scale */
     var accCircle = null;
+    function accRadius(acc, lat) {
+      var mpp = 156543.03392 * Math.cos(lat * Math.PI / 180) / n;            // metres per pixel
+      return Math.max(C.accuracyMin, Math.min(C.accuracyMax, acc / mpp * (S / size)));
+    }
+    var ar = 0;
     if (o.acc > 0) {
-      var mpp = 156543.03392 * Math.cos(o.lat * Math.PI / 180) / n;          // metres per pixel
-      var ar = Math.max(C.accuracyMin, Math.min(C.accuracyMax, o.acc / mpp * (S / size)));
+      ar = accRadius(o.acc, o.lat);
       accCircle = new T.Group();
       var af = new T.Mesh(new T.CircleGeometry(ar, 64), new T.MeshBasicMaterial({ color: col.marker, transparent: true, opacity: 0, depthWrite: false }));
       var ae = new T.Mesh(new T.RingGeometry(ar * 0.985, ar, 64), new T.MeshBasicMaterial({ color: col.marker, transparent: true, opacity: 0, side: T.DoubleSide, depthWrite: false }));
@@ -99,14 +108,14 @@ P3D.scene('backdrop', {
       lx.fillStyle = '#e4ecf1'; lx.textBaseline = 'middle'; lx.fillText(o.label, 20, lc.height / 2 + 2);
       var lt = new T.CanvasTexture(lc);
       label = new T.Sprite(new T.SpriteMaterial({ map: lt, transparent: true, depthTest: false }));
-      var lh = C.labelHeight; label.scale.set(lh * w / lc.height, lh, 1); label.position.set(0, C.beamHeight + lh * 0.6, 0);
+      var lh = C.labelHeight; label.scale.set(lh * w / lc.height, lh, 1); label.position.set(C.labelOffset[0], C.labelOffset[1], C.labelOffset[2]);
       mk.add(label);
     }
 
     /* ---- camera ---- */
     var cam = new T.PerspectiveCamera(C.fov, 1, 0.1, 200); st.camera = cam;
 
-    st.g = { acc: accCircle, U: U, tex: tex, ring: ring, dot: dot, beam: beam, label: label, mk: mk, sx: sx, sz: sz, born: performance.now() / 1000, tx: 0, ty: 0, px: 0, py: 0, alive: true };
+    st.g = { cx: sx, cz: sz, accR: ar, acc: accCircle, U: U, tex: tex, ring: ring, dot: dot, beam: beam, label: label, mk: mk, sx: sx, sz: sz, born: performance.now() / 1000, tx: 0, ty: 0, px: 0, py: 0, alive: true };
 
     /* ---- real map tiles, drawn over the offline map as they arrive ---- */
     if (C.tileUrl && navigator.onLine !== false) {
@@ -129,6 +138,17 @@ P3D.scene('backdrop', {
       })(i, j);
     }
 
+    /* live tracking: slide the marker to a new spot without redrawing the map.
+       Returns false when the spot is near the edge of the drawn map (the app then redraws it). */
+    st.g.moveTo = function (lat, lon, acc) {
+      var G = st.g, p = project(lon, lat);
+      if (p[0] < size * 0.22 || p[0] > size * 0.78 || p[1] < size * 0.22 || p[1] > size * 0.78) return false;
+      G.sx = (p[0] / size - 0.5) * S; G.sz = (p[1] / size - 0.5) * S;
+      mk.position.set(G.sx, 0.01, G.sz); U.uSpot.value.set(p[0] / size, 1 - p[1] / size);
+      if (G.acc && acc > 0) G.acc.scale.setScalar(accRadius(acc, lat) / G.accR);
+      if (!st.animated) { G.cx = G.sx; G.cz = G.sz; st.render(); }
+      return true;
+    };
     st.g.onMove = function (e) { st.g.tx = (e.clientX / innerWidth - 0.5) * 2; st.g.ty = (e.clientY / innerHeight - 0.5) * 2; };
     window.addEventListener('pointermove', st.g.onMove, { passive: true });
     st.animated = pick(C.animate, t) && !st.util.reducedMotion();
@@ -150,14 +170,16 @@ P3D.scene('backdrop', {
     G.px += (G.tx - G.px) * k; G.py += (G.ty - G.py) * k;
     var sway = still ? 0.35 : Math.sin(time * 2 * Math.PI / C.driftPeriod);
     var yaw = (C.driftDeg * sway + G.px * C.parallaxDeg) * Math.PI / 180;
-    var tilt = (C.tiltDeg + G.py * C.parallaxDeg * 0.5 + (still ? 0 : Math.sin(time * 2 * Math.PI / (C.driftPeriod * 1.7)) * 1.5)) * Math.PI / 180;
+    var tilt = (C.tiltDeg + G.py * C.parallaxDeg * 0.5 + (still ? 0 : Math.sin(time * 2 * Math.PI / (C.driftPeriod * 1.7)) * C.wobbleDeg)) * Math.PI / 180;
     var d = G.dist || C.distance, cam = st.camera;
-    cam.position.set(G.sx + Math.sin(yaw) * Math.sin(tilt) * d, Math.cos(tilt) * d, G.sz + Math.cos(yaw) * Math.sin(tilt) * d);
-    cam.lookAt(G.sx, 0, G.sz - C.lookAhead);
+    var ek = still ? 1 : Math.min(1, (dt || 0.016) * 3);
+    G.cx += (G.sx - G.cx) * ek; G.cz += (G.sz - G.cz) * ek;      // the view glides after the marker
+    cam.position.set(G.cx + Math.sin(yaw) * Math.sin(tilt) * d, Math.cos(tilt) * d, G.cz + Math.cos(yaw) * Math.sin(tilt) * d);
+    cam.lookAt(G.cx, 0, G.cz - C.lookAhead);
     // marker pulse
     var p = still ? 0.4 : (time * 0.6) % 1;
     G.ring.scale.setScalar(1 + p * 2.2); G.ring.material.opacity = (1 - p) * 0.8 * fade;
-    G.dot.material.opacity = fade; G.beam.material.opacity = 0.45 * fade;
+    G.dot.material.opacity = fade; if (G.beam) G.beam.material.opacity = 0.45 * fade;
     if (G.label) G.label.material.opacity = fade;
     if (G.acc) { G.acc.children[0].material.opacity = C.accuracyOpacity * fade; G.acc.children[1].material.opacity = 0.5 * fade; }
   },
