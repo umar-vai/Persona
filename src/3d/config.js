@@ -78,10 +78,11 @@ window.P3D_CONFIG = {
   /* A tilted map of where you are, behind every view except the atlas.
      It drifts gently; Low and reduced motion get one still frame. */
   backdrop: {
-    animate:   [false, false, true, true],
+    animate:   [false, false, true, true],   // only the marker pulse moves; the map itself is flat and still
     maxFps:    [0, 0, 30, 45],
-    tileGrid:  [0, 3, 5, 7],               // map tiles per side (256 px each)
-    tileZoom:  [0, 13, 13, 14],            // street level zoom for a GPS spot
+    tileGrid:  [0, 5, 5, 7],               // map tiles per side (256 px each)
+    tileZoom:  [0, 18, 19, 19],            // street level zoom for a GPS spot (19 is the highest OpenStreetMap has: single buildings)
+    ipZoom: 13,                            // zoom when the spot comes from the internet address (about a city)
     countryZoom: 5,                        // zoom when we only know the country
     /* OpenStreetMap standard tiles (free, credit required, light use only).
        They are light coloured, so tileInvert turns them into the dark look. */
@@ -91,15 +92,19 @@ window.P3D_CONFIG = {
     credit: 'Map data © OpenStreetMap contributors',
     planeSize: 16,                         // world units of the map plane
     distance: 7.5,                         // camera distance from the spot
-    tiltDeg: 52,                           // 0 = straight down, 90 = flat horizon
-    lookAhead: 1.2,                        // look a bit beyond the spot
+    tiltDeg: 0.5,                          // 0 = straight down (kept a hair above 0 so north stays up)
+    lookAhead: 0,                          // look a bit beyond the spot
     fov: 45,
-    driftDeg: 7,                           // how far it sways left and right
+    driftDeg: 0,                           // how far it sways left and right
     driftPeriod: 80,                       // seconds for one slow sway
-    parallaxDeg: 3,                        // lean toward the pointer
-    beamHeight: 0.9,
+    parallaxDeg: 0,                        // lean toward the pointer
+    beamHeight: 0,                         // 0 = no vertical beam (flat map)
+    wobbleDeg: 0,
+    fadeStart: 0.44,                       // map starts to fade into the dark this far from the centre (0.5 = plane edge)
+    labelOffset: [0, 0.03, -0.42],         // label position beside the marker, in world units
     labelHeight: 0.15,
     gridLines: 24,
+    gridOpacity: 0,                        // faint HUD grid over the map (0 = off)
     contrast: 1.0,
     opacity: 0.9,                          // master fade for the whole backdrop
     colors: {
@@ -108,6 +113,21 @@ window.P3D_CONFIG = {
       warm:  [1.0, 0.45, 0.38],            // a touch of signal red on the brightest lines
       glow:  [1.0, 0.3, 0.32],             // halo around your spot
       marker: 0xff3344
-    }
+    },
+    accuracyOpacity: 0.16,                 // fill of the GPS accuracy circle
+    accuracyMin: 0.12, accuracyMax: 2.6    // circle radius limits, in world units
+  },
+
+  /* --------- Street address and live tracking (used by the app glue) --------- */
+  place: {
+    nominatim: 'https://nominatim.openstreetmap.org/reverse',     // free, 1 request a second at most
+    google: 'https://maps.googleapis.com/maps/api/geocode/json',  // only if the person adds a key
+    minGapMs: 20000,         // least time between two address lookups
+    lookupMeters: 40,        // look up a new address after moving this far
+    remountMeters: 25,       // redraw the map after moving this far
+    remountGapMs: 12000,     // but not more often than this
+    watchTimeoutMs: 20000,
+    ipApi: 'https://ipwho.is/',   // approximate place from the internet address (city level, free, no key)
+    ipAccuracyM: 3000
   }
 };
